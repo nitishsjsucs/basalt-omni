@@ -25,7 +25,7 @@ Facts about the model that the port depends on are in [notes/CONTRACT.md](notes/
 | What | Where | Version read | Licence | Used for |
 | --- | --- | --- | --- | --- |
 | basalt (upstream) | https://github.com/jesdga95/basalt | commit `fbc1b097`, v0.8.0, 2026-12-17 | MIT | this fork's base. Its Gemma 4 port is the skeleton the MiniCPM-o port was built from |
-| This fork | https://github.com/nitishsjsucs/basalt-omni (private) | branch `minicpmo-port` | MIT, as upstream | the port |
+| This fork | https://github.com/nitishsjsucs/basalt-omni (public since 2026-12-18) | branch `minicpmo-port` | MIT, as upstream | the port |
 | basalt's guide to adding a model | [../docs/architecture/adding-a-model.md](../docs/architecture/adding-a-model.md) | in the tree | | the port's checklist |
 | basalt's community run on an RTX 5090 | `docs/community/runs` in the tree (Qwen3.8-27B, NVFP4: prompt 12,715 tok/s, decode 201 to 742 tok/s) | in the tree | | the only measured speed of this engine on this card: a scale for step A8 |
 

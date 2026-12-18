@@ -48,7 +48,9 @@ takes". Complete means text, pictures, sound, the full-duplex session and speech
   is green or until you can name why it cannot be: then stop and report.
 - **Fix at the cause.** A reference test that fails names a bug in the engine. Change the engine; leave the test, its
   tolerance and its reference alone unless you can show the reference is wrong, and then say so in the report.
-- **Git.** The remote `origin` is the user's private fork, `nitishsjsucs/basalt-omni`; the branch is `minicpmo-port`.
+- **Git.** The remote `origin` is the user's fork, `nitishsjsucs/basalt-omni`, public since 2026-12-18; the branch is
+  `minicpmo-port`. Everything pushed is published: ask the user which git identity to commit with (its email becomes
+  public), and write run records with paths relative to the repository, free of user names, machine names and tokens.
   Ask the user once whether you may push to `origin` in your session; until they say yes, commit locally. Upstream is
   `jesdga95/basalt`: this fork sends it nothing, neither pushes nor pull requests nor issues. No pack and no weight is
   published anywhere without the user's word.
@@ -139,7 +141,7 @@ cmake --build --preset release
 bin\basalt.exe doctor
 ```
 
-The repository is private: the user signs in to GitHub on that machine. The preset uses Visual Studio's generator and
+The repository is public: cloning needs no sign-in, pushing does. The preset uses Visual Studio's generator and
 needs no Developer prompt ([docs/platforms.md](docs/platforms.md#building-on-windows)). The build fetches uv and makes
 `.venv` itself.
 
@@ -523,9 +525,9 @@ git clone https://github.com/jesdga95/basalt ..\basalt-upstream
 git -C ..\basalt-upstream checkout fbc1b097
 ```
 
-The repository carries upstream's GitHub Actions workflows. Its `ci` workflow has a `windows-2022` job that compiles
-every model with MSVC and runs the CPU tests without a GPU; it spends the user's Actions minutes, so run it only if the
-user asks.
+The repository carries upstream's GitHub Actions workflows. Its `ci` workflow is scheduled daily on the default branch
+and can be started by hand; its `windows-2022` job compiles every model with MSVC and runs the CPU tests without a GPU.
+It has not run on this fork yet. When it has, its Windows job is a second opinion on steps A1 and A2 that needs no card.
 
 ## Where to read, and when
 
