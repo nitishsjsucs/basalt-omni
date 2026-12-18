@@ -1,0 +1,56 @@
+{
+ "checkpoint": "openbmb/MiniCPM-o-4_5 (BF16)",
+ "prompt_fixture": "data/bench/minicpmo/conv.ids",
+ "prompt": "<|im_start|>user\nExplain how a B-tree differs from an LSM tree, with a worked example of each. About 600 words.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "continuation": "Certainly! Here’s a clear explanation of the differences between B-trees and LSM trees, along with worked examples for each.\n\n---\n\n## B-Tree\n\n###",
+ "continuation_ids": [
+  95456,
+  0,
+  5692,
+  748,
+  264,
+  2797,
+  16148,
+  315,
+  279,
+  11799,
+  1948,
+  425,
+  2385,
+  7858,
+  323,
+  90474,
+  12408,
+  11,
+  3156,
+  448,
+  6439,
+  10295,
+  369,
+  1817,
+  382,
+  44364,
+  565,
+  425,
+  12,
+  6533,
+  271,
+  14374
+ ],
+ "packs": {
+  "MiniCPM-o-4.5.basalt": {
+   "rows": 32,
+   "mean_kld": 0.008636053164561733,
+   "max_kld": 0.08827324574309658,
+   "same_top": 0.9375,
+   "first_other_token": 28
+  },
+  "MiniCPM-o-4.5-NVFP4.basalt": {
+   "rows": 32,
+   "mean_kld": 0.04128704629733737,
+   "max_kld": 0.32349584952552723,
+   "same_top": 0.9375,
+   "first_other_token": 2
+  }
+ }
+}
