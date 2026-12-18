@@ -305,10 +305,10 @@ target_link_libraries(minicpmo_kernels PUBLIC ${_gpu_runtime_target})
 add_library(model_minicpmo STATIC src/models/minicpmo/adapter.cpp src/models/minicpmo/pack.cpp src/models/minicpmo/model.cpp
   src/models/minicpmo/memory_plan.cpp src/models/minicpmo/prompt.cpp src/models/minicpmo/session.cpp
   src/models/minicpmo/session_decode.cpp src/models/minicpmo/session_forward.cpp src/models/minicpmo/session_prompt.cpp
-  src/models/minicpmo/session_state.cpp)
+  src/models/minicpmo/session_state.cpp src/models/minicpmo/vision_glue.cpp)
 target_include_directories(model_minicpmo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src PRIVATE ${_gpu_include_directories})
-target_link_libraries(model_minicpmo PUBLIC model engine_session minicpmo_kernels tokenizer session_core kernels window_gemm
-  prefill_fp8 prefill_fp4 core ${_gpu_runtime_target})
+target_link_libraries(model_minicpmo PUBLIC model engine_session minicpmo_kernels minicpmo_vision tokenizer session_core kernels
+  window_gemm prefill_fp8 prefill_fp4 core ${_gpu_runtime_target})
 # the vision modules (src/models/minicpmo/vision): the slice plan, and the tower and the resampler on the CPU, the reference
 # of the card's encoder; the reader of the pack's omni/* sections
 add_library(minicpmo_vision STATIC src/models/minicpmo/vision/plan.cpp src/models/minicpmo/vision/reference.cpp

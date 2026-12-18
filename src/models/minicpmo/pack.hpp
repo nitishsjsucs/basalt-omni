@@ -20,6 +20,10 @@ struct Geometry {
     int n_head = 0, n_kv = 0, head_dim = 0;
     float rms_eps = 1e-6f, rope_base = 1e6f;
     int image_token = -1;          ///< the placeholder id an embedding row from outside replaces
+    /// The tokens around a picture's rows (<image>, </image>, <slice>, </slice>) and the line feed between rows of slices;
+    /// -1 in a pack that does not name them (it reads no pictures).
+    int image_open = -1, image_close = -1, slice_open = -1, slice_close = -1, newline = -1;
+    bool names_image_tokens() const { return image_open >= 0 && image_close >= 0 && slice_open >= 0 && slice_close >= 0 && newline >= 0; }
     int64_t context_length = 0;
 
     LayerShape shape() const { return {n_head, n_kv}; }

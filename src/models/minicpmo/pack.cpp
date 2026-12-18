@@ -39,6 +39,13 @@ bool open_pack(const std::string& path, Pack& p, std::string& err) {
     g.context_length = (int64_t) num("context_length");
     g.image_token = (int) num("image_token_id");
     if (const Json* t = kv->get("tokenizer.ggml.tokens")) g.n_vocab = (int) t->count;
+    const auto token = [&](const char* key) {   // an id of the vocabulary, or -1
+        const Json* j = kv->get(std::string("minicpmo.vision.") + key);
+        return j && j->is_number() && j->num() >= 0 && j->num() < g.n_vocab ? (int) j->num() : -1;
+    };
+    g.image_open = token("image_start_token_id"), g.image_close = token("image_end_token_id");
+    g.slice_open = token("slice_start_token_id"), g.slice_close = token("slice_end_token_id");
+    g.newline = token("newline_token_id");
     if (!missing.empty()) {
         err = path + ": meta.gguf_kv lacks " + missing;
         return false;

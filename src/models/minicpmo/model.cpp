@@ -197,6 +197,9 @@ model::Result MiniCpmModel::plan(const model::LoadRequest& req, core::LoadPlan& 
         w.q_norm = q_norms_[(size_t) l];
     }
 
+    // [vision] the vision modules, on the CPU: no card memory to size around
+    if (req.vision && !stage_vision(err)) return fail("vision: " + err);
+
     // the context: what the weights leave, less the card's spare
     size_t free_b = 0, total_b = 0;
     basalt::core::gpu_mem_info(&free_b, &total_b);

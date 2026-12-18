@@ -10,6 +10,7 @@
 #include "basalt/model/memory_plan.hpp"
 #include "basalt/models/minicpmo/kernels.hpp"
 #include "models/minicpmo/pack.hpp"
+#include "models/minicpmo/vision/reference.hpp"   // [vision]
 
 #include <cstdint>
 #include <memory>
@@ -82,6 +83,10 @@ public:
     void set_least(uint64_t bytes) { least_ = bytes; }
     /// The caches' bytes of one position.
     uint64_t position_bytes() const;
+    /// [vision] With --vision: a picture file's block of rows [n_rows][n_embd] (vision/plan.hpp: the overview and the
+    /// slices, 64 rows each between their wrapper tokens' own rows). False with `err` without --vision or for a file that is
+    /// no picture.
+    bool encode_picture(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, std::string& err) const;
 
 private:
     int64_t kv_floor_ = 0;   // --kv-pool: the tokens held from start (core::kKvFloorFull: every slot at the whole context)
@@ -96,6 +101,13 @@ private:
     void* device_buf(uint64_t bytes);
     /// Once the weights have landed: the attention scale into every layer's q norm weights.
     bool fold_scale(std::string& err);
+    /// [vision] The pack's omni/vision section into the CPU reference, and the wrapper tokens' embedding rows (vision_glue.cpp).
+    bool stage_vision(std::string& err);
+    static constexpr int kWrapRows = 5;      ///< <image>, </image>, <slice>, </slice>, the line feed
+    OmniSection vision_section_;
+    VisionReference vision_;
+    std::vector<float> wrap_rows_;           ///< [kWrapRows][n_embd]
+    bool vision_on_ = false;
 
     Pack pack_;
     model::ModelDesc desc_;

@@ -64,6 +64,15 @@ model::Result Session::prefill_chunk(const model::PrefillRequest& r) {
     return {};
 }
 
+// [vision] A picture's block of rows (vision/plan.hpp): what the request's run of placeholders stands for. The rows are
+// placed as a sequence, so the grid stays empty.
+model::Result Session::encode_image(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, model::ImageGrid& grid) {
+    std::string err;
+    if (!m_.encode_picture(data, bytes, rows, n_rows, err)) return {model::Status::Error, "minicpmo: " + err};
+    grid = {};
+    return {};
+}
+
 // Rows an encoder outside the engine made stand in for the embeddings of their placeholder tokens: read as prompt chunks,
 // causal like any other row. The history takes the placeholder's id for each.
 model::Result Session::prefill_embeddings(const float* rows, int n_rows, int64_t pos, model::ImageGrid) {
