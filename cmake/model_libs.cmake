@@ -309,7 +309,24 @@ add_library(model_minicpmo STATIC src/models/minicpmo/adapter.cpp src/models/min
 target_include_directories(model_minicpmo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src PRIVATE ${_gpu_include_directories})
 target_link_libraries(model_minicpmo PUBLIC model engine_session minicpmo_kernels tokenizer session_core kernels window_gemm
   prefill_fp8 prefill_fp4 core ${_gpu_runtime_target})
+# the vision modules (src/models/minicpmo/vision): the slice plan, and the tower and the resampler on the CPU, the reference
+# of the card's encoder; the reader of the pack's omni/* sections
+add_library(minicpmo_vision STATIC src/models/minicpmo/vision/plan.cpp src/models/minicpmo/vision/reference.cpp
+            src/models/minicpmo/omni_section.cpp)
+target_include_directories(minicpmo_vision PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/vision)
+target_link_libraries(minicpmo_vision PUBLIC vision_core model_file PRIVATE warnings)
 if(BUILD_TESTING)
+  # the slice plan against the checkpoint's own processor, the position buckets against torch's (CPU)
+  add_executable(minicpmo_vision_plan_test tests/models/minicpmo/vision_plan_test.cpp)
+  target_link_libraries(minicpmo_vision_plan_test PRIVATE minicpmo_vision warnings)
+  basalt_cpu_test(NAME minicpmo_vision_plan COMMAND minicpmo_vision_plan_test
+                  ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/image_plans.tsv
+                  ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/position_buckets.tsv)
+  # a picture through the CPU reference from a real pack (not a ctest: it needs the pack; port/verify/vision_ref_check.py)
+  add_executable(minicpmo_vision_ref src/models/minicpmo/vision/reference_tool.cpp)
+  target_link_libraries(minicpmo_vision_ref PRIVATE minicpmo_vision warnings)
+
   # the attention kernels against the checkpoint's maths in double (GPU)
   add_executable(minicpmo_kernels_parity src/models/minicpmo/kernels/kernels_parity.cpp)
   target_include_directories(minicpmo_kernels_parity PRIVATE ${_gpu_include_directories})
