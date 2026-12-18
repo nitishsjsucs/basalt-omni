@@ -24,19 +24,23 @@ void Session::stage(const int32_t* tokens, int rows, int64_t pos0, const int32_t
 
 // One window of this session: a shape's first window runs direct, its second is captured, the rest replay the graph. The
 // attention's launch grid does not depend on the position, so a shape is its rows and its head rows.
-bool Session::forward(const int32_t* tokens, int rows, int64_t pos0, int head, std::string& err) {
+// `embedded` (host [rows][n_embd]): the rows' embeddings themselves, in place of the tokens' gather; such a window has
+// graphs of its own.
+bool Session::forward(const int32_t* tokens, int rows, int64_t pos0, int head, std::string& err, const float* embedded) {
     stage(tokens, rows, pos0, nullptr);
-    const uint64_t key = ((uint64_t) head << 8) | (uint64_t) rows;
+    if (embedded) cudaMemcpyAsync(x_->x, embedded, (size_t) rows * g_.n_embd * sizeof(float), cudaMemcpyHostToDevice, stream_);
+    const bool emb = embedded != nullptr;
+    const uint64_t key = ((uint64_t) emb << 16) | ((uint64_t) head << 8) | (uint64_t) rows;
     try {
         auto it = graphs_.find(key);
         if (it != graphs_.end()) return it->second.launch(stream_, err) && check(err);
         if (direct_.insert(key).second) {
-            body(rows, head, logits_);
+            body(rows, head, logits_, emb);
             return check(err);
         }
         core::CapturedGraph gr;
         if (!gr.begin(stream_, err)) return false;
-        body(rows, head, logits_);
+        body(rows, head, logits_, emb);
         if (!gr.end(stream_, err)) return false;
         if (!gr.launch(stream_, err)) return false;
         graphs_.emplace(key, std::move(gr));
@@ -94,14 +98,14 @@ void Session::attn_rows(const Attn& a, int64_t qd, int rows) {
 // The layers and the head over `rows` rows (tokens and positions staged). A layer is x += o(attention(norm(x))), then
 // x += down(silu(gate(n)) * up(n)) with n = norm(x): the two residual products add straight into the rows. The head reads
 // the last `head` rows through the final norm into `logits` ([head][V]).
-void Session::body(int rows, int head, float* logits) {
+void Session::body(int rows, int head, float* logits, bool embedded) {
     Shared& x = *x_;
     const int E = g_.n_embd;
     const int64_t F = g_.n_ff, qd = g_.q_dim(), kd = g_.kv_dim();
     const int32_t* tok = x.io;
     const int32_t* pos = x.io + x.R;
     bk::PdlScope pdl(true, true);
-    bk::iq_embed_rows(kTypeBF16, m_.embedding(), (size_t) E * 2, tok, rows, E, x.x, stream_);
+    if (!embedded) bk::iq_embed_rows(kTypeBF16, m_.embedding(), (size_t) E * 2, tok, rows, E, x.x, stream_);   // else the rows are staged
     for (int l = 0; l < g_.n_layers; ++l) {
         const LayerWeights& w = m_.layer(l);
         // the attention

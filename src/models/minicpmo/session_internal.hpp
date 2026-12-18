@@ -127,6 +127,11 @@ public:
     /// them move down with their keys turned back by `count` positions (kv_rebase), and the next read goes on at the
     /// conversation's new length. Refused past what the session has read.
     model::Result drop_positions(int64_t first, int64_t count);
+    /// Up to kRows embedding rows (host [n][n_embd]) read at pos.. as a decode window reads tokens, the rows standing in for
+    /// the tokens' embeddings: the same arithmetic as decode_window, so rows that are tokens' own give the tokens' bits.
+    /// `logits` (host [n_vocab], or null) gets the last row's. The duplex unit's audio rows are read this way: the logits
+    /// after the last one are its decision (duplex.hpp).
+    model::Result decode_rows(const float* rows, int n, int64_t pos, float* logits);
     int64_t length() const { return (int64_t) hist_.size(); }
     void kv_trim(int64_t positions) override;
     std::string kv_pool_line() const override;
@@ -141,11 +146,11 @@ private:
     // session_forward.cpp
     void* alloc(size_t bytes, bool& ok);
     void stage(const int32_t* tokens, int rows, int64_t pos0, const int32_t* positions);
-    bool forward(const int32_t* tokens, int rows, int64_t pos0, int head, std::string& err);
+    bool forward(const int32_t* tokens, int rows, int64_t pos0, int head, std::string& err, const float* embedded = nullptr);
     bool check(std::string& err);
     KvSegs kv_segs(int l) const;
     void attn_rows(const Attn& a, int64_t qd, int rows);
-    void body(int rows, int head, float* logits);
+    void body(int rows, int head, float* logits, bool embedded = false);
     core::HeadRows head_rows() const { return {logits_, stream_, d_hist_, history_len_}; }
     const int32_t* draw(const model::DecodeRequest& r, int t0, int rows, std::string& err, cudaStream_t st);
 

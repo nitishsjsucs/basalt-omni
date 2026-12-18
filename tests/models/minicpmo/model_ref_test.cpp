@@ -15,6 +15,7 @@
 #include "basalt/core/conversation_cache.hpp"
 #include "basalt/model/adapter.hpp"
 #include "models/minicpmo/adapter.hpp"
+#include "models/minicpmo/session_internal.hpp"
 
 #include <cuda_runtime.h>
 
@@ -340,6 +341,20 @@ void run(bool nvfp4) {
         s1.kv_trim(0);
         if (const model::Result e = s1.restore_cells(kv, N + 2); !e.ok()) die("restore_cells", e.message);
         check(same(step(s1, tok[(size_t) N + 3], N + 2, V), step(s0, tok[(size_t) N + 3], N + 2, V)), tag + ": cells restored to another session continue with the same bits");
+    }
+    {   // embedding rows through a decode window (the duplex unit's audio rows): the tokens' own rows give the tokens' bits
+        auto* rows_session = dynamic_cast<models::minicpmo::Session*>(&s1);
+        check(rows_session != nullptr, tag + ": the session is the model's own");
+        if (rows_session) {
+            const int n = 5;   // tokens N + 4 .. N + 8 at positions N + 3 ..
+            std::vector<float> rows((size_t) n * E), got((size_t) V), want;
+            for (int t = 0; t < n; ++t) std::copy_n(w.embd.data() + (size_t) tok[(size_t) (N + 4 + t)] * E, E, rows.data() + (size_t) t * E);
+            for (int t = 0; t < n; ++t) want = step(s0, tok[(size_t) (N + 4 + t)], N + 3 + t, V);
+            if (const model::Result e = rows_session->decode_rows(rows.data(), n, N + 3, got.data()); !e.ok()) die("decode_rows", e.message);
+            check(same(got, want), tag + ": embedding rows read as a decode window give the tokens' logits, the same bits");
+            check(same(step(s1, tok[(size_t) N + 9], N + 8, V), step(s0, tok[(size_t) N + 9], N + 8, V)),
+                  tag + ": and the conversation goes on from them with the same bits");
+        }
     }
 }
 

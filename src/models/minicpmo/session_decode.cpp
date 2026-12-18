@@ -32,6 +32,24 @@ model::Result Session::decode_window(const model::DecodeRequest& r) {
     return {};
 }
 
+model::Result Session::decode_rows(const float* rows, int n, int64_t pos, float* logits) {
+    if (n < 1 || n > kRows) return {model::Status::Error, "minicpmo: a window of embedding rows holds 1 to 16"};
+    if (stale_ && pos > 0) return stale();
+    if (pos + n > m_.context()) return {model::Status::Refused, "minicpmo: the window runs past the context"};
+    if (model::Result b = kv_back(pos + n); !b.ok()) return b;
+    std::string err;
+    hist_.resize((size_t) std::min<int64_t>(pos, (int64_t) hist_.size()));
+    const std::vector<int32_t> pads((size_t) n, g_.image_token);   // the history's ids for these rows; the window gathers none
+    const int head = logits ? 1 : 0;
+    if (!forward(pads.data(), n, pos, head, err, rows)) return {model::Status::Error, "minicpmo: " + err};
+    hist_.insert(hist_.end(), pads.begin(), pads.end());
+    head_rows_ = head;
+    if (logits && core::device_copy(logits, logits_, (size_t) g_.n_vocab * 4, cudaMemcpyDeviceToHost) != cudaSuccess)
+        return {model::Status::Error, "minicpmo: copying the logits failed"};
+    if (core::window_sync::host_sync(stream_) != cudaSuccess) return {model::Status::Error, "minicpmo: the window failed"};
+    return {};
+}
+
 bool Session::batch_reserve(const model::DecodeRequest& r, std::string& err) {
     if (stale_) {
         err = stale().message;
