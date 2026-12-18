@@ -29,6 +29,10 @@ No C++/CUDA line of the port has executed on a GPU yet. The first GPU run is ste
 | The maths the tests hold the engine to, against Hugging Face transformers 4.51 `Qwen3ForCausalLM` | identical once the norms and rotary tables use float32 as transformers does; 5e-7 relative in float64 (`port/verify/qwen3_ref_check.py`) | [verified] |
 | The real checkpoint and the real packs' weights on a CPU (`port/verify/pack_cpu_ref.py`) | the BF16 model answers the benchmark prompt sensibly; FP8 pack: mean KLD 0.0086, 30 of 32 top tokens the same; NVFP4-MLP pack: mean KLD 0.041, 30 of 32. 32 rows is a small sample | [verified] |
 | Benchmark fixtures `data/bench/minicpmo/*.ids` against the real tokenizer | decode to the chat template's prompt, thinking off, and re-encode to the same ids | [verified] |
+| M2, the slice plan and the position buckets (`minicpmo_vision_plan`, a ctest) | the checkpoint's processor over 1,076 sizes; torch's rule for sides of 1 to 128 patches | [verified] |
+| M2, the vision tower and resampler on the CPU (`port/verify/vision_ref_check.py`) | against the checkpoint's own modules on the real weights: worst relative error 1.6e-5, resizes and slices included | [verified] |
+| M2, the prompt a picture gets (`port/verify/image_prompt_check.py`) | the checkpoint processor's ids for one to three pictures | [verified] |
+| M3, the audio modules on the CPU (`port/verify/audio_ref_check.py`) | against the checkpoint's own on the real weights: clips within 3e-6 relative; a stream of 36 units within 1.6e-4, past the floor's switch, the buffer's slide and the encoder's reset | [verified] |
 | Attention kernels at head width 128 (`minicpmo_kernels_parity`) | compiles and links | [compiled] |
 | The whole model on a tiny pack against the checkpoint's maths (`minicpmo_model_ref`) | compiles and links | [compiled] |
 | A Windows build (MSVC) | not tried: no Windows machine here | [needs the GPU machine] |
@@ -182,9 +186,24 @@ their error bars; they go into `docs/precision/minicpmo.md`.
 - **Images** run their encoder on the CPU for now (step 5b); the card's encoder and its parity program are the rest of M2.
 - **Audio.** Nothing in the tree makes audio rows yet: M3.
 
+## Where each milestone stands
+
+| | State |
+| --- | --- |
+| M1 text | done as far as a machine without a GPU can take it; steps 2 to 6 above are the rest |
+| M2 vision in | the plan, the CPU encoder, the engine's image path and the server's dialect are in and checked on a CPU; pictures work with `--vision dynamic`, slowly. To do: the encoder on the card with a parity program against the CPU one ([design](designs/M2-vision.md)) |
+| M3 audio in | the CPU encoder is in and checked, clips and live units. To do: the session's hook and block for a clip in a chat request, the server's audio part, the encoder on the card ([design](designs/M3-audio.md)) |
+| M4 duplex | designed ([design](designs/M4-duplex.md)); no code yet. It needs the unit driver, the range drop with its key rotation, three lines on the engine's pipe and a WebSocket route |
+| M5 speech out, M6 speed | designed ([design](designs/M5-M6.md)); no code |
+
 ## Reproducing the CPU checks
 
 ```sh
 python3 port/verify/qwen3_ref_check.py                              # torch, transformers 4.51, numpy
 python3 port/verify/pack_cpu_ref.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt --json out.json    # about 20 minutes, 15 GB RAM
+python3 port/verify/vision_ref_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt build/minicpmo_vision_ref
+python3 port/verify/audio_ref_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt build/minicpmo_audio_ref
+python3 port/verify/image_prompt_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt                # tokenizers
 ```
+
+The two `_ref` tools are built with `-DBUILD_TESTING=ON`; the checks also need Pillow.
