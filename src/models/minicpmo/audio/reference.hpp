@@ -23,10 +23,30 @@ constexpr int kAudioPool = 5;            ///< encoder frames averaged into one r
 /// and the floor is the largest value less 8.
 std::vector<float> mel_clip(const float* pcm, int n, int& frames);
 
+/// The mel of the first `frames` frames of a buffer of `total` samples whose first `n` are `pcm` and the rest zeros, half a
+/// window reflected at the buffer's two ends: [kMelBands][frames]. `dynamic`: floored at the largest value less 8.
+std::vector<float> mel_frames(const float* pcm, int n, int total, int frames, bool dynamic);
+
 /// One stream's encoder state: every layer's keys and values of the frames read so far.
 struct AudioState {
     std::vector<std::vector<float>> K, V;    ///< [layer][frames][kAudioWidth]
     int frames = 0;
+};
+
+constexpr int kUnitSamples = kAudioRate;                 ///< a duplex unit's samples: one second
+constexpr int kFirstUnitSamples = 16480;                 ///< the first unit's: 1,035 ms on the hop grid
+constexpr int kUnitMargin = 2;                           ///< mel frames of real sound a unit carries on each side
+
+/// A live stream as the checkpoint's duplex session reads it, a unit at a time: the waveform kept for the mel (it slides by
+/// 10 s once it holds 30), the mel frames given out so far, the encoder's state.
+struct AudioStream {
+    std::vector<float> pcm;
+    int64_t base_frame = 0;      ///< the stream's mel frame at the buffer's first sample
+    int64_t emitted = 0;         ///< mel frames given out (the units' own, margins aside)
+    int units = 0;
+    AudioState enc;
+    /// The samples the next unit takes.
+    int unit_samples() const { return units == 0 ? kFirstUnitSamples : kUnitSamples; }
 };
 
 class AudioReference {
@@ -38,6 +58,10 @@ public:
     /// `n` frames (the stem's, in order) appended to a stream: they take the positions after the cached frames, see every
     /// cached frame and each other, and leave their keys and values in the state. rows: [n / kAudioPool][n_embd].
     bool append(AudioState& st, const float* frames, int n, std::vector<float>& rows, std::string& err) const;
+    /// The stream's next unit, `pcm` its unit_samples() samples: the unit's mel with its margins, the stem with the margins'
+    /// frames dropped, a second of frames appended. rows: [10][n_embd]. The encoder's state starts over when it could not
+    /// hold the unit (29 seconds are cached), as the checkpoint's does.
+    bool unit(AudioStream& st, const float* pcm, std::vector<float>& rows, std::string& err) const;
     /// A whole clip: its mel through the stem, then a second at a time. rows: [(frames' / kAudioPool)][n_embd].
     bool encode_clip(const float* pcm, int n, std::vector<float>& rows, int& n_rows, std::string& err) const;
     int n_embd() const { return n_embd_; }

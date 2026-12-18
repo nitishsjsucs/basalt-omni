@@ -5,6 +5,7 @@
 #include "basalt/core/model_file.hpp"
 
 #include <cstdint>
+#include <cstring>
 #include <initializer_list>
 #include <map>
 #include <string>
@@ -44,7 +45,7 @@ private:
 inline float bf16_to_f32(uint16_t b) {
     const uint32_t u = (uint32_t) b << 16;
     float f;
-    __builtin_memcpy(&f, &u, 4);
+    std::memcpy(&f, &u, 4);
     return f;
 }
 

@@ -52,10 +52,9 @@ float gelu(float x) { return 0.5f * x * (1.0f + std::erf(x * 0.70710678118654752
 
 }  // namespace
 
-std::vector<float> mel_clip(const float* pcm, int n, int& frames) {
-    frames = (n + kMelHop - 1) / kMelHop;
-    // the buffer the transform sees: the clip, zeros up to 30 s, and half a window reflected at each end
-    const int total = std::max(n, 30 * kAudioRate), half = kMelFft / 2;
+std::vector<float> mel_frames(const float* pcm, int n, int total, int frames, bool dynamic) {
+    // the buffer the transform sees: the samples, zeros up to `total`, and half a window reflected at each end
+    const int half = kMelFft / 2;
     std::vector<float> x((size_t) total + 2 * half, 0.f);
     std::copy_n(pcm, n, x.begin() + half);
     for (int i = 0; i < half; ++i) {
@@ -70,10 +69,13 @@ std::vector<float> mel_clip(const float* pcm, int n, int& frames) {
             co[(size_t) f * kMelFft + i] = (float) std::cos(a), si[(size_t) f * kMelFft + i] = (float) std::sin(a);
         }
     const std::vector<float> filt = mel_filters();
+    // the frames a sample of sound reaches, which the floor's maximum is over: the rest of the buffer is silence, the least
+    // a frame can be
+    const int reach = std::min(total / kMelHop, (n + half - 1) / kMelHop + 1);
     std::vector<float> out((size_t) kMelBands * frames), w((size_t) kMelFft), power((size_t) kBins);
     float top = -INFINITY;
-    for (int t = 0; t < frames; ++t) {
-        const float* s = x.data() + (size_t) t * kMelHop;   // the window centred on sample t * hop of the clip
+    for (int t = 0; t < std::max(frames, reach); ++t) {
+        const float* s = x.data() + (size_t) t * kMelHop;   // the window centred on sample t * hop
         for (int i = 0; i < kMelFft; ++i) w[(size_t) i] = s[i] * win[(size_t) i];
         for (int f = 0; f < kBins; ++f) {
             float re = 0, im = 0;
@@ -85,13 +87,19 @@ std::vector<float> mel_clip(const float* pcm, int n, int& frames) {
             float e = 0;
             for (int f = 0; f < kBins; ++f) e += filt[(size_t) f * kMelBands + m] * power[(size_t) f];
             const float v = std::log10(std::max(e, 1e-10f));
-            out[(size_t) m * frames + t] = v;
+            if (t < frames) out[(size_t) m * frames + t] = v;
             top = std::max(top, v);
         }
     }
-    // the floor: over the 30 s item, whose padded frames are the least a frame can be, so the clip's own largest
-    for (float& v : out) v = (std::max(v, top - 8.0f) + 4.0f) / 4.0f;
+    const float floor = dynamic ? top - 8.0f : -10.0f;
+    for (float& v : out) v = (std::max(v, floor) + 4.0f) / 4.0f;
     return out;
+}
+
+// A clip is zero-padded to 30 s before the transform and floored by its largest value.
+std::vector<float> mel_clip(const float* pcm, int n, int& frames) {
+    frames = (n + kMelHop - 1) / kMelHop;
+    return mel_frames(pcm, n, std::max(n, 30 * kAudioRate), frames, true);
 }
 
 bool AudioReference::init(const OmniSection& s, int n_embd, int threads, std::string& err) {
@@ -225,6 +233,42 @@ bool AudioReference::append(AudioState& st, const float* frames, int n, std::vec
         for (int j = 0; j < kAudioPool; ++j)
             for (int i = 0; i < D; ++i) rows[(size_t) r * D + i] += (p2[(size_t) (r * kAudioPool + j) * D + i] + bp2_[(size_t) i]) / (float) kAudioPool;
     return true;
+}
+
+bool AudioReference::unit(AudioStream& st, const float* pcm, std::vector<float>& rows, std::string& err) const {
+    const int n = st.unit_samples();
+    st.pcm.insert(st.pcm.end(), pcm, pcm + n);
+    // the buffer slides by 10 s once it holds 30 s
+    if ((int) st.pcm.size() >= 30 * kAudioRate) {
+        st.pcm.erase(st.pcm.begin(), st.pcm.begin() + 10 * kAudioRate);
+        st.base_frame += 10 * kAudioRate / kMelHop;
+    }
+    // the whole buffer's mel, as the checkpoint recomputes it: no floor in a stream's first 5 s, then the buffer's largest
+    // value less 8; a frame is given out once its window holds no sample still to come
+    const int len = (int) st.pcm.size(), full = len / kMelHop;
+    const int64_t stable = st.base_frame + std::min(full, (len - kMelFft / 2) / kMelHop + 1);
+    const int64_t core0 = st.emitted, core1 = core0 + kUnitSamples / kMelHop;
+    if (stable < core1 + kUnitMargin) {
+        err = "an audio unit that is not a unit's samples";
+        return false;
+    }
+    const std::vector<float> all = mel_frames(st.pcm.data(), len, len, full, len >= 5 * kAudioRate);
+    const int lead = core0 > 0 ? kUnitMargin : 0;
+    const int from = (int) (core0 - lead - st.base_frame), m = (int) (core1 + kUnitMargin - (core0 - lead));
+    if (from < 0 || from + m > full) {
+        err = "an audio unit past the buffer";
+        return false;
+    }
+    std::vector<float> mel((size_t) kMelBands * m);
+    for (int c = 0; c < kMelBands; ++c) std::copy_n(all.data() + (size_t) c * full + from, (size_t) m, mel.data() + (size_t) c * m);
+    st.emitted = core1;
+    ++st.units;
+    // the encoder: its state starts over when the unit's frames, margins included, would reach its last position
+    if (st.enc.frames + (m - 1) / 2 + 1 >= kAudioPositions) st.enc = AudioState{};
+    const std::vector<float> f = stem(mel.data(), m);
+    const int drop_front = lead > 0 ? (lead + 1) / 2 : 0, drop_back = (kUnitMargin + 1) / 2;
+    const int kept = (int) (f.size() / kAudioWidth) - drop_front - drop_back;
+    return append(st.enc, f.data() + (size_t) drop_front * kAudioWidth, kept, rows, err);
 }
 
 bool AudioReference::encode_clip(const float* pcm, int n, std::vector<float>& rows, int& n_rows, std::string& err) const {

@@ -1,5 +1,7 @@
 """The CPU reference of the audio modules (minicpmo_audio_ref, from a real pack) against the checkpoint's own in PyTorch
-(float32, the real weights), offline as chat() reads a clip:
+(float32, the real weights): offline as chat() reads a clip, and streamed a unit at a time as the duplex session reads
+a microphone (StreamingMelProcessorExact and get_audio_embedding_streaming, 36 units: past the floor's switch at 5 s, the
+buffer's slide at 30 s and the encoder's reset):
 
     audio_ref_check.py CHECKPOINT_DIR PACK.basalt path/to/minicpmo_audio_ref
 
@@ -116,5 +118,48 @@ for seconds, seed in ((1.0, 1), (3.21, 2), (12.34, 3)):
     print(f"   mel {want_mel.shape}: largest difference {float(np.abs(got_mel - want_mel).max()):.2e}; rows {want.shape}: relative error "
           f"{rel:.2e}, least cosine {cos:.6f}")
     ok = ok and rel < 2e-2 and cos > 0.9995 and float(np.abs(got_mel - want_mel).max()) < 2e-2
+
+# ---- streamed: the checkpoint's streaming mel and its encoder with the cache, as MiniCPMODuplex drives them
+import logging
+import types
+
+SM = extract(ckpt / "processing_minicpmo.py", {"StreamingMelProcessorExact"}, dict(common, MiniCPMAAudioProcessor=P["MiniCPMAAudioProcessor"]))
+tree = ast.parse((ckpt / "modeling_minicpmo.py").read_text(encoding="utf-8"))
+cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "MiniCPMO")
+cls.bases = []
+cls.body = [n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name in {"get_audio_embedding_streaming", "_get_feat_extract_output_lengths"}]
+ns = dict(common, logger=logging.getLogger("checkpoint"))
+exec(compile(ast.Module(body=[cls], type_ignores=[]), "modeling_minicpmo.py", "exec"), ns)
+model = ns["MiniCPMO"]()
+model.apm, model.audio_projection_layer, model.audio_avg_pooler = apm, proj, pool
+model.config = types.SimpleNamespace(audio_pool_step=cfg["audio_pool_step"])
+model.audio_past_key_values, model.audio_encoder_layer = None, -1
+mel_stream = SM["StreamingMelProcessorExact"](P["MiniCPMAAudioProcessor"](), chunk_ms=1000, first_chunk_ms=1035, sample_rate=16000,
+                                              cnn_redundancy_ms=20, enable_sliding_window=True, slide_trigger_seconds=30.0,
+                                              slide_stride_seconds=10.0)
+units = 36
+pcm = sound(units + 1, 9)
+want, at = [], 0
+with torch.no_grad():
+    for k in range(units):
+        n = mel_stream.get_chunk_size()
+        mel, _ = mel_stream.process(pcm[at:at + n])
+        at += n
+        data = {"audio_features": mel, "audio_feature_lens": [torch.tensor([mel.shape[-1]])]}
+        out = model.get_audio_embedding_streaming(data, use_extra_context=True, prefix_extra_frames=0 if k == 0 else 2, suffix_extra_frames=2)
+        want.append(out[0][0].numpy())
+want = np.stack(want)
+raw, outp = Path(tmp.name, "stream.f32"), Path(tmp.name, "stream_rows.f32")
+pcm[:at].tofile(raw)
+r = subprocess.run([tool, pack, str(raw), str(outp), "--stream"], capture_output=True, text=True)
+if r.returncode:
+    print(r.stdout, r.stderr)
+    sys.exit(1)
+got = np.fromfile(outp, np.float32).reshape(want.shape)
+per = [float(np.linalg.norm(got[k] - want[k]) / np.linalg.norm(want[k])) for k in range(units)]
+print(f"streamed: {r.stdout.strip()}")
+print(f"   {units} units of {want.shape[1]} rows: worst relative error {max(per):.2e} (unit {int(np.argmax(per))}); units 0, 4, 5, 28, 29, 30: "
+      + ", ".join(f"{per[k]:.1e}" for k in (0, 4, 5, 28, 29, 30)))
+ok = ok and max(per) < 2e-2
 print("ok" if ok else "FAILED")
 sys.exit(0 if ok else 1)

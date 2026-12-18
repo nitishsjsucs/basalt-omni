@@ -1,11 +1,13 @@
 // src/models/minicpmo/audio/reference_tool.cpp - minicpmo_audio_ref: a clip through the CPU reference of the audio
 // modules, from a real pack (not a ctest: it needs the pack).
-//   minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE]
-// PCM.f32 is raw fp32 mono at 16 kHz, at most 30 s. OUT gets the rows as raw fp32 [rows][width]; --mel FILE the mel
-// [80][frames]. port/verify/audio_ref_check.py holds both against the checkpoint's own modules.
+//   minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE | --stream]
+// PCM.f32 is raw fp32 mono at 16 kHz. As a clip (at most 30 s) OUT gets its rows as raw fp32 [rows][width] and --mel FILE
+// its mel [80][frames]; with --stream the sound is read a duplex unit at a time (any length) and OUT gets every unit's 10
+// rows. port/verify/audio_ref_check.py holds them against the checkpoint's own modules.
 #include "basalt/core/model_file.hpp"
 #include "models/minicpmo/audio/reference.hpp"
 
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstring>
@@ -26,7 +28,7 @@ bool write_floats(const std::string& path, const std::vector<float>& v) {
 
 int main(int argc, char** argv) {
     if (argc < 4) {
-        std::fprintf(stderr, "usage: minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE]\n");
+        std::fprintf(stderr, "usage: minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE | --stream]\n");
         return 2;
     }
     const std::string mel_path = argc > 5 && !std::strcmp(argv[4], "--mel") ? argv[5] : "";
@@ -50,6 +52,23 @@ int main(int argc, char** argv) {
     std::vector<float> rows;
     int n_rows = 0, frames = 0;
     const auto t0 = std::chrono::steady_clock::now();
+    if (argc > 4 && !std::strcmp(argv[4], "--stream")) {
+        AudioStream st;
+        std::vector<float> part;
+        size_t at = 0;
+        while (at + (size_t) st.unit_samples() <= pcm.size()) {
+            const int n = st.unit_samples();
+            if (!ref.unit(st, pcm.data() + at, part, err)) {
+                std::fprintf(stderr, "unit %d: %s\n", st.units, err.c_str());
+                return 1;
+            }
+            at += (size_t) n;
+            rows.insert(rows.end(), part.begin(), part.end());
+        }
+        const double sms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        std::printf("%d units of a stream in %.0f ms on the CPU (%.0f ms a unit)\n", st.units, sms, sms / std::max(st.units, 1));
+        return write_floats(argv[3], rows) ? 0 : 1;
+    }
     if (!ref.encode_clip(pcm.data(), (int) pcm.size(), rows, n_rows, err)) {
         std::fprintf(stderr, "%s: %s\n", argv[2], err.c_str());
         return 1;
