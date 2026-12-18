@@ -195,6 +195,36 @@ bool SessionRuntime::next_batch_window() {
     return ok;
 }
 
+// LIVE <words>: the model's own realtime session in the solo session, between requests and windows: one `LIVE OK <reply>`
+// or `LIVE ERR <message>`. The session's conversation takes the solo session's cells, so what the runtime held there is
+// dropped first and its book of the solo session stays empty while the live session is open: nothing parks, restores or
+// continues it. A request line closes the live session (commands.cpp), with no answer of its own.
+void SessionRuntime::live_command(const std::string& cmd, bool answer) {
+    std::string reply, fail;
+    if (batch_on() || solo_busy) {
+        fail = "not while requests are running";
+    } else {
+        if (!live_open) {
+            if (!bs.empty()) {
+                drop_slot(0);
+                bs[0].cached = false;
+            }
+            clear_solo_book();
+        }
+        set_active(0);
+        bool open = false;
+        const basalt::model::Result r = session().live_command(cmd.substr(5), reply, open);
+        if (!r.ok()) fail = r.message;
+        if (live_open != open) basalt::log::info("basalt serve", "live session %s", open ? "opened: it holds the solo session" : "closed");
+        if (live_open && !open) session().kv_trim(0);   // its cells go back to the pool
+        live_open = open;
+    }
+    if (!answer) return;
+    if (!fail.empty()) std::printf("LIVE ERR %s\n", fail.c_str());
+    else std::printf("LIVE OK %s\n", reply.c_str());
+    std::fflush(stdout);
+}
+
 // ENC <image> <out> [<image> <out> ...]: one `ENC OK <n> <nx> <ny> <ms>` per image, or one `ENC ERR <message>`.
 // ENCV <video> <out> [k=v ...] (a model that reads the shared preprocessor's patches): one `ENC OK <groups> <nx> <ny>
 // <ms> <time,time,...>`, the file holding one record per two-frame group.

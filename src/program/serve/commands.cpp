@@ -267,6 +267,10 @@ Flow Runtime::dispatch() {
         enc_command(line);
         return Flow::next;
     }
+    if (line.rfind("LIVE ", 0) == 0) {   // the model's own realtime session, between requests and windows
+        live_command(line);
+        return Flow::next;
+    }
     if (line.rfind("VRAM", 0) == 0) {   // between requests, not a request
         std::string verr;
         if (batch_on()) verr = "VRAM: not while batch slots are decoding";
@@ -343,6 +347,7 @@ Flow Runtime::dispatch() {
         std::fflush(stdout);
         return Flow::next;
     }
+    if (live_open && is_request_line(line)) live_command("LIVE CLOSE", false);   // a request takes the solo session back
     basalt::platform::ram_guard_pause(false);   // a request without a WAKE first: the guard judges again,
     set_asleep(false);                          // and the idle work runs again
     park_prefault_idle_ = false;

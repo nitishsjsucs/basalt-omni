@@ -86,3 +86,13 @@ Attaching another engine also drops handles. The verified Python bytes share the
 existing image cache budget and eviction lifetime. Engines without the capability,
 sidecar vision and videos retain the SVE protocol. Mixed image/video requests use
 SVE for every record. The existing KV checkpoint policy applies.
+
+### Live sessions
+
+`LIVE <words>` drives a conversation the model runs itself in the solo session, a step at a time
+(`ModelSession::live_command`): the words are the model's own, and the engine answers one `LIVE OK <reply>` or
+`LIVE ERR <message>`. It runs between requests and windows, as `ENC` does, and is refused while requests run. While the
+model says its session is open, the solo session's cells are that conversation's: what the engine held there is dropped
+when the session opens, the engine's book of the solo session stays empty, and nothing parks, restores or continues it.
+A request line closes the live session before the request is read. Only MiniCPM-o answers the line
+([its duplex session](../models/minicpmo.md#duplex-session)); every other model refuses it.

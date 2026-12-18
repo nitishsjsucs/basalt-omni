@@ -219,6 +219,14 @@ public:
     virtual bool slot_copy_possible(int, int64_t) { return true; }
     virtual bool slot0_solo() const = 0;   // slot 0 of the batch windows is the solo session
     virtual void enc_command(const std::string& cmd) = 0;
+    /// LIVE <words>: the model's own realtime session in the solo session (ModelSession::live_command). `answer` false:
+    /// nothing is printed (a request closing it).
+    virtual void live_command(const std::string& cmd, bool answer = true) {
+        (void) cmd;
+        if (answer) std::printf("LIVE ERR this engine runs no live session\n");
+        std::fflush(stdout);
+    }
+    bool live_open{};                    ///< the solo session holds a live session's conversation: the book of it is empty
     virtual size_t spill_to_disk(bool at_exit, size_t limit) = 0;
     virtual bool park_idle_engine(std::string& e) = 0;
     /// Seconds until the next conversation becomes parkable - one still inside the `kParkAfterBusy` grace - or <0

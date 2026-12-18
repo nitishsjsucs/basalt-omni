@@ -501,6 +501,14 @@ public:
         (void) data; (void) bytes; (void) rows; (void) n_rows; (void) grid;
         return {Status::NotImplemented, "this model takes no images"};
     }
+    /// A conversation the model runs itself in this session, a step at a time (a realtime session), by the words of the
+    /// engine's LIVE line, which are the model's own. `reply` answers the line (one line of text). `open`: the session
+    /// holds such a conversation afterwards; its cells are then that conversation's until it closes.
+    virtual Result live_command(const std::string& words, std::string& reply, bool& open) {
+        (void) words; (void) reply;
+        open = false;
+        return {Status::NotImplemented, "this model runs no live session"};
+    }
     /// For a model whose encoder reads the shared preprocessor's patches (basalt/vision/preprocess.hpp and video.hpp):
     /// one picture's [n][768] or one two-frame video group's [n][1536] patch rows, in merge order, of a w x h canvas,
     /// to n / 4 embedding rows.  What lets the server send it video.
