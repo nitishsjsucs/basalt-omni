@@ -3,8 +3,12 @@ and the reply's thinking, answer and JSON calls parsed, whole and streamed in pi
 
 fixtures/minicpmo_chat_template.jinja is the `chat_template` string of tokenizer_config.json in openbmb/MiniCPM-o-4_5,
 byte for byte (Apache-2.0)."""
+import base64
+import contextlib
+import io
 import json
 import random
+import tempfile
 import threading
 import unicodedata
 import unittest
@@ -12,7 +16,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from serve.engine.image_source import ImageSources
 from serve.engine.mock import MockEngine
+from serve.engine.vision import Vision
 from serve.frontend import ChatTemplate, anthropic_to_messages, openai_to_messages
 from serve.handler import serve
 from serve.models import dialect_for
@@ -47,7 +53,7 @@ class Tokenizer(ByteTokenizer):
     """One id per byte and the ChatML controls; the think and tool tags are ordinary added tokens of the model's
     vocabulary, which its tokenizer reads in any text."""
     ALWAYS = (THINK, THINK_END, CALL, CALL_END, "<tool_response>", "</tool_response>")
-    SPECIALS = ByteTokenizer.SPECIALS + ["<unk>"] + list(ALWAYS)
+    SPECIALS = ByteTokenizer.SPECIALS + ["<unk>"] + list(ALWAYS) + ["<|tts_eos|>"]      # a stop is one token
 
 
 def service(script="x"):
@@ -98,7 +104,8 @@ class Registry(unittest.TestCase):
 
     def test_the_markers(self):
         d = MiniCPMo()
-        self.assertEqual(d.stop_texts, (END, "<|endoftext|>"))      # generation_config.json's two eos ids
+        # generation_config.json's two eos ids, and the end of a reply written in the speech span
+        self.assertEqual(d.stop_texts, (END, "<|endoftext|>", "<|tts_eos|>"))
         self.assertEqual(d.reasoning_close, "\n</think>\n\n")
         self.assertTrue(d.reasoning_wrap_up.endswith(d.reasoning_close))
         self.assertEqual(d.call_newlines, 2)            # the template's blank line between </think> and a call
@@ -211,6 +218,33 @@ class Template(unittest.TestCase):
         # a message that is one string is rendered as before
         self.assertEqual(render([{"role": "user", "content": "hi"}], enable_thinking=False),
                          "<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
+
+    def test_a_sound_is_a_line_and_the_reply_opens_in_the_speech_span(self):
+        """A sound is one placeholder between its two tokens, a line of its message. As the checkpoint's chat() does for
+        a conversation with audio, the generation prompt then ends with the empty thinking block and <|tts_bos|>,
+        whatever the request's thinking switch; a conversation without audio is rendered as before."""
+        messages = [{"role": "user", "content": [{"type": "audio", "source": "a"}, {"type": "text", "text": "What was said?"}]}]
+        want = ("<|im_start|>user\n<|audio_start|><unk><|audio_end|>\nWhat was said?<|im_end|>\n"
+                "<|im_start|>assistant\n<think>\n\n</think>\n\n<|tts_bos|>")
+        self.assertEqual(render(messages), want)
+        self.assertEqual(render(messages, enable_thinking=True), want)
+        self.assertNotIn("<|tts_bos|>", render([USER]))
+        self.assertIn("<|tts_eos|>", MiniCPMo.stop_texts)
+        self.assertEqual(MiniCPMo.audio_start, "<|audio_start|>")
+        self.assertEqual(Qwen.audio_start, "")
+
+    def test_the_audio_parts_of_the_apis(self):
+        """OpenAI's input_audio and audio_url parts, and an audio block with a source, each become an audio item in
+        its place among the message's parts."""
+        body = {"messages": [{"role": "user", "content": [
+            {"type": "input_audio", "input_audio": {"data": "QUJD", "format": "wav"}},
+            {"type": "text", "text": "and"},
+            {"type": "audio_url", "audio_url": {"url": "https://example.com/a.wav"}},
+            {"type": "audio", "source": {"type": "base64", "media_type": "audio/wav", "data": "REVG"}}]}]}
+        content = openai_to_messages(body)[0][0]["content"]
+        self.assertEqual(content, [{"type": "audio", "source": "data:audio/wav;base64,QUJD"}, {"type": "text", "text": "and"},
+                                   {"type": "audio", "source": "https://example.com/a.wav"},
+                                   {"type": "audio", "source": "data:audio/wav;base64,REVG"}])
 
     def test_an_empty_conversation_is_refused(self):
         with self.assertRaisesRegex(ValueError, "No messages"):
@@ -625,6 +659,67 @@ class Scripted(MockEngine):
             if cancel.is_set():
                 return
             yield t
+
+
+class _Encoder:
+    """The engine's encoder as the server sees it: a picture gives 3 rows, a WAV file 5."""
+    in_engine, mode = True, "dynamic"
+
+    def __init__(self):
+        self.got = []
+
+    def read(self, sources, allowed=None):
+        return [b"\x89PNG\r\n\x1a\n" + s.encode() for s in sources]
+
+    read_audio = Vision.read_audio
+
+    def encode(self, datas):
+        self.got += datas
+        out = Path(tempfile.mkdtemp(prefix="minicpmo-media-test-")) / "rows.sve"
+        out.write_bytes(b"rows")
+        return out, [5 if d[:4] == b"RIFF" else 3 for d in datas]
+
+
+class Media(unittest.TestCase):
+    """A request's pictures and sounds through the shared prompt path: each placeholder expanded to its rows."""
+    WAV = "data:audio/wav;base64," + base64.b64encode(b"RIFF\x24\x00\x00\x00WAVEfmt ").decode()
+
+    class Tok(Tokenizer):
+        SPECIALS = Tokenizer.SPECIALS + ["<image_id>", "</image_id>", "<|audio_start|>", "<|audio_end|>", "<|tts_bos|>"]
+
+    def service(self, dialect=None, vision=True):
+        tok, dialect = self.Tok(), dialect or MiniCPMo()
+        self.encoder = _Encoder() if vision else None
+        svc = Service(MockEngine(tok, "x", max_context=4096), tok, dialect.template(TEMPLATE), model_name="minicpmo", dialect=dialect,
+                      vision=self.encoder)
+        svc.image_sources = ImageSources(local=True, why="")
+        return svc
+
+    def test_a_sound_and_a_picture_are_expanded_in_prompt_order(self):
+        svc = self.service()
+        tok = svc.tok
+        pad, a0, a1 = (tok.encode(t, parse_special=True)[0] for t in ("<unk>", "<|audio_start|>", "<|audio_end|>"))
+        messages = [{"role": "user", "content": [{"type": "audio", "source": self.WAV}, {"type": "image", "source": "p"},
+                                                 {"type": "text", "text": "a literal <unk> stays text"}]}]
+        with contextlib.redirect_stdout(io.StringIO()):
+            ids = svc.prepare(messages, None, {})[0]
+        self.addCleanup(lambda: svc.embeddings.path and Path(svc.embeddings.path).unlink(missing_ok=True))
+        at = ids.index(a0)
+        self.assertEqual(ids[at:at + 7], [a0] + [pad] * 5 + [a1])                       # the sound's 5 rows between its tokens
+        self.assertEqual(ids.count(pad), 5 + 3)                                         # and the picture's 3; the typed one is text
+        self.assertEqual([d[:4] for d in self.encoder.got], [b"RIFF", b"\x89PNG"])      # the encoder got them in prompt order
+        self.assertEqual(ids[-1], tok.encode("<|tts_bos|>", parse_special=True)[0])
+
+    def test_audio_is_refused_where_it_cannot_be_read(self):
+        messages = [{"role": "user", "content": [{"type": "audio", "source": self.WAV}]}]
+        cases = ((self.service(Qwen()), "this model reads no audio"), (self.service(vision=False), "--vision"))
+        for svc, why in cases:
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, why):
+                svc.prepare(messages, None, {})
+        svc = self.service()
+        mp3 = [{"role": "user", "content": [{"type": "audio", "source": "data:audio/mp3;base64," + base64.b64encode(b"ID3 not a wav").decode()}]}]
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "WAV"):
+            svc.prepare(mp3, None, {})
 
 
 class Run(unittest.TestCase):

@@ -21,6 +21,10 @@ and so is the Unicode NFC its tokenizer reads text in, which the rendered prompt
 A picture is a line of its message, `<image_id>N</image_id>` and one `<unk>` placeholder, N counting the conversation's
 pictures from 0 as the checkpoint's `chat()` numbers them. The engine's encoder gives the picture's whole block of rows
 (the overview and the slices, each between its wrapper tokens' own rows), and the server expands the placeholder to it.
+
+A sound (a WAV file) is a line too: `<|audio_start|>`, one placeholder the server expands to the encoder's rows (10 a
+second), `<|audio_end|>`. As the checkpoint's `chat()` does for a conversation that holds audio, the reply then opens
+with `<|tts_bos|>` behind an empty thinking block (the template's `use_tts_template`) and ends at `<|tts_eos|>`.
 """
 from __future__ import annotations
 
@@ -34,6 +38,7 @@ from serve.models.qwen import Qwen, _Renderer as QwenRenderer
 
 THINK = "<think>"
 IMAGE_ID, IMAGE_ID_END, PAD = "<image_id>", "</image_id>", "<unk>"
+AUDIO_START, AUDIO_END, TTS_END = "<|audio_start|>", "<|audio_end|>", "<|tts_eos|>"
 # A call's opening as the template writes it: the name, then the arguments' object. Read as it arrives, it announces
 # the call and its arguments are streamed; a call object of another shape is read whole at its end.
 _HEAD = re.compile(r'\s*\{\s*"name"\s*:\s*("(?:[^"\\]|\\.)*")\s*,\s*"arguments"\s*:\s*(?=\{)')
@@ -322,14 +327,20 @@ class _Renderer(QwenRenderer):
     def render(self, messages, tools=None, add_generation_prompt=True, **kwargs):
         if not messages:
             raise frontend.TemplateRequestError("No messages provided.")
+        if _has_audio(messages):        # chat(): a conversation with audio is answered in the speech span, unthinking
+            kwargs = dict(kwargs, use_tts_template=True, enable_thinking=False)
         prompt = super().render(_lines(messages), tools=tools, add_generation_prompt=add_generation_prompt, **kwargs)
         return unicodedata.normalize("NFC", prompt)
 
 
+def _has_audio(messages) -> bool:
+    return any(item.get("type") == "audio" for m in messages if isinstance(m.get("content"), list) for item in m["content"])
+
+
 def _lines(messages):
     """The template takes a message's content as one string. A message of parts becomes its parts as lines, the way the
-    checkpoint's chat() joins them, a picture as its id and one placeholder; the pictures count from 0 over the
-    conversation."""
+    checkpoint's chat() joins them, a picture as its id and one placeholder, a sound as one placeholder between its
+    two tokens; the pictures count from 0 over the conversation."""
     out, n = [], 0
     for m in messages:
         content = m.get("content")
@@ -339,6 +350,8 @@ def _lines(messages):
                 if item.get("type") == "image":
                     lines.append(f"{IMAGE_ID}{n}{IMAGE_ID_END}{PAD}")
                     n += 1
+                elif item.get("type") == "audio":
+                    lines.append(f"{AUDIO_START}{PAD}{AUDIO_END}")
                 elif item.get("type") == "text":
                     lines.append(item.get("text") or "")
             m = dict(m, content="\n".join(lines))
@@ -354,6 +367,8 @@ class MiniCPMo(Qwen):
     image_pad = PAD                     # the pad of every embedding row, image or audio
     image_start = IMAGE_ID_END          # a picture's placeholder follows its id; <unk> elsewhere is a message's text
     in_engine_vision = True             # the engine's encoder cuts the picture as the checkpoint's processor does: no sidecar
+    audio_start = AUDIO_START           # a sound's placeholder follows it; the engine's encoder reads the WAV file
+    stop_texts = Qwen.stop_texts + (TTS_END,)   # the end of a reply written in the speech span
     video_pad = ""                      # the model has no video pad
     video_marker = ""
     # the pack's template: tools and several calls per turn, a leading system turn, and a thinking switch with no
