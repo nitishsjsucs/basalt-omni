@@ -58,6 +58,10 @@ public:
     /// The conversation starts over with `prefix`, which the window never drops. `seed`: the sampler's.
     model::Result open(const int32_t* prefix, int n, uint64_t seed, DuplexSettings settings, Limits limits);
     model::Result open(const int32_t* prefix, int n, uint64_t seed) { return open(prefix, n, seed, DuplexSettings{}, Limits{}); }
+    /// Each unit also gives its spoken tokens' final-norm states (DuplexUnit::hidden): the speech model's conditioning.
+    /// Set before open().
+    void keep_speech_states(bool on) { speech_ = on; }
+    bool keeps_speech_states() const { return speech_; }
     bool is_open() const { return driver_.has_value(); }
     /// The samples the next unit's sound must hold: 16,480 for the stream's first unit, then 16,000.
     int unit_samples() const { return audio_.unit_samples(); }
@@ -85,6 +89,7 @@ private:
     AudioStream audio_;
     uint64_t rng_ = 0;
     int64_t dropped_ = 0;
+    bool speech_ = false;
     std::vector<float> pending_, step_;    ///< the logits a unit decides on, and a written token's [n_vocab]
 };
 

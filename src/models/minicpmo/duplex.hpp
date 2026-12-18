@@ -69,6 +69,7 @@ struct DuplexUnit {
     std::vector<int> read;       ///< every token read back into the conversation, in order, </unit> last
     std::vector<int> text;       ///< the unit's tokens to show: what was drawn, <|speak|> and the terminator aside
     std::vector<int> spoken;     ///< the tokens whose final-norm states condition the speech: every step's but the first
+    std::vector<float> hidden;   ///< [spoken][n_embd]: those states, each at its token's own position, when the session keeps them
     bool listen = false;         ///< the unit ended on <|listen|>
     bool end_of_turn = false;    ///< its last spoken token was <|turn_eos|>
 };

@@ -13,12 +13,19 @@ model::Result error(const std::string& what) { return {model::Status::Error, "mi
 struct SessionFeed final : DuplexFeed {
     Session& s;
     std::vector<float>& logits;
-    SessionFeed(Session& session, std::vector<float>& buf) : s(session), logits(buf) {}
+    std::vector<float>* states;     // when given: the final-norm row of every token read for its logits, in order
+    SessionFeed(Session& session, std::vector<float>& buf, std::vector<float>* kept) : s(session), logits(buf), states(kept) {}
     bool feed(int token, bool want_logits, const float*& out, std::string& err) override {
         const int32_t t = token;
         model::DecodeRequest r;
         r.tokens = &t, r.n_tokens = 1, r.pos = s.length(), r.logits = want_logits ? logits.data() : nullptr;
-        if (const model::Result e = s.decode_window(r); !e.ok()) {
+        model::Result e = s.decode_window(r);
+        if (e.ok() && want_logits && states) {
+            const size_t E = (size_t) s.model().geo().n_embd, at = states->size();
+            states->resize(at + E);
+            e = s.copy_hidden(0, states->data() + at);
+        }
+        if (!e.ok()) {
             err = e.message;
             return false;
         }
@@ -35,6 +42,7 @@ int64_t DuplexSession::length() const { return s_.length(); }
 
 model::Result DuplexSession::fail(model::Result r) {
     driver_.reset();   // the conversation and the window's book may differ now: the session starts over
+    s_.keep_hidden(false);
     return r;
 }
 
@@ -81,6 +89,7 @@ model::Result DuplexSession::open(const int32_t* prefix, int n, uint64_t seed, D
     model::DecodeRequest r;
     r.tokens = prefix, r.n_tokens = n, r.pos = 0;
     if (const model::Result e = s_.decode_window(r); !e.ok()) return e;
+    if (const model::Result e = s_.keep_hidden(speech_); !e.ok()) return e;
     limits_ = limits, settings_ = settings, rng_ = seed, dropped_ = 0;
     window_ = DuplexWindow(limits.high, limits.low);
     window_.open(n);
@@ -123,11 +132,17 @@ model::Result DuplexSession::unit_rows(const DuplexRows& in, DuplexUnit& out) {
     // the write
     std::vector<double> draws((size_t) settings_.budget * 2);
     for (double& u : draws) u = uniform();
-    SessionFeed feed(s_, step_);
+    std::vector<float> states;
+    SessionFeed feed(s_, step_, speech_ ? &states : nullptr);
     size_t used = 0;
     std::string err;
     out = DuplexUnit{};
     if (!driver_->write_unit(pending_.data(), feed, draws, used, out, err)) return fail(error(err));
+    if (speech_) {   // the spoken tokens are the last of those read for their logits (the unit's first token is not one)
+        const size_t keep = out.spoken.size() * (size_t) g.n_embd;
+        if (states.size() < keep) return fail(error("fewer kept states than spoken tokens"));
+        out.hidden.assign(states.end() - (ptrdiff_t) keep, states.end());
+    }
     // the window
     if (const model::Result e = drop(window_.unit(s_.length() - start)); !e.ok()) return fail(e);
     if (window_.length() != s_.length()) return fail(error("the window's book is not the conversation's length"));

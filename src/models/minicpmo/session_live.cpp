@@ -1,12 +1,14 @@
 // src/models/minicpmo/session_live.cpp - the engine's LIVE line for this model: a duplex session (duplex_session.hpp) on
 // the session, by three words.
-//   OPEN <seed> <id> <id> ...   the session starts over with the system turn's ids
+//   OPEN <seed> [speech] <id> <id> ...   the session starts over with the system turn's ids; with `speech` every unit also
+//                               writes its spoken tokens' final-norm states (the speech model's conditioning) to
+//                               <file>.states: int32 count, width; then per token an int32 id and fp32[width]
 //                               -> samples=<the next unit's> length=<positions> high=<n> low=<n>
 //   UNIT <file>                 one unit; the file (little-endian): int32 magic "DPX1", samples, frames, text ids, slices a
 //                               frame at most; then the sound (fp32 mono at 16 kHz, 0 or the asked count of samples), the
 //                               text's ids (int32), and per frame an int32 byte count and a picture file's bytes
 //                               -> listen|speak end=<0|1> samples=<the next unit's> length=<positions> dropped=<positions>
-//                                  ms=<the unit's time> wrote=<ids|-> text=<ids|->
+//                                  ms=<the unit's time> spoken=<tokens with a state> wrote=<ids|-> text=<ids|->
 //   CLOSE                       -> closed
 #include "models/minicpmo/session_internal.hpp"
 
@@ -77,12 +79,19 @@ model::Result Session::live_command(const std::string& words, std::string& reply
     if (word == "OPEN") {
         uint64_t seed = 0;
         std::vector<int32_t> prefix;
-        if (!(in >> seed)) return error("OPEN <seed> <ids>");
+        if (!(in >> seed)) return error("OPEN <seed> [speech] <ids>");
+        bool speech = false;
+        if (in >> std::ws; in.peek() == 's') {
+            in >> word;
+            if (word != "speech") return error("OPEN <seed> [speech] <ids>");
+            speech = true;
+        }
         for (int64_t t = 0; in >> t;) {
             if (t < 0 || t >= g_.n_vocab) return error("OPEN: an id outside the vocabulary");
             prefix.push_back((int32_t) t);
         }
         if (!live_) live_ = std::make_unique<DuplexSession>(*this);
+        live_->keep_speech_states(speech);
         const model::Result r = live_->open(prefix.data(), (int) prefix.size(), seed);
         open = live_->is_open();
         if (!r.ok()) return r;
@@ -117,9 +126,22 @@ model::Result Session::live_command(const std::string& words, std::string& reply
     open = live_->is_open();
     if (!r.ok()) return r;
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    if (live_->keeps_speech_states()) {
+        std::FILE* f = platform::open_file_utf8(path + ".states", "wb");
+        const int32_t head[2] = {(int32_t) out.spoken.size(), g_.n_embd};
+        bool ok = f && std::fwrite(head, sizeof head, 1, f) == 1;
+        for (size_t i = 0; ok && i < out.spoken.size(); ++i) {
+            const int32_t id = out.spoken[i];
+            ok = std::fwrite(&id, 4, 1, f) == 1 &&
+                 std::fwrite(out.hidden.data() + i * (size_t) g_.n_embd, 4, (size_t) g_.n_embd, f) == (size_t) g_.n_embd;
+        }
+        if (f) std::fclose(f);
+        if (!ok) return error("cannot write the unit's states beside its file");
+    }
     reply = std::string(out.listen ? "listen" : "speak") + " end=" + (out.end_of_turn ? "1" : "0") + " samples=" +
             std::to_string(live_->unit_samples()) + " length=" + std::to_string(live_->length()) + " dropped=" +
-            std::to_string(live_->dropped()) + " ms=" + std::to_string((int) ms) + " wrote=" + joined(out.read) + " text=" + joined(out.text);
+            std::to_string(live_->dropped()) + " ms=" + std::to_string((int) ms) + " spoken=" + std::to_string(out.spoken.size()) +
+            " wrote=" + joined(out.read) + " text=" + joined(out.text);
     return {};
 }
 

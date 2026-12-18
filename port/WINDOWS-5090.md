@@ -219,7 +219,8 @@ their error bars; they go into `docs/precision/minicpmo.md`.
 | M2 vision in | the plan, the CPU encoder, the engine's image path and the server's dialect are in and checked on a CPU; pictures work with `--vision dynamic`, slowly. To do: the encoder on the card with a parity program against the CPU one ([design](designs/M2-vision.md)) |
 | M3 audio in | the CPU encoder (clips and live units), the WAV reader, the engine's media hook and the server's audio part are in and checked on a CPU; sound clips work with `--vision dynamic`. Optional: the encoder on the card ([design](designs/M3-audio.md)) |
 | M4 duplex | built end to end ([design](designs/M4-duplex.md)), text out. Checked on a CPU: the unit's rules and sampler (240 units) and the window (2,040 units) against the checkpoint's own code; the WebSocket route against a scripted engine. Compiled only: the session on the card (`minicpmo_duplex_session`), the range drop's key rotation (a parity case), the engine's `LIVE` line. Step 5d is its first run. Live video needs the vision encoder on the card |
-| M5 speech out, M6 speed | designed ([design](designs/M5-M6.md)); no code |
+| M5 speech out | designed ([design](designs/M5-M6.md)). In and compiled: the engine's side, each spoken token's final-norm state out of a duplex unit. To do: the talker (the audio-token model and token2wav in a sidecar) and its checks |
+| M6 speed | designed ([design](designs/M5-M6.md)); it starts from measurements on the card |
 
 ## Reproducing the CPU checks
 

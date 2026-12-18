@@ -134,6 +134,12 @@ public:
     /// after the last one are its decision (duplex.hpp).
     model::Result decode_rows(const float* rows, int n, int64_t pos, float* logits);
     MiniCpmModel& model() { return m_; }
+    /// While on, a window's own head rows keep their final-norm rows (what the head reads) for copy_hidden: the speech
+    /// model's conditioning for a spoken token is the state at the token's own position. Off by default: the windows
+    /// then run as they always did.
+    model::Result keep_hidden(bool on);
+    /// The final-norm row [n_embd] of head row `row` of the last window.
+    model::Result copy_hidden(int row, float* out);
     // session_live.cpp: the engine's LIVE line, a duplex session on this session (duplex_session.hpp)
     model::Result live_command(const std::string& words, std::string& reply, bool& open) override;
     int64_t length() const { return (int64_t) hist_.size(); }
@@ -184,6 +190,8 @@ private:
     bk::SamplerParams sampling_;
     int head_rows_ = 0;
     std::unique_ptr<DuplexSession> live_;    // the LIVE line's duplex session, once one was opened
+    float* hidden_ = nullptr;                // [kRows][n_embd] fp32, once keep_hidden asked for it
+    bool keep_hidden_ = false;
 };
 
 }  // namespace basalt::models::minicpmo

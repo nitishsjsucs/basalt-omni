@@ -30,7 +30,7 @@ bool Session::forward(const int32_t* tokens, int rows, int64_t pos0, int head, s
     stage(tokens, rows, pos0, nullptr);
     if (embedded) cudaMemcpyAsync(x_->x, embedded, (size_t) rows * g_.n_embd * sizeof(float), cudaMemcpyHostToDevice, stream_);
     const bool emb = embedded != nullptr;
-    const uint64_t key = ((uint64_t) emb << 16) | ((uint64_t) head << 8) | (uint64_t) rows;
+    const uint64_t key = ((uint64_t) keep_hidden_ << 17) | ((uint64_t) emb << 16) | ((uint64_t) head << 8) | (uint64_t) rows;
     try {
         auto it = graphs_.find(key);
         if (it != graphs_.end()) return it->second.launch(stream_, err) && check(err);
@@ -173,7 +173,8 @@ void Session::body(int rows, int head, float* logits, bool embedded) {
     }
     if (head <= 0) return;
     // the final norm of the head's rows, then the head: the checkpoint's own rows, FP8 with a scale per row
-    wg::norm_pack(x.x + (size_t) (rows - head) * E, m_.output_norm(), g_.rms_eps, E, head, x.act, nullptr, stream_);
+    float* const kept = keep_hidden_ && !view_ ? hidden_ : nullptr;   // a session's own window; a batch window keeps none
+    wg::norm_pack(x.x + (size_t) (rows - head) * E, m_.output_norm(), g_.rms_eps, E, head, x.act, kept, stream_);
     const Mat& hm = m_.head();
     wg::Call c;
     c.fmt = wg::Format::F8;

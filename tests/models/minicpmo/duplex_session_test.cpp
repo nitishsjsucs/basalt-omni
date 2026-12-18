@@ -191,6 +191,34 @@ void run(bool nvfp4) {
     bool other = false;
     for (int i = 0; i < 8; ++i) other = other || run_unit(ds, units[(size_t) i], E).read != wrote[(size_t) i];
 
+    // ---- the spoken tokens' states: the same units, and each state the final-norm row a plain window gives at the
+    // token's own position
+    ds.keep_speech_states(true);
+    if (const model::Result e = ds.open(prefix.data(), (int) prefix.size(), 2026); !e.ok()) die("open with states", e.message);
+    start_over(*plain, prefix);
+    if (const model::Result e = plain->keep_hidden(true); !e.ok()) die("keep_hidden", e.message);
+    bool same_units = true, sized = true, states = true;
+    int spoken = 0;
+    for (int i = 0; i < 8; ++i) {
+        Unit& u = units[(size_t) i];
+        const DuplexUnit out = run_unit(ds, u, E);
+        same_units = same_units && out.read == wrote[(size_t) i];
+        sized = sized && out.hidden.size() == out.spoken.size() * (size_t) E;
+        spoken += (int) out.spoken.size();
+        replay(*plain, std::vector<Op>(u.ops.begin(), u.ops.end() - 1), E);     // the unit's read
+        for (size_t k = 0; k < out.read.size(); ++k) {                             // its written tokens, one a window
+            std::vector<float> row((size_t) E);
+            step(*plain, out.read[k], V);
+            if (const model::Result e = plain->copy_hidden(0, row.data()); !e.ok()) die("copy_hidden", e.message);
+            if (k >= 1 && k <= out.spoken.size() && sized)
+                states = states && std::memcmp(row.data(), out.hidden.data() + (k - 1) * (size_t) E, (size_t) E * 4) == 0;
+        }
+    }
+    check(same_units, tag + ": keeping the states changes no unit");
+    check(sized && states, tag + ": every spoken token's state is its position's final-norm row (" + std::to_string(spoken) + " tokens)");
+    plain->keep_hidden(false);
+    ds.keep_speech_states(false);
+
     // ---- the window: low limits, the same drops made on the plain session at the same points
     DuplexSession::Limits limits;
     limits.high = 400, limits.low = 250;

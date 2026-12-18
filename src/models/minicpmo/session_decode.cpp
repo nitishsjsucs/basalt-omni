@@ -149,6 +149,27 @@ model::Result Session::copy_logits(int row, float* out) {
     return {};
 }
 
+model::Result Session::keep_hidden(bool on) {
+    if (on && !hidden_) {
+        bool ok = true;
+        hidden_ = static_cast<float*>(alloc((size_t) kRows * g_.n_embd * sizeof(float), ok));
+        if (!ok) {
+            cudaGetLastError();
+            hidden_ = nullptr;
+            return {model::Status::Error, "minicpmo: out of device memory for the kept hidden rows"};
+        }
+    }
+    keep_hidden_ = on;
+    return {};
+}
+
+model::Result Session::copy_hidden(int row, float* out) {
+    if (!keep_hidden_ || row < 0 || row >= head_rows_) return {model::Status::Error, "minicpmo: no kept hidden row for that row"};
+    if (core::device_copy(out, hidden_ + (size_t) row * g_.n_embd, (size_t) g_.n_embd * 4, cudaMemcpyDeviceToHost) != cudaSuccess)
+        return {model::Status::Error, "minicpmo: copying the hidden row failed"};
+    return {};
+}
+
 model::Result Session::set_history(const int32_t* tokens, int64_t n) {
     hist_.assign(tokens, tokens + n);
     return {};
