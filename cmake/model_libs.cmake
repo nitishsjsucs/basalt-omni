@@ -336,7 +336,8 @@ if(BUILD_TESTING)
   target_include_directories(minicpmo_duplex_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include)
   target_link_libraries(minicpmo_duplex_test PRIVATE warnings)
   basalt_cpu_test(NAME minicpmo_duplex COMMAND minicpmo_duplex_test ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/duplex_cases.tsv
-                  ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/duplex_window.tsv)
+                  ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/duplex_window.tsv
+                  ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/duplex_reads.tsv)
   # the same for a clip of audio (port/verify/audio_ref_check.py)
   add_executable(minicpmo_audio_ref src/models/minicpmo/audio/reference_tool.cpp)
   target_link_libraries(minicpmo_audio_ref PRIVATE minicpmo_vision warnings)

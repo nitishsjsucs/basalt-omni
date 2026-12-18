@@ -73,6 +73,20 @@ struct DuplexUnit {
     bool end_of_turn = false;    ///< its last spoken token was <|turn_eos|>
 };
 
+/// One read of a unit's input.
+struct DuplexRead {
+    enum class Kind { Token, Picture, Audio, Text };
+    Kind kind = Kind::Token;
+    int token = -1;         ///< Token: its id
+    int index = 0;          ///< Picture: which of the unit's pictures
+    bool decide = false;    ///< the logits after this read are the ones the unit's write starts from
+};
+
+/// What a unit reads, in order, as MiniCPMODuplex.streaming_prefill feeds it: <unit>, each picture between its tokens
+/// (`image_ids`: <image>, </image>, <slice>, </slice>; `slices`: per picture, whether it is a slice), the sound's rows,
+/// the text. One read decides: the sound when the unit has any, else the last picture's closing token, else the text.
+std::vector<DuplexRead> duplex_reads(int unit_open, const int image_ids[4], const std::vector<bool>& slices, bool sound, bool text);
+
 /// The session's window, the checkpoint's "basic" mode (StreamDecoder.enforce_window): the positions a session holds are
 /// its protected prefix, then its units in order. When a unit's end leaves more than `high` positions, the oldest units go
 /// until at most `low` are left; the prefix never goes. The units that go are the first after the prefix, so they are one

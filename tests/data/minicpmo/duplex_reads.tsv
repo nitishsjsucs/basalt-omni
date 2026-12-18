@@ -1,0 +1,26 @@
+# What a duplex unit feeds, in order (MiniCPMODuplex.streaming_prefill of modeling_minicpmo.py), written by
+# port/fixtures/gen_duplex_reads.py. ids: unit=80 image=70 image_end=71 slice=72 slice_end=73
+# A case: the pictures (0 overview, 1 slice; - none), sound, text tokens; then the feeds, * where the logits are kept.
+case	-	0	3	t80	x*
+case	-	1	0	t80	a*
+case	-	1	3	t80	a*	x
+case	0	0	0	t80	t70	p	t71*
+case	0	0	3	t80	t70	p	t71*	x
+case	0	1	0	t80	t70	p	t71	a*
+case	0	1	3	t80	t70	p	t71	a*	x
+case	00	0	0	t80	t70	p	t71	t70	p	t71*
+case	00	0	3	t80	t70	p	t71	t70	p	t71*	x
+case	00	1	0	t80	t70	p	t71	t70	p	t71	a*
+case	00	1	3	t80	t70	p	t71	t70	p	t71	a*	x
+case	011	0	0	t80	t70	p	t71	t72	p	t73	t72	p	t73*
+case	011	0	3	t80	t70	p	t71	t72	p	t73	t72	p	t73*	x
+case	011	1	0	t80	t70	p	t71	t72	p	t73	t72	p	t73	a*
+case	011	1	3	t80	t70	p	t71	t72	p	t73	t72	p	t73	a*	x
+case	01011	0	0	t80	t70	p	t71	t72	p	t73	t70	p	t71	t72	p	t73	t72	p	t73*
+case	01011	0	3	t80	t70	p	t71	t72	p	t73	t70	p	t71	t72	p	t73	t72	p	t73*	x
+case	01011	1	0	t80	t70	p	t71	t72	p	t73	t70	p	t71	t72	p	t73	t72	p	t73	a*
+case	01011	1	3	t80	t70	p	t71	t72	p	t73	t70	p	t71	t72	p	t73	t72	p	t73	a*	x
+case	001	0	0	t80	t70	p	t71	t70	p	t71	t72	p	t73*
+case	001	0	3	t80	t70	p	t71	t70	p	t71	t72	p	t73*	x
+case	001	1	0	t80	t70	p	t71	t70	p	t71	t72	p	t73	a*
+case	001	1	3	t80	t70	p	t71	t70	p	t71	t72	p	t73	a*	x

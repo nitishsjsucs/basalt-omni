@@ -1,9 +1,11 @@
 // tests/models/minicpmo/duplex_test.cpp - the duplex session's rules against the checkpoint's own (CPU only).
 //   minicpmo_duplex_test <tests/data/minicpmo/duplex_cases.tsv> <tests/data/minicpmo/duplex_window.tsv>
+//                        <tests/data/minicpmo/duplex_reads.tsv>
 // The file holds what StreamDecoder.decode and the unit's loop of MiniCPMODuplex.streaming_generate write for 40 sessions of
 // six units, over rows of logits a formula gives (a hash of the session's seed, the row and the token, and boosts that
 // steer a unit towards each rule), each draw at a recorded uniform number. The driver must read back the same tokens.
-// The second file holds what StreamDecoder.enforce_window leaves of sessions of scripted unit lengths.
+// The second file holds what StreamDecoder.enforce_window leaves of sessions of scripted unit lengths, the third what
+// MiniCPMODuplex.streaming_prefill feeds for a unit, in order, and which feed's logits it keeps.
 #include "models/minicpmo/duplex.hpp"
 
 #include <cstdio>
@@ -62,8 +64,8 @@ struct Rows final : DuplexFeed {
 }  // namespace
 
 int main(int argc, char** argv) {
-    if (argc < 3) {
-        std::fprintf(stderr, "usage: minicpmo_duplex_test duplex_cases.tsv duplex_window.tsv\n");
+    if (argc < 4) {
+        std::fprintf(stderr, "usage: minicpmo_duplex_test duplex_cases.tsv duplex_window.tsv duplex_reads.tsv\n");
         return 2;
     }
     std::ifstream in(argv[1]);
@@ -162,6 +164,37 @@ int main(int argc, char** argv) {
         std::printf("FAIL: %d window cases read (24), %d drops\n", window_cases, drops);
         ++failures;
     }
+    // a unit's reads: the checkpoint's order, and the one read whose logits the unit keeps
+    int read_cases = 0;
+    std::ifstream reads(argv[3]);
+    for (std::string line; std::getline(reads, line);) {
+        if (line.empty() || line[0] == '#') continue;
+        const std::vector<std::string> f = split(line, '\t');
+        if (f.size() < 5 || f[0] != "case") continue;
+        ++read_cases;
+        std::vector<bool> slices;
+        if (f[1] != "-")
+            for (const char c : f[1]) slices.push_back(c == '1');
+        const int image_ids[4] = {70, 71, 72, 73};
+        std::string got;
+        for (const DuplexRead& r : duplex_reads(80, image_ids, slices, f[2] == "1", f[3] != "0")) {
+            got += got.empty() ? "" : "\t";
+            got += r.kind == DuplexRead::Kind::Token ? "t" + std::to_string(r.token) : r.kind == DuplexRead::Kind::Picture ? "p"
+                   : r.kind == DuplexRead::Kind::Audio ? "a" : "x";
+            if (r.decide) got += "*";
+        }
+        std::string want;
+        for (size_t i = 4; i < f.size(); ++i) want += (i > 4 ? "\t" : "") + f[i];
+        if (got != want) {
+            std::printf("FAIL: a unit of pictures %s, sound %s, text %s reads '%s', the checkpoint '%s'\n", f[1].c_str(), f[2].c_str(),
+                        f[3].c_str(), got.c_str(), want.c_str());
+            ++failures;
+        }
+    }
+    if (read_cases != 23) {
+        std::printf("FAIL: %d read cases (23)\n", read_cases);
+        ++failures;
+    }
     {   // room for a unit before it is read: the oldest units go until it fits, and no further
         DuplexWindow w(1000, 800);
         w.open(10);
@@ -191,7 +224,8 @@ int main(int argc, char** argv) {
                     sessions, units, listens, budgets, turns, swaps);
         ++failures;
     }
-    std::printf("%d units of %d sessions (%d listen, %d at the budget, %d end a turn); %d units of %d window cases (%d drops): %s\n",
-                units, sessions, listens, budgets, turns, window_units, window_cases, drops, failures ? "FAILED" : "all ok");
+    std::printf("%d units of %d sessions (%d listen, %d at the budget, %d end a turn); %d units of %d window cases (%d drops); "
+                "%d units' reads: %s\n",
+                units, sessions, listens, budgets, turns, window_units, window_cases, drops, read_cases, failures ? "FAILED" : "all ok");
     return failures ? 1 : 0;
 }

@@ -147,6 +147,21 @@ bool DuplexDriver::write_unit(const float* pending, DuplexFeed& feed, const std:
     return true;
 }
 
+std::vector<DuplexRead> duplex_reads(int unit_open, const int image_ids[4], const std::vector<bool>& slices, bool sound, bool text) {
+    using Kind = DuplexRead::Kind;
+    std::vector<DuplexRead> out;
+    out.push_back({Kind::Token, unit_open, 0, false});
+    for (size_t i = 0; i < slices.size(); ++i) {
+        const int at = slices[i] ? 2 : 0;
+        out.push_back({Kind::Token, image_ids[at], 0, false});
+        out.push_back({Kind::Picture, -1, (int) i, false});
+        out.push_back({Kind::Token, image_ids[at + 1], 0, !sound && i + 1 == slices.size()});
+    }
+    if (sound) out.push_back({Kind::Audio, -1, 0, true});
+    if (text) out.push_back({Kind::Text, -1, 0, !sound && slices.empty()});
+    return out;
+}
+
 bool parse_token_ranges(const std::string& text, int n_vocab, std::vector<int>& ids) {
     ids.clear();
     size_t at = 0;

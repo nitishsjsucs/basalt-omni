@@ -104,22 +104,22 @@ model::Result DuplexSession::unit_rows(const DuplexRows& in, DuplexUnit& out) {
     if (window_.length() + need > m.context())
         return fail({model::Status::Refused, "minicpmo duplex: a unit of " + std::to_string(need) + " positions does not fit the context"});
     const int64_t start = s_.length();
-    // the read; `decide` is where the unit's logits are taken
-    const int32_t open = ids.unit_open;
-    if (const model::Result e = tokens(&open, 1, nullptr); !e.ok()) return fail(e);
-    for (size_t i = 0; i < in.pictures.size(); ++i) {
-        const DuplexPicture& p = in.pictures[i];
-        const int32_t a = p.slice ? g.slice_open : g.image_open, b = p.slice ? g.slice_close : g.image_close;
-        const bool decide = !sound && i + 1 == in.pictures.size();
-        model::Result e = tokens(&a, 1, nullptr);
-        if (e.ok()) e = rows(p.rows, kImageRows, nullptr);
-        if (e.ok()) e = tokens(&b, 1, decide ? pending_.data() : nullptr);
+    // the read, in the checkpoint's order; one read's logits are the unit's
+    const int image_ids[4] = {g.image_open, g.image_close, g.slice_open, g.slice_close};
+    std::vector<bool> slices;
+    for (const DuplexPicture& p : in.pictures) slices.push_back(p.slice);
+    for (const DuplexRead& r : duplex_reads(ids.unit_open, image_ids, slices, sound, text)) {
+        float* const logits = r.decide ? pending_.data() : nullptr;
+        const int32_t token = r.token;
+        model::Result e;
+        switch (r.kind) {
+        case DuplexRead::Kind::Token: e = tokens(&token, 1, logits); break;
+        case DuplexRead::Kind::Picture: e = rows(in.pictures[(size_t) r.index].rows, kImageRows, logits); break;
+        case DuplexRead::Kind::Audio: e = rows(in.audio, in.audio_rows, logits); break;
+        case DuplexRead::Kind::Text: e = tokens(in.text, in.n_text, logits); break;
+        }
         if (!e.ok()) return fail(e);
     }
-    if (sound)
-        if (const model::Result e = rows(in.audio, in.audio_rows, pending_.data()); !e.ok()) return fail(e);
-    if (text)
-        if (const model::Result e = tokens(in.text, in.n_text, !frames && !sound ? pending_.data() : nullptr); !e.ok()) return fail(e);
     // the write
     std::vector<double> draws((size_t) settings_.budget * 2);
     for (double& u : draws) u = uniform();
