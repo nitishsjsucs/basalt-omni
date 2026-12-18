@@ -305,7 +305,7 @@ target_link_libraries(minicpmo_kernels PUBLIC ${_gpu_runtime_target})
 add_library(model_minicpmo STATIC src/models/minicpmo/adapter.cpp src/models/minicpmo/pack.cpp src/models/minicpmo/model.cpp
   src/models/minicpmo/memory_plan.cpp src/models/minicpmo/prompt.cpp src/models/minicpmo/session.cpp
   src/models/minicpmo/session_decode.cpp src/models/minicpmo/session_forward.cpp src/models/minicpmo/session_prompt.cpp
-  src/models/minicpmo/session_state.cpp src/models/minicpmo/vision_glue.cpp)
+  src/models/minicpmo/session_state.cpp src/models/minicpmo/vision_glue.cpp src/models/minicpmo/duplex.cpp)
 target_include_directories(model_minicpmo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src PRIVATE ${_gpu_include_directories})
 target_link_libraries(model_minicpmo PUBLIC model engine_session minicpmo_kernels minicpmo_vision tokenizer session_core kernels
   window_gemm prefill_fp8 prefill_fp4 core ${_gpu_runtime_target})
@@ -326,6 +326,11 @@ if(BUILD_TESTING)
   # a picture through the CPU reference from a real pack (not a ctest: it needs the pack; port/verify/vision_ref_check.py)
   add_executable(minicpmo_vision_ref src/models/minicpmo/vision/reference_tool.cpp)
   target_link_libraries(minicpmo_vision_ref PRIVATE minicpmo_vision warnings)
+  # the duplex session's rules (the two-draw sampler, a unit's write) against the checkpoint's own (CPU)
+  add_executable(minicpmo_duplex_test tests/models/minicpmo/duplex_test.cpp src/models/minicpmo/duplex.cpp)
+  target_include_directories(minicpmo_duplex_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include)
+  target_link_libraries(minicpmo_duplex_test PRIVATE warnings)
+  basalt_cpu_test(NAME minicpmo_duplex COMMAND minicpmo_duplex_test ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/minicpmo/duplex_cases.tsv)
   # the same for a clip of audio (port/verify/audio_ref_check.py)
   add_executable(minicpmo_audio_ref src/models/minicpmo/audio/reference_tool.cpp)
   target_link_libraries(minicpmo_audio_ref PRIVATE minicpmo_vision warnings)

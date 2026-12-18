@@ -1,0 +1,86 @@
+// src/models/minicpmo/duplex.hpp - the rules of MiniCPM-o's full-duplex session, as the checkpoint's MiniCPMODuplex and
+// its StreamDecoder run them: how a token is drawn, and what a one-second unit writes once its input is read.
+//
+// A unit's first token is the decision: <|listen|> ends the unit in silence, anything else is speech (normally <|speak|>,
+// then text). A terminator (<|listen|>, <|chunk_eos|>, <|chunk_tts_eos|>) is read back and ends the unit; at the budget
+// <|chunk_eos|> is forced; mid-turn a drawn <|listen|> becomes <|tts_bos|>; <|turn_eos|> ends the turn; </unit> closes.
+// Nothing here touches the card: the session reads tokens and hands back rows of logits through DuplexFeed.
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace basalt::models::minicpmo {
+
+/// The session's tokens (the pack's minicpmo.duplex.* ids).
+struct DuplexIds {
+    int unit_open = -1, unit_close = -1, listen = -1, speak = -1, chunk_eos = -1, turn_eos = -1, chunk_tts_eos = -1, tts_bos = -1;
+};
+
+/// The checkpoint's defaults (_default_duplex_params).
+struct DuplexSettings {
+    float temperature = 0.7f, top_p = 0.8f, repetition = 1.05f;
+    int top_k = 100;
+    int window = 512;      ///< drawn tokens the repetition penalty looks back over
+    int budget = 20;       ///< a unit's steps: budget - 1 draws, then <|chunk_eos|> is forced
+};
+
+/// StreamDecoder.decode: two draws a token. The first, from the row's own distribution, only asks whether the token is
+/// <|chunk_eos|>. The second forbids <|chunk_eos|> and the `forbidden` ids, divides the logit of every token drawn among
+/// the last `window` by the penalty (whatever its sign, as the checkpoint does), applies the temperature, keeps the top-k
+/// logits and of those the nucleus (every token up to and including the first that takes the cumulative probability past
+/// top-p), and draws from what is left. A draw takes a uniform number in [0, 1) and walks the distribution in token order.
+class DuplexSampler {
+public:
+    DuplexSampler(int chunk_eos, std::vector<int> forbidden, DuplexSettings s);
+    /// The second draw's distribution of a row [n]: (token, probability), in token order.
+    std::vector<std::pair<int, double>> filtered(const float* logits, int n) const;
+    /// One token of the row from two uniform numbers; a token of the second draw is recorded for the penalty.
+    int draw(const float* logits, int n, double u1, double u2);
+    const std::vector<int>& drawn() const { return drawn_; }
+    const DuplexSettings& settings() const { return s_; }
+
+private:
+    int chunk_eos_;
+    std::vector<int> forbidden_;
+    DuplexSettings s_;
+    std::vector<int> drawn_;
+};
+
+/// What the session does for a unit: reads one token at the conversation's end and gives the row of logits after it.
+struct DuplexFeed {
+    virtual ~DuplexFeed() = default;
+    /// False with `err` when the read fails. `logits` ([n], valid until the next call) is not asked for a forced token.
+    virtual bool feed(int token, bool want_logits, const float*& logits, std::string& err) = 0;
+};
+
+/// A unit's written part.
+struct DuplexUnit {
+    std::vector<int> read;       ///< every token read back into the conversation, in order, </unit> last
+    std::vector<int> text;       ///< the unit's tokens to show: what was drawn, <|speak|> and the terminator aside
+    std::vector<int> spoken;     ///< the tokens whose final-norm states condition the speech: every step's but the first
+    bool listen = false;         ///< the unit ended on <|listen|>
+    bool end_of_turn = false;    ///< its last spoken token was <|turn_eos|>
+};
+
+/// The session's rules across units: whether a turn is open.
+class DuplexDriver {
+public:
+    DuplexDriver(DuplexIds ids, DuplexSampler sampler, int n_vocab);
+    /// The unit's write, from `pending`, the logits after the last row the unit read. `uniform`: two numbers in [0, 1) a draw,
+    /// in order. False with `err` when a read fails or the numbers run out.
+    bool write_unit(const float* pending, DuplexFeed& feed, const std::vector<double>& uniform, size_t& used, DuplexUnit& out,
+                    std::string& err);
+    bool turn_ended() const { return turn_ended_; }
+    const DuplexSampler& sampler() const { return sampler_; }
+
+private:
+    DuplexIds ids_;
+    DuplexSampler sampler_;
+    int n_vocab_;
+    bool turn_ended_ = true;     ///< no turn is open: a drawn <|listen|> stands
+};
+
+}  // namespace basalt::models::minicpmo
