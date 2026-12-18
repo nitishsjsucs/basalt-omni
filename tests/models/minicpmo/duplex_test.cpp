@@ -1,8 +1,9 @@
 // tests/models/minicpmo/duplex_test.cpp - the duplex session's rules against the checkpoint's own (CPU only).
-//   minicpmo_duplex_test <tests/data/minicpmo/duplex_cases.tsv>
+//   minicpmo_duplex_test <tests/data/minicpmo/duplex_cases.tsv> <tests/data/minicpmo/duplex_window.tsv>
 // The file holds what StreamDecoder.decode and the unit's loop of MiniCPMODuplex.streaming_generate write for 40 sessions of
 // six units, over rows of logits a formula gives (a hash of the session's seed, the row and the token, and boosts that
 // steer a unit towards each rule), each draw at a recorded uniform number. The driver must read back the same tokens.
+// The second file holds what StreamDecoder.enforce_window leaves of sessions of scripted unit lengths.
 #include "models/minicpmo/duplex.hpp"
 
 #include <cstdio>
@@ -61,8 +62,8 @@ struct Rows final : DuplexFeed {
 }  // namespace
 
 int main(int argc, char** argv) {
-    if (argc < 2) {
-        std::fprintf(stderr, "usage: minicpmo_duplex_test duplex_cases.tsv\n");
+    if (argc < 3) {
+        std::fprintf(stderr, "usage: minicpmo_duplex_test duplex_cases.tsv duplex_window.tsv\n");
         return 2;
     }
     std::ifstream in(argv[1]);
@@ -132,12 +133,54 @@ int main(int argc, char** argv) {
             ++failures;
         }
     }
+    // the window: after every unit the session is as long as the checkpoint's, and what went is one range after the prefix
+    int window_cases = 0, window_units = 0, drops = 0;
+    std::ifstream win(argv[2]);
+    for (std::string line; std::getline(win, line);) {
+        if (line.empty() || line[0] == '#') continue;
+        const std::vector<std::string> f = split(line, '\t');
+        if (f.size() < 5 || f[0] != "case") continue;
+        const int64_t prefix = std::atoll(f[3].c_str());
+        DuplexWindow w(std::atoll(f[1].c_str()), std::atoll(f[2].c_str()));
+        w.open(prefix);
+        ++window_cases;
+        int64_t before = prefix;
+        for (size_t i = 4; i < f.size(); ++i) {
+            const int64_t len = std::atoll(f[i].c_str()), after = std::atoll(f[i].substr(f[i].find(':') + 1).c_str());
+            const std::pair<int64_t, int64_t> gone = w.unit(len);
+            ++window_units, drops += gone.second > 0;
+            if (w.length() != after || gone.first != prefix || before + len - gone.second != after) {
+                std::printf("FAIL: window case %d, unit %zu: %lld positions left, the checkpoint keeps %lld\n", window_cases, i - 3,
+                            (long long) w.length(), (long long) after);
+                ++failures;
+                break;
+            }
+            before = after;
+        }
+    }
+    if (window_cases != 24 || !drops) {
+        std::printf("FAIL: %d window cases read (24), %d drops\n", window_cases, drops);
+        ++failures;
+    }
+    {   // the pack's forbidden tokens: ascending ranges
+        std::vector<int> got;
+        const bool ok = parse_token_ranges("7-8 94-96 200 284", 285, got);
+        if (!ok || got != std::vector<int>{7, 8, 94, 95, 96, 200, 284} || !parse_token_ranges("", 10, got) || !got.empty()) {
+            std::printf("FAIL: the forbidden tokens' ranges\n");
+            ++failures;
+        }
+        for (const char* bad_text : {"7-", "9-8", "3 3", "5 2", "285", "1,2", " 1", "1  2", "-3", "4-x"})
+            if (parse_token_ranges(bad_text, 285, got)) {
+                std::printf("FAIL: \"%s\" is no list of ranges\n", bad_text);
+                ++failures;
+            }
+    }
     if (sessions != 40 || units != 240 || !listens || !budgets || !turns || !swaps) {
         std::printf("FAIL: %d sessions and %d units read (40 and 240), %d listens, %d budgets, %d ends of turn, %d substitutions: each rule must occur\n",
                     sessions, units, listens, budgets, turns, swaps);
         ++failures;
     }
-    std::printf("%d units of %d sessions (%d listen, %d at the budget, %d end a turn), %s\n", units, sessions, listens, budgets, turns,
-                failures ? "FAILED" : "all ok");
+    std::printf("%d units of %d sessions (%d listen, %d at the budget, %d end a turn); %d units of %d window cases (%d drops): %s\n",
+                units, sessions, listens, budgets, turns, window_units, window_cases, drops, failures ? "FAILED" : "all ok");
     return failures ? 1 : 0;
 }

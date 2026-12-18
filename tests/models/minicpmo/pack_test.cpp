@@ -68,6 +68,10 @@ int main() {
         check(g.n_head == 4 && g.n_kv == 2 && g.head_dim == 128 && g.q_dim() == 512 && g.kv_dim() == 256, "the attention's heads");
         check(g.rms_eps == 1e-6f && g.rope_base == 1e6f && g.context_length == 4096 && g.image_token == 7, "eps, rotary base, context, placeholder");
         check(p.tensors.size() == good.tensors.size() && p.tensors.size() == (size_t) (4 + 2 * 18), "every tensor is in the table");
+        check(p.duplex.all() && p.duplex.unit_open == 20 && p.duplex.unit_close == 21 && p.duplex.listen == 22 && p.duplex.speak == 23 &&
+                  p.duplex.chunk_eos == 24 && p.duplex.turn_eos == 25 && p.duplex.chunk_tts_eos == 26 && p.duplex.tts_bos == 27 &&
+                  p.duplex_forbidden == std::vector<int>{30, 31, 32, 33, 40},
+              "the duplex session's tokens and the ids it never draws");
         const TensorRef* q = p.find("blk.1.attn_q.weight");
         const basalt::core::ModelFile::Section* sec = p.file.find("gguf");
         check(q && sec && q->type == kTypeF8 && q->bytes == 512u * 256 && q->shape.size() == 2 && q->shape[0] == 256 && q->shape[1] == 512,
@@ -178,6 +182,15 @@ int main() {
         p = good;
         p.kv.erase("tokenizer.ggml.tokens");
         refused(p, "geometry is incomplete", "no vocabulary");
+        for (const char* forbidden : {"", "\"30-33 4100\"", "\"33-30\""}) {   // a pack that opens, and runs no duplex session
+            p = good;
+            if (*forbidden) p.kv["minicpmo.duplex.forbidden_tokens"] = forbidden;
+            else p.kv.erase("minicpmo.duplex.forbidden_tokens");
+            const minicpmo_tiny::TempFile f("minicpmo_pack_test_noduplex.basalt");
+            Pack q;
+            std::string e;
+            check(p.write(f.path) && open_pack(f.path, q, e) && !q.duplex.all(), "without its list of forbidden tokens a pack names no duplex session");
+        }
     }
     {   // a file whose metadata the adapter refuses
         minicpmo_tiny::Pack p = good;

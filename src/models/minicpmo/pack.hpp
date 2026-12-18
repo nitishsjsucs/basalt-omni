@@ -5,6 +5,7 @@
 
 #include "basalt/core/model_file.hpp"
 #include "basalt/models/minicpmo/kernels.hpp"
+#include "models/minicpmo/duplex.hpp"
 
 #include <cstdint>
 #include <map>
@@ -48,6 +49,9 @@ constexpr int kTypeNvfp4Planes = 45;   ///< NVFP4 planes (kernels/nvfp4_planes.h
 struct Pack {
     core::ModelFile file;
     Geometry geo;
+    /// The duplex session's tokens and the ids it never draws (minicpmo.duplex.*); not all() in a pack without them.
+    DuplexIds duplex;
+    std::vector<int> duplex_forbidden;
     std::map<std::string, TensorRef> tensors;
 
     const TensorRef* find(const std::string& n) const {

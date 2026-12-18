@@ -46,6 +46,17 @@ bool open_pack(const std::string& path, Pack& p, std::string& err) {
     g.image_open = token("image_start_token_id"), g.image_close = token("image_end_token_id");
     g.slice_open = token("slice_start_token_id"), g.slice_close = token("slice_end_token_id");
     g.newline = token("newline_token_id");
+    const auto duplex = [&](const char* key) {
+        const Json* j = kv->get(std::string("minicpmo.duplex.") + key);
+        return j && j->is_number() && j->num() >= 0 && j->num() < g.n_vocab ? (int) j->num() : -1;
+    };
+    DuplexIds& d = p.duplex;
+    d.unit_open = duplex("unit_start_token_id"), d.unit_close = duplex("unit_end_token_id");
+    d.listen = duplex("listen_token_id"), d.speak = duplex("speak_token_id");
+    d.chunk_eos = duplex("chunk_eos_token_id"), d.turn_eos = duplex("turn_eos_token_id");
+    d.chunk_tts_eos = duplex("chunk_tts_eos_token_id"), d.tts_bos = duplex("tts_bos_token_id");
+    if (const Json* j = kv->get("minicpmo.duplex.forbidden_tokens"); !j || !j->is_string() || !parse_token_ranges(j->s, g.n_vocab, p.duplex_forbidden))
+        d = DuplexIds{};   // a pack without the list runs no duplex session: its sampler would not be the checkpoint's
     if (!missing.empty()) {
         err = path + ": meta.gguf_kv lacks " + missing;
         return false;

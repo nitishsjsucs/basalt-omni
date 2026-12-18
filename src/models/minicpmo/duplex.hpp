@@ -17,7 +17,15 @@ namespace basalt::models::minicpmo {
 /// The session's tokens (the pack's minicpmo.duplex.* ids).
 struct DuplexIds {
     int unit_open = -1, unit_close = -1, listen = -1, speak = -1, chunk_eos = -1, turn_eos = -1, chunk_tts_eos = -1, tts_bos = -1;
+    bool all() const {
+        return unit_open >= 0 && unit_close >= 0 && listen >= 0 && speak >= 0 && chunk_eos >= 0 && turn_eos >= 0 && chunk_tts_eos >= 0 &&
+               tts_bos >= 0;
+    }
 };
+
+/// The pack's minicpmo.duplex.forbidden_tokens: ascending ranges, "first-last" or one id, a space between. False for
+/// text that is not that or names an id outside the vocabulary.
+bool parse_token_ranges(const std::string& text, int n_vocab, std::vector<int>& ids);
 
 /// The checkpoint's defaults (_default_duplex_params).
 struct DuplexSettings {
@@ -63,6 +71,29 @@ struct DuplexUnit {
     std::vector<int> spoken;     ///< the tokens whose final-norm states condition the speech: every step's but the first
     bool listen = false;         ///< the unit ended on <|listen|>
     bool end_of_turn = false;    ///< its last spoken token was <|turn_eos|>
+};
+
+/// The session's window, the checkpoint's "basic" mode (StreamDecoder.enforce_window): the positions a session holds are
+/// its protected prefix, then its units in order. When a unit's end leaves more than `high` positions, the oldest units go
+/// until at most `low` are left; the prefix never goes. The units that go are the first after the prefix, so they are one
+/// range of positions.
+class DuplexWindow {
+public:
+    DuplexWindow(int64_t high, int64_t low) : high_(high), low_(low) {}
+    /// The session starts over with a prefix of `positions`.
+    void open(int64_t positions) {
+        prefix_ = positions;
+        units_.clear();
+    }
+    /// A unit of `positions` ended. The range to drop now, first and count (count 0: none).
+    std::pair<int64_t, int64_t> unit(int64_t positions);
+    int64_t length() const;
+    int64_t prefix() const { return prefix_; }
+    size_t units() const { return units_.size(); }
+
+private:
+    int64_t high_, low_, prefix_ = 0;
+    std::vector<int64_t> units_;
 };
 
 /// The session's rules across units: whether a turn is open.

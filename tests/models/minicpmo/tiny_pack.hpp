@@ -257,6 +257,13 @@ inline Pack make_pack(const Geo& g, uint32_t seed = 1, Values* values = nullptr)
             {"minicpmo.rope.freq_base", num(g.rope_base)},
             {"minicpmo.context_length", std::to_string(g.context)},
             {"minicpmo.image_token_id", std::to_string(g.image_token)},
+            // the duplex session's tokens: <unit> 20, </unit> 21, listen 22, speak 23, chunk_eos 24, turn_eos 25,
+            // chunk_tts_eos 26, tts_bos 27; never drawn: 30 to 33 and 40
+            {"minicpmo.duplex.unit_start_token_id", "20"}, {"minicpmo.duplex.unit_end_token_id", "21"},
+            {"minicpmo.duplex.listen_token_id", "22"}, {"minicpmo.duplex.speak_token_id", "23"},
+            {"minicpmo.duplex.chunk_eos_token_id", "24"}, {"minicpmo.duplex.turn_eos_token_id", "25"},
+            {"minicpmo.duplex.chunk_tts_eos_token_id", "26"}, {"minicpmo.duplex.tts_bos_token_id", "27"},
+            {"minicpmo.duplex.forbidden_tokens", "\"30-33 40\""},
             {"tokenizer.ggml.pre", "\"qwen2\""}};
     {
         std::string tokens = "[";

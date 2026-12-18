@@ -147,4 +147,44 @@ bool DuplexDriver::write_unit(const float* pending, DuplexFeed& feed, const std:
     return true;
 }
 
+bool parse_token_ranges(const std::string& text, int n_vocab, std::vector<int>& ids) {
+    ids.clear();
+    size_t at = 0;
+    const auto number = [&](int64_t& v) {
+        const size_t from = at;
+        for (v = 0; at < text.size() && text[at] >= '0' && text[at] <= '9' && v <= n_vocab; ++at) v = v * 10 + (text[at] - '0');
+        return at > from;
+    };
+    while (at < text.size()) {
+        int64_t first = 0, last = 0;
+        if (!number(first)) return false;
+        last = first;
+        if (at < text.size() && text[at] == '-') {
+            ++at;
+            if (!number(last)) return false;
+        }
+        if (last < first || last >= n_vocab || (!ids.empty() && first <= ids.back())) return false;
+        for (int64_t t = first; t <= last; ++t) ids.push_back((int) t);
+        if (at < text.size() && text[at++] != ' ') return false;
+    }
+    return true;
+}
+
+std::pair<int64_t, int64_t> DuplexWindow::unit(int64_t positions) {
+    if (positions > 0) units_.push_back(positions);
+    int64_t now = length();
+    if (now <= high_) return {prefix_, 0};
+    int64_t gone = 0;
+    size_t n = 0;
+    while (now - gone > low_ && n < units_.size()) gone += units_[n++];
+    units_.erase(units_.begin(), units_.begin() + (ptrdiff_t) n);
+    return {prefix_, gone};
+}
+
+int64_t DuplexWindow::length() const {
+    int64_t n = prefix_;
+    for (const int64_t u : units_) n += u;
+    return n;
+}
+
 }  // namespace basalt::models::minicpmo
