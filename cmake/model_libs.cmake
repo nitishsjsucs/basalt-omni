@@ -306,7 +306,7 @@ add_library(model_minicpmo STATIC src/models/minicpmo/adapter.cpp src/models/min
   src/models/minicpmo/memory_plan.cpp src/models/minicpmo/prompt.cpp src/models/minicpmo/session.cpp
   src/models/minicpmo/session_decode.cpp src/models/minicpmo/session_forward.cpp src/models/minicpmo/session_prompt.cpp
   src/models/minicpmo/session_state.cpp src/models/minicpmo/vision_glue.cpp src/models/minicpmo/audio_glue.cpp
-  src/models/minicpmo/duplex.cpp src/models/minicpmo/duplex_session.cpp)
+  src/models/minicpmo/duplex.cpp src/models/minicpmo/duplex_session.cpp src/models/minicpmo/session_live.cpp)
 target_include_directories(model_minicpmo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src PRIVATE ${_gpu_include_directories})
 target_link_libraries(model_minicpmo PUBLIC model engine_session minicpmo_kernels minicpmo_vision tokenizer session_core kernels
   window_gemm prefill_fp8 prefill_fp4 core ${_gpu_runtime_target})

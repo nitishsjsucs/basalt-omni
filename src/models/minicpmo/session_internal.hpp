@@ -24,6 +24,7 @@
 #include "basalt/model/batch_driver.hpp"
 #include "basalt/models/minicpmo/kernels.hpp"
 #include "basalt/program/expert_spill.hpp"
+#include "models/minicpmo/duplex_session.hpp"
 #include "models/minicpmo/model.hpp"
 #include "models/minicpmo/prompt.hpp"
 
@@ -133,6 +134,8 @@ public:
     /// after the last one are its decision (duplex.hpp).
     model::Result decode_rows(const float* rows, int n, int64_t pos, float* logits);
     MiniCpmModel& model() { return m_; }
+    // session_live.cpp: the engine's LIVE line, a duplex session on this session (duplex_session.hpp)
+    model::Result live_command(const std::string& words, std::string& reply, bool& open) override;
     int64_t length() const { return (int64_t) hist_.size(); }
     void kv_trim(int64_t positions) override;
     std::string kv_pool_line() const override;
@@ -180,6 +183,7 @@ private:
     int history_len_ = 0;
     bk::SamplerParams sampling_;
     int head_rows_ = 0;
+    std::unique_ptr<DuplexSession> live_;    // the LIVE line's duplex session, once one was opened
 };
 
 }  // namespace basalt::models::minicpmo
