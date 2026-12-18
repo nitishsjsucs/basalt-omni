@@ -5,6 +5,7 @@
 // its mel [80][frames]; with --stream the sound is read a duplex unit at a time (any length) and OUT gets every unit's 10
 // rows. port/verify/audio_ref_check.py holds them against the checkpoint's own modules.
 #include "basalt/core/model_file.hpp"
+#include "basalt/log.hpp"
 #include "models/minicpmo/audio/reference.hpp"
 
 #include <algorithm>
@@ -28,7 +29,7 @@ bool write_floats(const std::string& path, const std::vector<float>& v) {
 
 int main(int argc, char** argv) {
     if (argc < 4) {
-        std::fprintf(stderr, "usage: minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE | --stream]\n");
+        log::raw("usage: minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE | --stream]\n");
         return 2;
     }
     const std::string mel_path = argc > 5 && !std::strcmp(argv[4], "--mel") ? argv[5] : "";
@@ -36,13 +37,13 @@ int main(int argc, char** argv) {
     core::ModelFile file;
     OmniSection section;
     if (!file.open(argv[1], err) || !section.open(file.range("omni/audio"), err)) {
-        std::fprintf(stderr, "%s: %s\n", argv[1], err.c_str());
+        log::error("basalt minicpmo audio", "%s: %s", argv[1], err.c_str());
         return 1;
     }
     const OmniSection::Tensor* proj = section.tensor("audio_projection_layer.linear2.weight");
     AudioReference ref;
     if (!proj || proj->shape.size() != 2 || !ref.init(section, (int) proj->shape[0], 0, err)) {
-        std::fprintf(stderr, "%s: %s\n", argv[1], err.empty() ? "omni/audio has no projection" : err.c_str());
+        log::error("basalt minicpmo audio", "%s: %s", argv[1], err.empty() ? "omni/audio has no projection" : err.c_str());
         return 1;
     }
     std::ifstream in(argv[2], std::ios::binary);
@@ -59,7 +60,7 @@ int main(int argc, char** argv) {
         while (at + (size_t) st.unit_samples() <= pcm.size()) {
             const int n = st.unit_samples();
             if (!ref.unit(st, pcm.data() + at, part, err)) {
-                std::fprintf(stderr, "unit %d: %s\n", st.units, err.c_str());
+                log::error("basalt minicpmo audio", "unit %d: %s", st.units, err.c_str());
                 return 1;
             }
             at += (size_t) n;
@@ -70,13 +71,13 @@ int main(int argc, char** argv) {
         return write_floats(argv[3], rows) ? 0 : 1;
     }
     if (!ref.encode_clip(pcm.data(), (int) pcm.size(), rows, n_rows, err)) {
-        std::fprintf(stderr, "%s: %s\n", argv[2], err.c_str());
+        log::error("basalt minicpmo audio", "%s: %s", argv[2], err.c_str());
         return 1;
     }
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     std::printf("%.2f s of audio: %d rows of %d in %.0f ms on the CPU\n", (double) pcm.size() / kAudioRate, n_rows, ref.n_embd(), ms);
     if (!write_floats(argv[3], rows) || (!mel_path.empty() && !write_floats(mel_path, mel_clip(pcm.data(), (int) pcm.size(), frames)))) {
-        std::fprintf(stderr, "cannot write the output\n");
+        log::error("basalt minicpmo audio", "cannot write the output");
         return 1;
     }
     return 0;

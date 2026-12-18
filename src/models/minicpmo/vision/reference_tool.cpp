@@ -5,6 +5,7 @@
 // [pictures][64][width]; --tower FILE the tower's rows of the overview [patches][1152]. The plan goes to standard output.
 // port/verify/vision_ref_check.py holds both against the checkpoint's own modules.
 #include "basalt/core/model_file.hpp"
+#include "basalt/log.hpp"
 #include "basalt/vision/preprocess.hpp"
 #include "models/minicpmo/vision/reference.hpp"
 
@@ -38,7 +39,7 @@ bool write_floats(const std::string& path, const std::vector<float>& v) {
 
 int main(int argc, char** argv) {
     if (argc < 4) {
-        std::fprintf(stderr, "usage: minicpmo_vision_ref PACK.basalt IMAGE OUT [--max-slices N] [--tower FILE]\n");
+        log::raw("usage: minicpmo_vision_ref PACK.basalt IMAGE OUT [--max-slices N] [--tower FILE]\n");
         return 2;
     }
     int max_slices = kMaxSlices;
@@ -51,17 +52,17 @@ int main(int argc, char** argv) {
     core::ModelFile file;
     OmniSection section;
     if (!file.open(argv[1], err) || !section.open(file.range("omni/vision"), err)) {
-        std::fprintf(stderr, "%s: %s\n", argv[1], err.c_str());
+        log::error("basalt minicpmo vision", "%s: %s", argv[1], err.c_str());
         return 1;
     }
     const OmniSection::Tensor* query = section.tensor("resampler.query");
     if (!query || query->shape.size() != 2) {
-        std::fprintf(stderr, "%s: omni/vision has no resampler.query\n", argv[1]);
+        log::error("basalt minicpmo vision", "%s: omni/vision has no resampler.query", argv[1]);
         return 1;
     }
     VisionReference ref;
     if (!ref.init(section, (int) query->shape[1], 0, err)) {
-        std::fprintf(stderr, "%s: %s\n", argv[1], err.c_str());
+        log::error("basalt minicpmo vision", "%s: %s", argv[1], err.c_str());
         return 1;
     }
     std::vector<uint8_t> bytes;
@@ -69,7 +70,7 @@ int main(int argc, char** argv) {
     ImagePlan plan;
     if (!read_file(argv[2], bytes) || !vision::decode_image(bytes.data(), bytes.size(), img, err) ||
         !plan_image(img.w, img.h, max_slices, plan, err)) {
-        std::fprintf(stderr, "%s: %s\n", argv[2], err.empty() ? "cannot read it" : err.c_str());
+        log::error("basalt minicpmo vision", "%s: %s", argv[2], err.empty() ? "cannot read it" : err.c_str());
         return 1;
     }
     std::printf("picture %d x %d: overview %d x %d, slices %d x %d of %d x %d, %d pictures, a block of %d rows\n", img.w, img.h, plan.ow,
@@ -83,7 +84,7 @@ int main(int argc, char** argv) {
             if (at == 0 && name == "tower") tower.assign(d, d + n);
         };
         if (!ref.encode(p, rows, err, tap)) {
-            std::fprintf(stderr, "picture %d: %s\n", at, err.c_str());
+            log::error("basalt minicpmo vision", "picture %d: %s", at, err.c_str());
             return 1;
         }
         all.insert(all.end(), rows.begin(), rows.end());
@@ -92,7 +93,7 @@ int main(int argc, char** argv) {
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     std::printf("%d pictures in %.0f ms on the CPU\n", at, ms);
     if (!write_floats(argv[3], all) || (!tower_path.empty() && !write_floats(tower_path, tower))) {
-        std::fprintf(stderr, "cannot write the output\n");
+        log::error("basalt minicpmo vision", "cannot write the output");
         return 1;
     }
     return 0;
