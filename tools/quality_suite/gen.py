@@ -4,11 +4,12 @@
 DATA_DIR holds the six public datasets (see docs/precision/quality-suite.md). Output: OUT_DIR/corpus.jsonl (corpus_smoke.jsonl
 with --smoke), one conversation per line: {id, source, ids}. Token ids are exact (prompt ids from the chat template +
 generated ids), never re-tokenized. The chat markup follows the checkpoint's family (common.chat_family): Gemma 4's
-chat template, or Qwen4's own encoder (encoding_qwen4.py in the checkpoint) with reasoning effort off."""
+chat template, Qwen4's own encoder (encoding_qwen4.py in the checkpoint) with reasoning effort off, or a Qwen3 text
+checkpoint's chat template with thinking off (MiniCPM-o 4.5's language model, written by minicpmo_llm.py)."""
 import argparse, glob, gzip, importlib, json, os, random, re, sys, time
 import pandas as pd
 from transformers import AutoTokenizer
-from common import chat_family, qwen4_special_ids, special_ids
+from common import chat_family, chatml_next_turn_text, qwen4_special_ids, special_ids
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True, help="BF16 checkpoint directory (tokenizer, chat template and weights)")
@@ -26,9 +27,10 @@ os.makedirs(args.out, exist_ok=True)
 MODEL_DIR, D = args.model, args.data
 rng = random.Random(1234)
 FAMILY = chat_family(MODEL_DIR)
-QWEN4 = FAMILY == "qwen4"
+QWEN4, QWEN3 = FAMILY == "qwen4", FAMILY == "qwen3"
+CHATML = QWEN4 or QWEN3   # turns between <|im_start|> and <|im_end|>, a prefilled empty think block
 tok = AutoTokenizer.from_pretrained(MODEL_DIR, trust_remote_code=QWEN4)  # Qwen4's tokenizer is the checkpoint's own code
-S = qwen4_special_ids(tok) if QWEN4 else special_ids(tok)
+S = qwen4_special_ids(tok) if CHATML else special_ids(tok)
 N = {"chat": 150, "code": 80, "reason": 60, "multi": 70, "tools": 50, "long": 7}
 SMOKE = args.smoke
 if SMOKE:
@@ -55,6 +57,17 @@ if QWEN4:
         segs = [s for s in encoder.encode([{"role": role, "content": content}], add_generation_prompt=True, reasoning_effort="off")
                 if not s.tag.startswith("sys/")]
         return tok.tokenize_segment("\n", allow_special=True) + [t for s in segs for t in tok.tokenize_segment(s.text, allow_special=s.allow_special)]
+
+if QWEN3:
+    # the checkpoint's template with thinking off: the empty <think></think> block is part of the prompt
+    def render(messages, tools=None):
+        return tok.apply_chat_template(messages, tools=tools, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+
+    def prompt_ids(messages, tools=None):
+        return enc(render(messages, tools))
+
+    def next_turn(role, content):
+        return enc(chatml_next_turn_text(render, role, content))
 
 convs = []  # {id, source, ids, users: [remaining user texts], tools_info, max_tokens}
 # chat: ultrachat (MIT); about half get a second turn
@@ -131,12 +144,12 @@ _kw = dict(moe_backend=args.moe_backend) if args.moe_backend else {}
 if QWEN4: _kw["trust_remote_code"] = True
 llm = LLM(MODEL_DIR, dtype="bfloat16", cpu_offload_gb=args.offload_gb, max_model_len=args.max_model_len, max_num_seqs=args.max_seqs, gpu_memory_utilization=0.92,
           max_num_batched_tokens=4096, enable_prefix_caching=False, seed=0, disable_log_stats=False, **_kw)
-END = S["<|im_end|>"] if QWEN4 else S["<turn|>"]  # end of the assistant turn
-stops = [END] if QWEN4 else [S["<turn|>"], S["<|tool_response>"]]
+END = S["<|im_end|>"] if CHATML else S["<turn|>"]  # end of the assistant turn
+stops = [END] if CHATML else [S["<turn|>"], S["<|tool_response>"]]
 
-def qwen4_next(c, g):
-    """After a Qwen4 assistant turn (ended by <|im_end|>): a tool call gets the dataset's canned result as a tool turn (once;
-    a second call ends the conversation), a pending user turn follows, or the conversation is done."""
+def chatml_next(c, g):
+    """After a Qwen4 or Qwen3 assistant turn (ended by <|im_end|>): a tool call gets the dataset's canned result as a tool
+    turn (once; a second call ends the conversation), a pending user turn follows, or the conversation is done."""
     if S["<tool_call>"] in g:
         if c.get("tool_resp") is None: c["done"] = True; return
         c["ids"] += next_turn("tool", c["tool_resp"])
@@ -161,7 +174,7 @@ while True:
         if fin == "stop" and (not g or g[-1] not in stops): g.append(END)
         c["ids"] += g; c["ngen"] += len(g)
         if fin != "stop": c["done"] = True; continue
-        if QWEN4: qwen4_next(c, g); continue
+        if CHATML: chatml_next(c, g); continue
         if g[-1] == S["<|tool_response>"]:
             name = re.search(r"call:([\w.-]+)", tok.decode(g[:-0 or None], skip_special_tokens=False))
             try: v = json.loads(c["tool_resp"])

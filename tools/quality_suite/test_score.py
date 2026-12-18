@@ -1,5 +1,6 @@
 """Tests for tools/quality_suite: the scorer's KLD, top-1 and PPL on a toy reference with known values, the Basalt rows
-reader, the role masks (Gemma 4, Qwen4) and the smoke slice. CPU only; vLLM is not needed."""
+reader, the role masks (Gemma 4, Qwen4, Qwen3), the smoke slice and MiniCPM-o's language model written as a checkpoint of
+its own. CPU only; vLLM is not needed."""
 import json
 import subprocess
 import sys
@@ -12,6 +13,7 @@ from safetensors.numpy import load_file, save_file
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+import minicpmo_llm  # noqa: E402
 import score  # noqa: E402
 
 # Two conversations: BOS plus assistant tokens (roles 0 1 1 1 and 0 1 1). Rows exist where the next token has a role.
@@ -291,10 +293,118 @@ class RolesTest(unittest.TestCase):
         self.assertEqual(roles[35:37], [1, 1])                 # text and the end of turn
         self.assertEqual(roles[37], 2)                         # the newline after <|im_end|>
 
+    def test_qwen3_blank_line_after_the_think_block_is_the_templates(self):
+        Q = {"<|im_start|>": 1, "<|im_end|>": 2, "<think>": 3, "</think>": 4, "<tool_call>": 5, "<|endoftext|>": 6}
+        A, NL, NL2 = 50, 9, 10
+        # a user turn, the assistant header with "<think>\n\n</think>\n\n", then the reply, which itself starts with a blank line
+        ids = [1, 42, NL, 43, 2, NL, 1, A, NL, 3, NL2, 4, NL2, NL2, 60, 2, NL]
+        self.assertEqual(common.qwen4_roles(ids, Q, A, [NL2]).tolist(), [2] * 13 + [1, 1, 1] + [2])
+        self.assertEqual(common.qwen4_roles(ids, Q, A).tolist(), [2] * 12 + [1, 1, 1, 1] + [2])
+
+    def test_qwen3_turns_after_a_reply_come_from_the_template(self):
+        def render(messages):   # the turns of a Qwen3 template, thinking off
+            out = ""
+            for i, m in enumerate(messages):
+                if m["role"] == "tool":
+                    out += ("<|im_start|>user" if messages[i - 1]["role"] != "tool" else "") + "\n<tool_response>\n" + m["content"] + "\n</tool_response>"
+                    out += "<|im_end|>\n" if i + 1 == len(messages) or messages[i + 1]["role"] != "tool" else ""
+                else:
+                    out += "<|im_start|>" + m["role"] + "\n" + m["content"] + "<|im_end|>\n"
+            return out + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        head = "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        self.assertEqual(common.chatml_next_turn_text(render, "user", "And then?"), "\n<|im_start|>user\nAnd then?<|im_end|>\n" + head)
+        self.assertEqual(common.chatml_next_turn_text(render, "tool", '{"t": 21}'),
+                         '\n<|im_start|>user\n<tool_response>\n{"t": 21}\n</tool_response><|im_end|>\n' + head)
+        with self.assertRaises(SystemExit):
+            common.chatml_next_turn_text(lambda m: "no turn end", "user", "x")
+
+    def test_qwen3_is_a_family_and_a_whole_minicpmo_checkpoint_is_sent_to_its_exporter(self):
+        with tempfile.TemporaryDirectory() as d:
+            for mt, want in (("qwen3", "qwen3"), ("qwen4", "qwen4"), ("gemma4_text", "gemma4")):
+                Path(d, "config.json").write_text(json.dumps({"model_type": mt}))
+                self.assertEqual(common.chat_family(d), want)
+            Path(d, "config.json").write_text(json.dumps({"model_type": "minicpmo"}))
+            with self.assertRaises(SystemExit) as e:
+                common.chat_family(d)
+            self.assertIn("minicpmo_llm.py", str(e.exception))
+
     def test_smoke_slice(self):
         off = np.cumsum([0] + [100] * 41 + [6000])             # 42 conversations, the last one long
         self.assertEqual(common.smoke_convs(off), [0, 20, 40])
         self.assertEqual(common.smoke_convs(off, stride=20, max_len=50), [])
+
+
+class MiniCPMoLlmTest(unittest.TestCase):
+    """minicpmo_llm.py: the llm.* tensors of a MiniCPM-o checkpoint as a Qwen3 text checkpoint."""
+    CONFIG = {"model_type": "minicpmo", "architectures": ["MiniCPMO"], "vocab_size": 11, "hidden_size": 4, "intermediate_size": 8,
+              "num_hidden_layers": 1, "num_attention_heads": 2, "num_key_value_heads": 1, "head_dim": 2, "hidden_act": "silu",
+              "max_position_embeddings": 64, "initializer_range": 0.02, "rms_norm_eps": 1e-6, "use_cache": True,
+              "tie_word_embeddings": False, "rope_theta": 1000000, "rope_scaling": None, "attention_bias": False,
+              "use_sliding_window": False, "sliding_window": None, "max_window_layers": 1, "attention_dropout": 0.0,
+              "bos_token_id": 1, "eos_token_id": 2, "torch_dtype": "bfloat16", "transformers_version": "4.51.0",
+              "vision_config": {"hidden_size": 3}, "auto_map": {"AutoModel": "modeling_minicpmo.MiniCPMO"}}
+
+    def checkpoint(self, d):
+        rng = np.random.default_rng(3)
+        t = lambda *shape: rng.standard_normal(shape).astype(np.float16)
+        shards = {"model-00001-of-00002.safetensors": {"apm.conv1.weight": t(3, 2), "llm.model.embed_tokens.weight": t(11, 4),
+                                                       "llm.model.layers.0.self_attn.q_norm.weight": t(2)},
+                  "model-00002-of-00002.safetensors": {"llm.lm_head.weight": t(11, 4), "vpm.embeddings.position_embedding.weight": t(5, 3),
+                                                       "llm.model.norm.weight": t(4), "tts.emb_text.weight": t(6, 2)}}
+        index = {}
+        for name, tensors in shards.items():
+            save_file(tensors, str(Path(d, name)))
+            index.update({k: name for k in tensors})
+        Path(d, "model.safetensors.index.json").write_text(json.dumps({"metadata": {}, "weight_map": index}))
+        Path(d, "config.json").write_text(json.dumps(self.CONFIG))
+        Path(d, "tokenizer_config.json").write_text(json.dumps({"tokenizer_class": "MiniCPMOTokenizerFast", "chat_template": "T",
+                                                                 "auto_map": {"AutoTokenizer": ["x", "y"]}, "eos_token": "<|im_end|>"}))
+        for name in minicpmo_llm.TOKENIZER_FILES + ("generation_config.json",):
+            Path(d, name).write_text(json.dumps({"file": name}))
+        return shards
+
+    def test_the_language_model_alone_under_its_own_names(self):
+        with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
+            shards = self.checkpoint(src)
+            n, total = minicpmo_llm.export(src, dst)
+            want = {k[4:]: v for tensors in shards.values() for k, v in tensors.items() if k.startswith("llm.")}
+            self.assertEqual((n, total), (len(want), sum(v.nbytes for v in want.values())))
+            self.assertEqual(len(want), 4)
+            index = json.loads(Path(dst, "model.safetensors.index.json").read_text())
+            self.assertEqual(sorted(index["weight_map"]), sorted(want))
+            self.assertEqual(index["metadata"]["total_size"], total)
+            got = {}
+            for name in sorted(set(index["weight_map"].values())):
+                part = load_file(str(Path(dst, name)))
+                self.assertTrue(all(index["weight_map"][k] == name for k in part))
+                got.update(part)
+            self.assertEqual(sorted(got), sorted(want))
+            for k, v in want.items():
+                self.assertEqual(got[k].dtype, v.dtype)
+                self.assertEqual(got[k].tobytes(), v.tobytes(), k)
+            cfg = json.loads(Path(dst, "config.json").read_text())
+            self.assertEqual((cfg["model_type"], cfg["architectures"]), ("qwen3", ["Qwen3ForCausalLM"]))
+            self.assertEqual({k: cfg[k] for k in minicpmo_llm.CONFIG_KEYS}, {k: self.CONFIG[k] for k in minicpmo_llm.CONFIG_KEYS})
+            self.assertFalse({"vision_config", "auto_map"} & set(cfg))
+            tk = json.loads(Path(dst, "tokenizer_config.json").read_text())
+            self.assertEqual((tk["tokenizer_class"], tk["chat_template"], tk["eos_token"]), ("Qwen2TokenizerFast", "T", "<|im_end|>"))
+            self.assertNotIn("auto_map", tk)
+            for name in minicpmo_llm.TOKENIZER_FILES + ("generation_config.json",):
+                self.assertEqual(Path(dst, name).read_text(), Path(src, name).read_text())
+            self.assertEqual(common.chat_family(dst), "qwen3")
+
+    def test_pointers_and_other_checkpoints_are_refused(self):
+        with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
+            self.checkpoint(src)
+            Path(src, "model-00002-of-00002.safetensors").write_text("version https://git-lfs.github.com/spec/v1\noid sha256:0\nsize 1\n")
+            with self.assertRaises(SystemExit) as e:
+                minicpmo_llm.export(src, dst)
+            self.assertIn("git-lfs pointer", str(e.exception))
+        with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
+            self.checkpoint(src)
+            Path(src, "config.json").write_text(json.dumps(dict(self.CONFIG, model_type="qwen3")))
+            with self.assertRaises(SystemExit):
+                minicpmo_llm.export(src, dst)
 
 
 if __name__ == "__main__":
