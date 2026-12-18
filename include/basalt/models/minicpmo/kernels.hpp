@@ -96,6 +96,12 @@ struct Prep {
 };
 void attn_prep(const Prep& p, int rows, void* stream);
 
+/// Positions [first, first + count) of a conversation dropped: the cells of [first + count, first + count + n) move down
+/// to [first, first + n). A key is stored rotated at its position, so each moved key is turned back by `count` positions
+/// (in fp32, rounded to fp16 again); a value moves as it is. Nothing else changes: the kept cells keep what they attended
+/// to, as the checkpoint's sliding window leaves them. count >= 1 and first + count + n within the tables' positions.
+void kv_rebase(const SegKv& kv, const LayerShape& sh, RopeTab rope, int64_t first, int64_t count, int64_t n, void* stream);
+
 /// Attention of each row over its conversation's cells [0, pos]. The keys are split in chunks by the row's own key count
 /// (so a row's bits do not depend on the other rows), each chunk a block, the chunks merged by a second kernel.
 struct Attn {

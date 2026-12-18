@@ -83,6 +83,27 @@ model::Result Session::kv_back(int64_t positions) {
     return {refused ? model::Status::Refused : model::Status::Error, "minicpmo: " + err};
 }
 
+model::Result Session::drop_positions(int64_t first, int64_t count) {
+    if (stale_) return stale();
+    const int64_t len = (int64_t) hist_.size();
+    if (first < 0 || count < 1 || first + count > len) return {model::Status::Error, "minicpmo: a range to drop past the conversation"};
+    if (cudaStreamSynchronize(stream_) != cudaSuccess) return {model::Status::Error, "minicpmo: the session stream failed"};
+    try {
+        for (int l = 0; l < g_.n_layers; ++l) kv_rebase(caches_[(size_t) l], g_.shape(), m_.rope(), first, count, len - first - count, stream_);
+    } catch (const std::exception& e) {
+        stale_ = true;
+        return {model::Status::Error, std::string("minicpmo: ") + e.what()};
+    }
+    if (cudaStreamSynchronize(stream_) != cudaSuccess) {
+        stale_ = true;
+        return {model::Status::Error, "minicpmo: dropping a range failed"};
+    }
+    hist_.erase(hist_.begin() + first, hist_.begin() + first + count);
+    kv_trim(len - count);   // the cells past the new length go back to the pool
+    head_rows_ = 0;
+    return {};
+}
+
 // a slot that holds nothing gives back its logits and window graphs (their memory is counted in the pool's)
 void Session::kv_trim(int64_t positions) {
     if (positions <= 0) {

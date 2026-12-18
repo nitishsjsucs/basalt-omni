@@ -4,7 +4,8 @@
 // causal. The kernels take the q weights with the scale folded in (fold_attn_scale); the reference divides the scores.
 // Checks: the preparation (the queries, the cache cells: the values bitwise the projections' fp16), the decode attention
 // (short and chunked key runs), its bf16 output, a batch window of two conversations bitwise equal to each alone, the
-// prompt attention against the same reference and split anywhere bitwise equal to one call; then microbench lines.
+// prompt attention against the same reference and split anywhere bitwise equal to one call, a dropped range of positions
+// against the same cells written at their new positions; then microbench lines.
 #include "basalt/models/minicpmo/kernels.hpp"
 
 #include "basalt/kernels/bf16_bits.hpp"
@@ -350,6 +351,42 @@ void prompt_case(const char* name, const LayerShape& sh, int past, int C, std::m
     for (void* p : {(void*) qp, (void*) one, (void*) two, (void*) dpos}) cudaFree(p);
 }
 
+// Positions [first, first + count) dropped from a conversation of P: the cells after them must be what attn_prep writes
+// for the same projections at their new positions. The values are the very bits; a key was rounded to fp16, turned and
+// rounded again, so it sits within two fp16 steps of the key written afresh.
+void rebase_case(const char* name, const LayerShape& sh, int P, int first, int count, std::mt19937& rng) {
+    const Layer L = make_layer(sh, P, rng);
+    const int kd = L.kd(), qd = L.qd(), moved = P - first - count;
+    const Card c(L, P), fresh(L, P);
+    float* qp = room<float>((size_t) kRows * qd);
+    std::vector<int32_t> pos((size_t) P), newpos((size_t) P);
+    for (int i = 0; i < P; ++i) pos[(size_t) i] = i, newpos[(size_t) i] = i < first + count ? i : i - count;
+    int32_t *dpos = dev(pos), *dnew = dev(newpos);
+    for (int p0 = 0; p0 < P; p0 += kRows) attn_prep(c.prep(L, p0, dpos + p0, qp), std::min<int>(kRows, P - p0), nullptr);
+    // the reference: the kept positions' projections written at the positions they move to (the dropped rows first, so the
+    // moved ones overwrite the cells they share)
+    for (int p0 = 0; p0 < P; p0 += kRows) attn_prep(fresh.prep(L, p0, dnew + p0, qp), std::min<int>(kRows, P - p0), nullptr);
+    kv_rebase({c.ck, c.cv, 0}, sh, c.rope, first, count, moved, nullptr);
+    cudaDeviceSynchronize();
+    const size_t n = (size_t) (first + moved) * kd;
+    const std::vector<__half> gk = host((const __half*) c.ck, n), gv = host((const __half*) c.cv, n);
+    const std::vector<__half> wk = host((const __half*) fresh.ck, n), wv = host((const __half*) fresh.cv, n);
+    double ek = 0;
+    bool v_same = true, prefix_same = true;
+    for (size_t i = 0; i < n; ++i) {
+        const double a = __half2float(gk[i]), b = __half2float(wk[i]);
+        if (i < (size_t) first * kd) prefix_same = prefix_same && std::memcmp(&gk[i], &wk[i], 2) == 0;
+        else ek = std::max(ek, std::fabs(a - b) / std::max(std::fabs(b), 1e-2));
+        v_same = v_same && std::memcmp(&gv[i], &wv[i], 2) == 0;
+    }
+    char line[200];
+    std::snprintf(line, sizeof line, "%s: a dropped range's keys are those written at the new positions (relative)", name);
+    expect(ek < 4e-3, line, ek);
+    expect(v_same, "  the moved values: the very bits", 0.0);
+    expect(prefix_same, "  the cells before the range: untouched", 0.0);
+    for (void* p : {(void*) qp, (void*) dpos, (void*) dnew}) cudaFree(p);
+}
+
 // Microbench lines: the decode attention of one row over P keys, the prompt attention of C rows after `past` positions
 // (cache contents random).
 void bench(const LayerShape& sh, std::mt19937& rng) {
@@ -427,6 +464,9 @@ int main() {
     prompt_case("4x128, 1 kv (group 4), 300 rows after 1,500", {4, 1}, 1500, 300, rng);
     prompt_case("16x128, 16 kv (group 1), 77 rows after 40", {16, 16}, 40, 77, rng);
     prompt_case("32x128, 2 kv (group 16), 150 rows after 900", {32, 2}, 900, 150, rng);
+    rebase_case("32x128, 8 kv, 700 positions, 150 dropped after 40", model, 700, 40, 150, rng);
+    rebase_case("32x128, 8 kv, 3,000 positions, 37 dropped after 5 (many launches)", model, 3000, 5, 37, rng);
+    rebase_case("4x128, 1 kv, 500 positions, the first 300 dropped", {4, 1}, 500, 0, 300, rng);
     bench(model, rng);
     std::printf("%s\n", failures ? "FAILED" : "all ok");
     return failures ? 1 : 0;

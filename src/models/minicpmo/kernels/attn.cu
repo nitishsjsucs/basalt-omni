@@ -12,6 +12,7 @@
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <string>
@@ -106,6 +107,36 @@ __global__ void __launch_bounds__(128) prep_kernel(Prep p, int rows) {
     for (int i = 0; i < D; ++i) cell[i] = __float2half_rn(x[i]);
 }
 
+// ---- a dropped range: grid (cell, key head), one warp a head row. Cell src + i goes to dst + i; the key turned by -shift
+// positions (the pair (x_i, x_{i+64}) by the angle's cos and sin: x_i c + x_{i+64} s, x_{i+64} c - x_i s), the value as it is.
+// A launch's sources and destinations do not overlap (kv_rebase moves at most `shift` cells a launch).
+__global__ void __launch_bounds__(32) rebase_kernel(SegKv c, RopeTab t, int n_kv, int64_t src, int64_t dst, int shift) {
+    const int lane = threadIdx.x, head = blockIdx.y;
+    const int64_t i = blockIdx.x;
+    const size_t from = (size_t) kv_elem(c.cs, src + i, n_kv, head) + lane * D, to = (size_t) kv_elem(c.cs, dst + i, n_kv, head) + lane * D;
+    const __half* k = static_cast<const __half*>(c.k) + from;
+    const __half* v = static_cast<const __half*>(c.v) + from;
+    float x[D], other[D];
+    __half keep[D];
+#pragma unroll
+    for (int j = 0; j < D; ++j) x[j] = __half2float(k[j]), keep[j] = v[j];
+#pragma unroll
+    for (int j = 0; j < D; ++j) other[j] = __shfl_xor_sync(0xffffffffu, x[j], 16);
+    const bool hi = lane >= 16;
+    const float2* lo_row = reinterpret_cast<const float2*>(t.lo) + (size_t) (shift & 255) * (HD / 2);
+    const float2* hi_row = reinterpret_cast<const float2*>(t.hi) + (size_t) (shift >> 8) * (HD / 2);
+    __half* ko = static_cast<__half*>(c.k) + to;
+    __half* vo = static_cast<__half*>(c.v) + to;
+#pragma unroll
+    for (int j = 0; j < D; ++j) {
+        const int d = (lane & 15) * D + j;
+        const float2 a = hi_row[d], b = lo_row[d];
+        const float co = a.x * b.x - a.y * b.y, si = a.y * b.x + a.x * b.y;
+        ko[j] = __float2half_rn(hi ? x[j] * co - other[j] * si : x[j] * co + other[j] * si);
+        vo[j] = keep[j];
+    }
+}
+
 // ---- decode attention: the chunks on the tensor cores (attn_mma.cu), then their merge
 
 // grid (row * n_head): the row's chunks merged in chunk order, each chunk's weight exp(max - M) computed once.
@@ -161,6 +192,19 @@ void rope_tables(double base, int64_t positions, float* lo, float* hi) {
             hi[((size_t) a * h + i) * 2 + 1] = (float) std::sin((double) (a * 256) * f);
         }
     }
+}
+
+void kv_rebase(const SegKv& kv, const LayerShape& sh, RopeTab rope, int64_t first, int64_t count, int64_t n, void* stream) {
+    if (n <= 0) return;
+    check_shape(sh);
+    if (count < 1 || first < 0) throw std::invalid_argument("minicpmo kv_rebase: an empty or negative range");
+    // at most `count` cells a launch, in ascending order: a launch reads cells no launch before it wrote and writes none it reads
+    for (int64_t at = 0; at < n; at += count) {
+        const int64_t m = std::min(count, n - at);
+        rebase_kernel<<<dim3((unsigned) m, (unsigned) sh.n_kv), 32, 0, (cudaStream_t) stream>>>(kv, rope, sh.n_kv, first + count + at, first + at,
+                                                                                                 (int) count);
+    }
+    check("kv_rebase");
 }
 
 size_t attn_scratch_floats(int rows, int n_head) { return (size_t) rows * n_head * kMaxChunks * (HD + 2); }

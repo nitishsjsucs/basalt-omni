@@ -123,6 +123,11 @@ public:
     model::Result save_cells(std::vector<core::ConversationKv>& kv, int64_t positions) override;
     model::Result restore_cells(const std::vector<core::ConversationKv>& kv, int64_t positions) override;
     model::Result kv_back(int64_t positions) override;
+    /// The duplex session's window (duplex.hpp): positions [first, first + count) leave the conversation, the cells after
+    /// them move down with their keys turned back by `count` positions (kv_rebase), and the next read goes on at the
+    /// conversation's new length. Refused past what the session has read.
+    model::Result drop_positions(int64_t first, int64_t count);
+    int64_t length() const { return (int64_t) hist_.size(); }
     void kv_trim(int64_t positions) override;
     std::string kv_pool_line() const override;
     int prefill_window_rows() const override { return kChunk; }
