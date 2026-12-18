@@ -199,6 +199,7 @@ model::Result MiniCpmModel::plan(const model::LoadRequest& req, core::LoadPlan& 
 
     // [vision] the vision modules, on the CPU: no card memory to size around
     if (req.vision && !stage_vision(err)) return fail("vision: " + err);
+    if (req.vision && !stage_audio(err)) return fail("audio: " + err);
 
     // the context: what the weights leave, less the card's spare
     size_t free_b = 0, total_b = 0;

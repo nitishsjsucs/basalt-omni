@@ -291,4 +291,21 @@ bool AudioReference::encode_clip(const float* pcm, int n, std::vector<float>& ro
     return true;
 }
 
+bool AudioReference::encode_sound(const float* pcm, int64_t n, std::vector<float>& rows, int& n_rows, std::string& err) const {
+    const int64_t piece = (int64_t) 30 * kAudioRate;
+    rows.clear();
+    for (int64_t at = 0; at < n; at += piece) {
+        std::vector<float> part;
+        int got = 0;
+        if (!encode_clip(pcm + at, (int) std::min(piece, n - at), part, got, err)) return false;
+        rows.insert(rows.end(), part.begin(), part.end());
+    }
+    n_rows = (int) (rows.size() / (size_t) n_embd_);
+    if (n_rows < 1) {
+        err = "the sound is too short: under a tenth of a second";
+        return false;
+    }
+    return true;
+}
+
 }  // namespace basalt::models::minicpmo

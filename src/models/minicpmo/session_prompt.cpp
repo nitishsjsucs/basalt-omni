@@ -2,6 +2,8 @@
 // rows from outside.
 #include "models/minicpmo/session_internal.hpp"
 
+#include "models/minicpmo/audio/wav.hpp"
+
 namespace basalt::models::minicpmo {
 
 // A prompt read in pieces of the canonical grid (each ends at the next multiple of kChunk of the absolute position): a
@@ -64,11 +66,12 @@ model::Result Session::prefill_chunk(const model::PrefillRequest& r) {
     return {};
 }
 
-// [vision] A picture's block of rows (vision/plan.hpp): what the request's run of placeholders stands for. The rows are
-// placed as a sequence, so the grid stays empty.
+// [vision] A media file's rows, what the request's run of placeholders stands for: a picture's block (vision/plan.hpp), or
+// the rows of a sound (a WAV file; audio/reference.hpp). The rows are placed as a sequence, so the grid stays empty.
 model::Result Session::encode_image(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, model::ImageGrid& grid) {
     std::string err;
-    if (!m_.encode_picture(data, bytes, rows, n_rows, err)) return {model::Status::Error, "minicpmo: " + err};
+    const bool ok = is_wav(data, bytes) ? m_.encode_sound(data, bytes, rows, n_rows, err) : m_.encode_picture(data, bytes, rows, n_rows, err);
+    if (!ok) return {model::Status::Error, "minicpmo: " + err};
     grid = {};
     return {};
 }

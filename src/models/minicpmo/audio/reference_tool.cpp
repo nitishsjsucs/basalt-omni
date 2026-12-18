@@ -1,12 +1,14 @@
 // src/models/minicpmo/audio/reference_tool.cpp - minicpmo_audio_ref: a clip through the CPU reference of the audio
 // modules, from a real pack (not a ctest: it needs the pack).
-//   minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE | --stream]
+//   minicpmo_audio_ref PACK.basalt PCM.f32|SOUND.wav OUT [--mel FILE | --stream]
 // PCM.f32 is raw fp32 mono at 16 kHz. As a clip (at most 30 s) OUT gets its rows as raw fp32 [rows][width] and --mel FILE
 // its mel [80][frames]; with --stream the sound is read a duplex unit at a time (any length) and OUT gets every unit's 10
-// rows. port/verify/audio_ref_check.py holds them against the checkpoint's own modules.
+// rows. A WAV file is read as a chat request's clip is (any form and length the engine takes, cut every 30 s).
+// port/verify/audio_ref_check.py holds them against the checkpoint's own modules.
 #include "basalt/core/model_file.hpp"
 #include "basalt/log.hpp"
 #include "models/minicpmo/audio/reference.hpp"
+#include "models/minicpmo/audio/wav.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -29,7 +31,7 @@ bool write_floats(const std::string& path, const std::vector<float>& v) {
 
 int main(int argc, char** argv) {
     if (argc < 4) {
-        log::raw("usage: minicpmo_audio_ref PACK.basalt PCM.f32 OUT [--mel FILE | --stream]\n");
+        log::raw("usage: minicpmo_audio_ref PACK.basalt PCM.f32|SOUND.wav OUT [--mel FILE | --stream]\n");
         return 2;
     }
     const std::string mel_path = argc > 5 && !std::strcmp(argv[4], "--mel") ? argv[5] : "";
@@ -53,6 +55,16 @@ int main(int argc, char** argv) {
     std::vector<float> rows;
     int n_rows = 0, frames = 0;
     const auto t0 = std::chrono::steady_clock::now();
+    if (const uint8_t* bytes = reinterpret_cast<const uint8_t*>(raw.data()); is_wav(bytes, raw.size())) {
+        if (!read_wav(bytes, raw.size(), pcm, err) || !ref.encode_sound(pcm.data(), (int64_t) pcm.size(), rows, n_rows, err)) {
+            log::error("basalt minicpmo audio", "%s: %s", argv[2], err.c_str());
+            return 1;
+        }
+        const double wms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        std::printf("%.2f s of sound from a WAV file: %d rows of %d in %.0f ms on the CPU\n", (double) pcm.size() / kAudioRate, n_rows,
+                    ref.n_embd(), wms);
+        return write_floats(argv[3], rows) ? 0 : 1;
+    }
     if (argc > 4 && !std::strcmp(argv[4], "--stream")) {
         AudioStream st;
         std::vector<float> part;

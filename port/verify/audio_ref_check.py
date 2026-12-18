@@ -119,6 +119,27 @@ for seconds, seed in ((1.0, 1), (3.21, 2), (12.34, 3)):
           f"{rel:.2e}, least cosine {cos:.6f}")
     ok = ok and rel < 2e-2 and cos > 0.9995 and float(np.abs(got_mel - want_mel).max()) < 2e-2
 
+# ---- a WAV file longer than 30 s, as a chat request's clip: the processor cuts it every 30 s, each piece a clip of its own
+import wave
+
+long_pcm = (sound(41.7, 4) * 20000).round().clip(-32768, 32767).astype(np.int16)
+wav_path, out = Path(tmp.name, "long.wav"), Path(tmp.name, "long.f32")
+with wave.open(str(wav_path), "wb") as w:
+    w.setnchannels(1), w.setsampwidth(2), w.setframerate(16000)
+    w.writeframes(long_pcm.tobytes())
+as_read = long_pcm.astype(np.float32) / 32768.0
+want = np.concatenate([theirs(as_read[i:i + 480000])[1] for i in range(0, len(as_read), 480000)])
+r = subprocess.run([tool, pack, str(wav_path), str(out)], capture_output=True, text=True)
+if r.returncode:
+    print(r.stdout, r.stderr)
+    sys.exit(1)
+got = np.fromfile(out, np.float32).reshape(-1, want.shape[1])
+n_formula = ((math.ceil(len(as_read) / 160) - 1) // 2 + 1 - 5) // 5 + 1      # get_audio_placeholder's count for the whole clip
+rel = float(np.linalg.norm(got - want) / np.linalg.norm(want)) if got.shape == want.shape else float("inf")
+print(f"41.7 s WAV: {r.stdout.strip()}")
+print(f"   rows {got.shape} (the checkpoint's {want.shape}, its placeholder count {n_formula}): relative error {rel:.2e}")
+ok = ok and rel < 2e-2 and len(got) == n_formula
+
 # ---- streamed: the checkpoint's streaming mel and its encoder with the cache, as MiniCPMODuplex drives them
 import logging
 import types

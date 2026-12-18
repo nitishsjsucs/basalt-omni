@@ -64,6 +64,9 @@ public:
     bool unit(AudioStream& st, const float* pcm, std::vector<float>& rows, std::string& err) const;
     /// A whole clip: its mel through the stem, then a second at a time. rows: [(frames' / kAudioPool)][n_embd].
     bool encode_clip(const float* pcm, int n, std::vector<float>& rows, int& n_rows, std::string& err) const;
+    /// A sound of any length as the checkpoint's processor reads one in a chat request: cut every 30 s, each piece a clip
+    /// of its own, the pieces' rows in order.
+    bool encode_sound(const float* pcm, int64_t n, std::vector<float>& rows, int& n_rows, std::string& err) const;
     int n_embd() const { return n_embd_; }
 
 private:

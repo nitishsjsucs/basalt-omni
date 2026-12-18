@@ -9,6 +9,7 @@
 #include "basalt/model/batch_driver.hpp"
 #include "basalt/model/memory_plan.hpp"
 #include "basalt/models/minicpmo/kernels.hpp"
+#include "models/minicpmo/audio/reference.hpp"    // [vision]
 #include "models/minicpmo/pack.hpp"
 #include "models/minicpmo/vision/reference.hpp"   // [vision]
 
@@ -87,6 +88,12 @@ public:
     /// slices, 64 rows each between their wrapper tokens' own rows). False with `err` without --vision or for a file that is
     /// no picture.
     bool encode_picture(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, std::string& err) const;
+    /// [vision] With --vision: a WAV file's rows [n_rows][n_embd], 10 a second (audio/reference.hpp). The prompt writes
+    /// <|audio_start|> and <|audio_end|> around their placeholders itself. False with `err` without --vision, for a file
+    /// that is no WAV, or for a sound whose rows the context could not hold.
+    bool encode_sound(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, std::string& err) const;
+    /// [vision] The audio modules for a live stream (the duplex session's units); null without --vision.
+    const AudioReference* audio() const { return audio_on_ ? &audio_ : nullptr; }
 
 private:
     int64_t kv_floor_ = 0;   // --kv-pool: the tokens held from start (core::kKvFloorFull: every slot at the whole context)
@@ -108,6 +115,11 @@ private:
     VisionReference vision_;
     std::vector<float> wrap_rows_;           ///< [kWrapRows][n_embd]
     bool vision_on_ = false;
+    /// [vision] The pack's omni/audio section into the CPU reference (audio_glue.cpp).
+    bool stage_audio(std::string& err);
+    OmniSection audio_section_;
+    AudioReference audio_;
+    bool audio_on_ = false;
 
     Pack pack_;
     model::ModelDesc desc_;
