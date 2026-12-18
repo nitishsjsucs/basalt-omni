@@ -109,6 +109,7 @@ def _text_of(content) -> str:
 
 IMAGE_PARTS = ("image_url", "input_image", "image")
 VIDEO_PARTS = ("video_url", "input_video", "video")
+AUDIO_PARTS = ("input_audio", "audio_url", "audio")
 VIDEO_OPTIONS = ("fps", "max_frames")         # a video part's own sampling, as vLLM takes them
 
 # client spellings of a thinking level -> minimal, low, medium, high, max or none; a dialect says what its template takes
@@ -168,7 +169,7 @@ def preserve_kwargs(value) -> dict:
 
 
 def _has_image(content) -> bool:
-    return isinstance(content, list) and any(isinstance(p, dict) and p.get("type") in IMAGE_PARTS + VIDEO_PARTS
+    return isinstance(content, list) and any(isinstance(p, dict) and p.get("type") in IMAGE_PARTS + VIDEO_PARTS + AUDIO_PARTS
                                              for p in content)
 
 
@@ -208,6 +209,28 @@ def _video_source(part: dict) -> str:
     return url if isinstance(url, str) else ""
 
 
+def _audio_source(part: dict) -> str:
+    """An audio part's source as a data: URL, http(s) URL or local path: OpenAI's input_audio ({"data", "format"}),
+    audio_url (a string or {"url"}), and an audio block with a "source" of type base64 or url, as an image block's."""
+    if part.get("type") == "audio" and part.get("source") is not None:
+        src = part.get("source")
+        if isinstance(src, str):
+            return src
+        src = src if isinstance(src, dict) else {}
+        if src.get("type") == "base64":
+            return f"data:{src.get('media_type', 'audio/wav')};base64,{src.get('data', '')}"
+        return src.get("url") or src.get("path") or ""
+    url = part.get("audio_url")
+    if url is None and isinstance(part.get("input_audio"), dict):
+        ia = part["input_audio"]
+        if ia.get("data"):
+            return f"data:audio/{ia.get('format') or 'wav'};base64,{ia['data']}"
+        url = ia.get("url")
+    if isinstance(url, dict):
+        url = url.get("url")
+    return url if isinstance(url, str) else ""
+
+
 def _video_item(part: dict) -> dict:
     """The template's video item: its source and the sampling the part asks for (on the part or in video_url)."""
     item = {"type": "video", "source": _video_source(part)}
@@ -221,8 +244,8 @@ def _video_item(part: dict) -> dict:
 
 
 def _parts_of(content):
-    """The one form of message and tool result content in every API: a string without images or videos, else its list
-    of text, image and video items. Documents become their text and page images first."""
+    """The one form of message and tool result content in every API: a string without images, videos or audio, else its
+    list of text, image, video and audio items. Documents become their text and page images first."""
     if isinstance(content, dict):
         content = [content]
     elif content is not None and not isinstance(content, (str, list)):
@@ -239,6 +262,8 @@ def _parts_of(content):
             items.append({"type": "image", "source": _image_source(part)})
         elif part.get("type") in VIDEO_PARTS:
             items.append(_video_item(part))
+        elif part.get("type") in AUDIO_PARTS:
+            items.append({"type": "audio", "source": _audio_source(part)})
         elif part.get("type") in ("text", "input_text", None) and "text" in part:
             text = part.get("text")
             if text is not None and not isinstance(text, str):
@@ -254,9 +279,9 @@ def images_of(messages: list[dict]) -> list[str]:
 
 
 def media_of(messages) -> list[dict]:
-    """The image and video items of the conversation in prompt order, each with the role of its message."""
+    """The image, video and audio items of the conversation in prompt order, each with the role of its message."""
     return [dict(item, role=m.get("role")) for m in messages if isinstance(m.get("content"), list)
-            for item in m["content"] if item.get("type") in ("image", "video")]
+            for item in m["content"] if item.get("type") in ("image", "video", "audio")]
 
 
 # Literal think and vision tags in message text must stay plain text, but the tokenizer would turn them into

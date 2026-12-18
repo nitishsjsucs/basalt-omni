@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from serve.engine import lifeline
-from serve.engine.image_source import VIDEO, ImageSources, load_image
+from serve.engine.image_source import AUDIO, VIDEO, ImageSources, load_image
 from serve.util.console import tagged
 
 # Reads of the encoder's pipe have a timeout: a read that never returns would hold the request turn for good.
@@ -351,6 +351,14 @@ class Vision:
     def read_video(self, source, allowed: ImageSources | None = None) -> bytes:
         """A video's bytes, read under the request's policy (VIDEO_MAX_BYTES at most). Decoding is the encoder's."""
         return load_image(source, allowed, VIDEO)
+
+    def read_audio(self, source, allowed: ImageSources | None = None) -> bytes:
+        """A sound's bytes, read under the request's policy (AUDIO_MAX_BYTES at most): a WAV file, which the engine's
+        encoder reads as it is. Other formats are refused here, before the encoder's turn."""
+        data = load_image(source, allowed, AUDIO)
+        if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+            raise ValueError("audio must be a WAV file (PCM or float); convert other formats first")
+        return data
 
     def unload(self):
         """Stop the encoder; encoded images stay cached on disk."""

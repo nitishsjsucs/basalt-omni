@@ -253,6 +253,15 @@ class ServicePrompt:
         prompt.max_new = max_new
         return prompt, self.thinking_on(kwargs), max_new
 
+    def _check_audio(self, sounds) -> None:
+        """Refuse, before anything is read, a request whose audio cannot reach the prompt."""
+        if not self.dialect.audio_start:
+            _refuse_images("this model reads no audio")
+        if not getattr(self.vision, "in_engine", False):
+            _refuse_images("this server was started without the model's encoders (--vision), so it cannot read audio")
+        if not all(item["source"] for item in sounds):
+            _refuse_images("audio must be a WAV file as a data: URL, an http(s) URL or a local file path")
+
     def _check_images(self, messages, images) -> None:
         """Refuse, before rendering, a request whose images cannot reach the prompt."""
         if self.vision is None:
@@ -282,28 +291,32 @@ class ServicePrompt:
     def _prompt_ids(self, messages, tools, kwargs, force, image_access, media):
         images = [item["source"] for item in media if item["type"] == "image"]
         videos = [item for item in media if item["type"] == "video"]
+        sounds = [item for item in media if item["type"] == "audio"]
         if images:
             self._check_images(messages, images)
         if videos:
             self._check_videos(videos)
+        if sounds:
+            self._check_audio(sounds)
         results, spliced = [], None
         if media:
             results = self._encode_media(media, images, videos, image_access)
             # each video's marker becomes its groups' text before the prompt is tokenized
             spliced = [self.dialect.video_text(r.times, r.rows) for r in results if not isinstance(r, int)] if videos else None
         ids = self.encode_prompt(messages, tools, kwargs, spliced, force)
-        if images:
+        if images or sounds:
             ids = self._expand_images(ids, [r for r in results if isinstance(r, int)])
         return ids
 
     def _expand_images(self, ids: list[int], counts: list[int]) -> list[int]:
-        """Each image's pad expanded to one per image token; a pad not after <|vision_start|> is message text."""
+        """Each image's pad, and each sound's, expanded to one per row; a pad not after <|vision_start|> (or the
+        dialect's audio start) is message text."""
         pad = self.tok.encode(self.dialect.image_pad, parse_special=True)[0]
-        start = self.tok.encode(self.dialect.image_start, parse_special=True)[0] if self.dialect.image_start else None
+        starts = {self.tok.encode(s, parse_special=True)[0] for s in (self.dialect.image_start, self.dialect.audio_start) if s}
         literal = self.tok.encode(self.dialect.image_pad, parse_special=False)
         out, k = [], 0
         for j, t in enumerate(ids):
-            if t == pad and (start is None or (j > 0 and ids[j - 1] == start)):
+            if t == pad and (not starts or (j > 0 and ids[j - 1] in starts)):
                 if k == len(counts):                    # more markers than images
                     _refuse_images("the prompt and its images do not match")
                 out += [pad] * counts[k]
@@ -429,8 +442,8 @@ class ServicePrompt:
         return now
 
     def _encode_media(self, media, images, videos, image_access) -> list:
-        """The request's images and videos read and encoded into one embeddings file in prompt order
-        (self.embeddings.path); per item its result: an image's token count, a video's VideoRows."""
+        """The request's images, sounds and videos read and encoded into one embeddings file in prompt order
+        (self.embeddings.path); per item its result: an image's or a sound's row count, a video's VideoRows."""
         if videos and getattr(self.vision, "in_engine", False):   # the engine's encoder says whether it reads video
             with self.fifo:
                 self.ensure_loaded()
@@ -442,6 +455,8 @@ class ServicePrompt:
             for item in media:
                 if item["type"] == "image":
                     datas.append(next(read))
+                elif item["type"] == "audio":
+                    datas.append(self.vision.read_audio(item["source"], image_access))
                 else:
                     data = self.vision.read_video(item["source"], image_access)
                     video_bytes += len(data)
@@ -469,8 +484,9 @@ class ServicePrompt:
                     if not videos:
                         self.embeddings.path, results = self.vision.encode(datas)
                     else:
-                        jobs = [(item["type"], data, None if item["type"] == "image" else
-                                 {"max_tokens": self.video_max_tokens, **{k: item[k] for k in ("fps", "max_frames") if k in item}})
+                        jobs = [("image", data, None) if item["type"] != "video" else      # a sound travels as an image does
+                                ("video", data, {"max_tokens": self.video_max_tokens,
+                                                 **{k: item[k] for k in ("fps", "max_frames") if k in item}})
                                 for item, data in zip(media, datas)]
                         self.embeddings.path, results = self.vision.encode_media(jobs)
                     ms = (time.monotonic() - started) * 1000
