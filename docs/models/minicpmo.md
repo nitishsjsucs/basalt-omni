@@ -1,9 +1,9 @@
 # MiniCPM-o 4.5
 
 OpenBMB's MiniCPM-o 4.5 (Apache-2.0), an omni model: a Qwen3 language model of 8 billion parameters with a vision tower, an
-audio encoder and a speech decoder around it. The engine runs the language model: text in, text out, with the same command
-as any model, `basalt serve PACK`. The pack carries the other modules; the engine does not read them yet. What it supports
-next to the others: [models](index.md).
+audio encoder and a speech decoder around it. The engine runs the language model and, with `--vision dynamic`, the vision
+modules: text and pictures in, text out, with the same command as any model, `basalt serve PACK`. The pack carries the
+audio and speech modules too; the engine does not read them yet. What it supports next to the others: [models](index.md).
 
 ## Pack
 
@@ -73,8 +73,24 @@ has one.
   prompt; the engine's tokenizer and the raw completion and tokenize routes split text as it arrives, so decomposed
   characters there get other ids than the checkpoint's.
 
+## Images
+
+`--vision dynamic` ([vision](../running.md#vision---vision)). A picture is read as the checkpoint's processor reads it: an
+overview resized to about 448 x 448 of area and, for a larger picture, up to 9 slices cut from a second resize (a 1920 x
+1080 screen: a 602 x 336 overview and 4 x 2 slices of 420 x 476). Each goes through the SigLIP tower (27 layers on
+14-pixel patches, a learned 70 x 70 position table looked up by bucket) and the resampler (64 queries, one
+cross-attention) and gives 64 rows; in the prompt each 64 stand between their wrapper tokens, `<image>` or `<slice>`, a
+row of slices a line, after the picture's `<image_id>`. The engine returns that whole block as rows, the wrappers' rows
+the text model's own, so a picture takes 66 tokens, or 66 for the overview and each slice and one per line break: 595 for
+that screen.
+
+The vision modules run on the CPU for now, in fp32 with the pack's BF16 weights (1.0 GiB in RAM, no card memory): the
+arithmetic the card's encoder will be held to. A picture or slice of 1,024 patches takes seconds, not milliseconds.
+
 ## Not measured
 
 Nothing here has run on a GPU: the kernels have a parity program (`minicpmo_kernels_parity`) and the whole model a
 reference test on a tiny pack (`minicpmo_model_ref`), both compiled and waiting for a card. Speed, the contexts that fit a
-card, parallel slots, sleep and wake, and the quality suite against the BF16 model are not measured.
+card, parallel slots, sleep and wake, and the quality suite against the BF16 model are not measured. The vision modules
+are checked on a CPU against the checkpoint's own (the slice plan, the position buckets, the tower and the resampler on the
+real weights, the prompt's layout); a picture has not been read by the text model on a card.

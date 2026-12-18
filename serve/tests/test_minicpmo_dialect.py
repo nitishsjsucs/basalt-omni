@@ -102,7 +102,8 @@ class Registry(unittest.TestCase):
         self.assertEqual(d.reasoning_close, "\n</think>\n\n")
         self.assertTrue(d.reasoning_wrap_up.endswith(d.reasoning_close))
         self.assertEqual(d.call_newlines, 2)            # the template's blank line between </think> and a call
-        self.assertEqual((d.image_pad, d.image_start, d.video_pad, d.video_marker), ("<unk>", "", "", ""))
+        self.assertEqual((d.image_pad, d.image_start, d.video_pad, d.video_marker), ("<unk>", "</image_id>", "", ""))
+        self.assertTrue(d.in_engine_vision)
         self.assertEqual(d.effort_turn, "")
         self.assertTrue(d.uses_template_source)
         self.assertFalse(d.thinks_in_blocks)
@@ -193,6 +194,23 @@ class Template(unittest.TestCase):
         begun = [USER, {"role": "assistant", "content": "The answer is"}]
         self.assertEqual(service().render_text(begun, None, {"enable_thinking": False})[0],
                          TURN_USER + HEADER + EMPTY + "The answer is")
+
+    def test_pictures_are_lines_numbered_over_the_conversation(self):
+        """A message of parts is its parts as lines, as the checkpoint's chat() joins them; a picture is its id and one
+        placeholder, the ids counting from 0 over the whole conversation."""
+        messages = [{"role": "user", "content": [{"type": "image", "source": "a"}, {"type": "text", "text": "What is this?"}]},
+                    {"role": "assistant", "content": "A cat."},
+                    {"role": "user", "content": [{"type": "text", "text": "And these two?"}, {"type": "image", "source": "b"},
+                                                 {"type": "image", "source": "c"}]}]
+        prompt = render(messages, enable_thinking=False)
+        self.assertEqual(prompt,
+                         "<|im_start|>user\n<image_id>0</image_id><unk>\nWhat is this?<|im_end|>\n"
+                         "<|im_start|>assistant\nA cat.<|im_end|>\n"
+                         "<|im_start|>user\nAnd these two?\n<image_id>1</image_id><unk>\n<image_id>2</image_id><unk><|im_end|>\n"
+                         "<|im_start|>assistant\n<think>\n\n</think>\n\n")
+        # a message that is one string is rendered as before
+        self.assertEqual(render([{"role": "user", "content": "hi"}], enable_thinking=False),
+                         "<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
 
     def test_an_empty_conversation_is_refused(self):
         with self.assertRaisesRegex(ValueError, "No messages"):

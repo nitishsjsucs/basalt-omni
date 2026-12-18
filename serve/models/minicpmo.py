@@ -17,6 +17,10 @@ model's to open, so a thinking reply starts "between": `<think>` first is its th
 result comes back as a user turn of `<tool_response>` blocks. The turn tokens, the stops, the thinking's close and the
 tools' OpenAI wrapper are the shared Qwen dialect's; the calls' form and where the thinking opens are this model's,
 and so is the Unicode NFC its tokenizer reads text in, which the rendered prompt is given here.
+
+A picture is a line of its message, `<image_id>N</image_id>` and one `<unk>` placeholder, N counting the conversation's
+pictures from 0 as the checkpoint's `chat()` numbers them. The engine's encoder gives the picture's whole block of rows
+(the overview and the slices, each between its wrapper tokens' own rows), and the server expands the placeholder to it.
 """
 from __future__ import annotations
 
@@ -29,6 +33,7 @@ from serve.frontend import CALL_END, CALL_START as CALL, THINK_END, Event, ToolC
 from serve.models.qwen import Qwen, _Renderer as QwenRenderer
 
 THINK = "<think>"
+IMAGE_ID, IMAGE_ID_END, PAD = "<image_id>", "</image_id>", "<unk>"
 # A call's opening as the template writes it: the name, then the arguments' object. Read as it arrives, it announces
 # the call and its arguments are streamed; a call object of another shape is read whole at its end.
 _HEAD = re.compile(r'\s*\{\s*"name"\s*:\s*("(?:[^"\\]|\\.)*")\s*,\s*"arguments"\s*:\s*(?=\{)')
@@ -317,8 +322,28 @@ class _Renderer(QwenRenderer):
     def render(self, messages, tools=None, add_generation_prompt=True, **kwargs):
         if not messages:
             raise frontend.TemplateRequestError("No messages provided.")
-        prompt = super().render(messages, tools=tools, add_generation_prompt=add_generation_prompt, **kwargs)
+        prompt = super().render(_lines(messages), tools=tools, add_generation_prompt=add_generation_prompt, **kwargs)
         return unicodedata.normalize("NFC", prompt)
+
+
+def _lines(messages):
+    """The template takes a message's content as one string. A message of parts becomes its parts as lines, the way the
+    checkpoint's chat() joins them, a picture as its id and one placeholder; the pictures count from 0 over the
+    conversation."""
+    out, n = [], 0
+    for m in messages:
+        content = m.get("content")
+        if isinstance(content, list):
+            lines = []
+            for item in content:
+                if item.get("type") == "image":
+                    lines.append(f"{IMAGE_ID}{n}{IMAGE_ID_END}{PAD}")
+                    n += 1
+                elif item.get("type") == "text":
+                    lines.append(item.get("text") or "")
+            m = dict(m, content="\n".join(lines))
+        out.append(m)
+    return out
 
 
 class MiniCPMo(Qwen):
@@ -326,8 +351,9 @@ class MiniCPMo(Qwen):
     JSON objects and the thinking block opened by the model."""
     name = "minicpmo"
     effort_turn = ""                    # the template has no effort levels and the model was taught no effort line
-    image_pad = "<unk>"                 # the pad of every embedding row, image or audio; this template writes none
-    image_start = ""
+    image_pad = PAD                     # the pad of every embedding row, image or audio
+    image_start = IMAGE_ID_END          # a picture's placeholder follows its id; <unk> elsewhere is a message's text
+    in_engine_vision = True             # the engine's encoder cuts the picture as the checkpoint's processor does: no sidecar
     video_pad = ""                      # the model has no video pad
     video_marker = ""
     # the pack's template: tools and several calls per turn, a leading system turn, and a thinking switch with no

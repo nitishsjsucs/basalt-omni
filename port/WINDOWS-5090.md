@@ -123,6 +123,20 @@ curl -sS http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application
 bin\basalt-bench.exe --model models\MiniCPM-o-4.5.basalt
 ```
 
+## 5b. A picture (M2)
+
+```bat
+bin\basalt.exe serve models\MiniCPM-o-4.5.basalt --max-context 16384 --reasoning-effort none --vision dynamic
+```
+
+then a chat request with an `image_url` part (a `data:` URL or a local path). **[needs the GPU]** for the last step only:
+the text model reading the rows. Everything before it is **[verified]** on a CPU against the checkpoint's own code: the
+slice plan over 1,076 sizes, the position buckets, the tower and the resampler on the real weights (worst relative error
+1.6e-5; `port/verify/vision_ref_check.py`), and the prompt's layout against the checkpoint's processor and tokenizer
+(`port/verify/image_prompt_check.py`). The pack must be converted from this branch: it names the tokens around a picture's
+rows (`minicpmo.vision.*`). The encoder runs on the CPU for now, seconds a picture or slice (a full-HD screenshot is an
+overview and eight slices): correct first, the card's encoder next ([design](designs/M2-vision.md)).
+
 ## 6. Quality against the BF16 model
 
 `basalt-bench --quality` scores a pack against a stored BF16 reference ([quality suite](../docs/precision/quality-suite.md)).
@@ -165,8 +179,8 @@ their error bars; they go into `docs/precision/minicpmo.md`.
 - **No drafter**, so decode is one token a window. Speed work is M6.
 - **Not measured:** speed, parallel slots (`--max-running`), sleep and wake, the NVFP4 pack's dry run (it asks the card for
   its SM count).
-- **Images and audio.** The engine reads embedding rows for runs of `<unk>` from an embeddings file, but nothing in the
-  tree makes those rows yet: M2 and M3.
+- **Images** run their encoder on the CPU for now (step 5b); the card's encoder and its parity program are the rest of M2.
+- **Audio.** Nothing in the tree makes audio rows yet: M3.
 
 ## Reproducing the CPU checks
 
