@@ -63,5 +63,6 @@ What the pack holds:
   base, the context length), `minicpmo.image_token_id` (`<unk>`, the placeholder each image or audio row replaces),
   `minicpmo.vision.*` (the ids of `<image>`, `</image>`, `<slice>`, `</slice>` and the line feed: what stands around a
   picture's rows in the prompt), `minicpmo.duplex.*` (the ids of `<unit>`, `</unit>`, `<|listen|>`, `<|speak|>`, `<|chunk_eos|>`, `<|turn_eos|>`,
-  `<|chunk_tts_eos|>`, `<|tts_bos|>`, `<|tts_eos|>`), the sampling defaults of `generation_config.json`, `omni`, the
+  `<|chunk_tts_eos|>`, `<|tts_bos|>`, `<|tts_eos|>`, and `forbidden_tokens`: the ids the duplex session never draws,
+  `<|tts_pad|>` and the tokenizer config's `bad_token_ids`, as ascending ranges in one string), the sampling defaults of `generation_config.json`, `omni`, the
   checkpoint's config (`hf_config`) and license.

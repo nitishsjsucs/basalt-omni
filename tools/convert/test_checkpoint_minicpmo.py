@@ -55,9 +55,11 @@ BASE = [SPELL[b] for b in range(256)] + [a + b for a, b in MERGES] + ["<unk>"]
 ADDED = [("<unk>", True), ("<|endoftext|>", True), ("<|im_start|>", True), ("<|im_end|>", True), ("<think>", False),
          ("</think>", False), ("<image>", True), ("</image>", True), ("<unit>", True), ("</unit>", True),
          ("<|listen|>", True), ("<|speak|>", True), ("<|chunk_eos|>", True), ("<|turn_eos|>", True),
-         ("<|chunk_tts_eos|>", True), ("<|tts_bos|>", True), ("<|tts_eos|>", True), ("<slice>", True), ("</slice>", True)]
+         ("<|chunk_tts_eos|>", True), ("<|tts_bos|>", True), ("<|tts_eos|>", True), ("<slice>", True), ("</slice>", True),
+         ("<|tts_pad|>", True)]
 TOKENS = BASE + [t for t, _ in ADDED[1:]]
-VOCAB = len(TOKENS)                    # 285: like the real 151748, not a multiple of 128
+VOCAB = len(TOKENS)                    # 286: like the real 151748, not a multiple of 128
+BAD = [7, 8, 94, 95, 96, 200]          # the tokenizer config's bad_token_ids
 ID = {t: i for i, t in enumerate(TOKENS)}
 
 CONFIG = {
@@ -168,7 +170,8 @@ class Fixture:
         (d / "tokenizer.json").write_text(json.dumps(self.tokenizer), encoding="utf-8")
         (d / "tokenizer_config.json").write_text(json.dumps(
             {"add_bos_token": False, "bos_token": "<|im_start|>", "eos_token": "<|im_end|>", "pad_token": "<|endoftext|>",
-             "unk_token": "<unk>", "tokenizer_class": "MiniCPMOTokenizerFast", "chat_template": TEMPLATE}))
+             "unk_token": "<unk>", "tokenizer_class": "MiniCPMOTokenizerFast", "chat_template": TEMPLATE,
+             "bad_token_ids": BAD}))
 
 
 class Pack:
@@ -288,6 +291,7 @@ class MiniCpmoTest(unittest.TestCase):
             "minicpmo.vision.image_start_token_id": ID["<image>"], "minicpmo.vision.image_end_token_id": ID["</image>"],
             "minicpmo.vision.slice_start_token_id": ID["<slice>"], "minicpmo.vision.slice_end_token_id": ID["</slice>"],
             "minicpmo.vision.newline_token_id": 10,       # the line feed's byte token
+            "minicpmo.duplex.forbidden_tokens": f"7-8 94-96 200 {ID['<|tts_pad|>']}",      # ascending ranges
             "general.name": "MiniCPM-o-4.5", "general.license": "apache-2.0", "general.sampling.top_k": 20,
             "tokenizer.ggml.model": "gpt2", "tokenizer.ggml.pre": "qwen2", "tokenizer.ggml.tokens": TOKENS,
             "tokenizer.ggml.merges": [f"{a} {b}" for a, b in MERGES], "tokenizer.ggml.eos_token_id": ID["<|im_end|>"],
@@ -499,7 +503,7 @@ class Refusals(unittest.TestCase):
     def test_shape_not_the_configs(self):
         self.refused(r"llm\.model\.layers\.1\.self_attn\.k_proj\.weight is BF16 \[64, 256\].*config\.json gives BF16 \[128, 256\]",
                      shapes={"llm.model.layers.1.self_attn.k_proj.weight": (64, H)})
-        self.refused(r"llm\.model\.embed_tokens\.weight is BF16 \[285, 256\].*gives BF16 \[286, 256\]",
+        self.refused(r"llm\.model\.embed_tokens\.weight is BF16 \[286, 256\].*gives BF16 \[287, 256\]",
                      config={"vocab_size": VOCAB + 1})
 
     def test_dtype_not_bf16(self):
@@ -659,6 +663,12 @@ class RealCheckpointFiles(unittest.TestCase):
                 "tokenizer.ggml.pre": "qwen2", "tokenizer.ggml.eos_token_id": 151645, "general.license": "apache-2.0"}
         self.assertEqual({k: kv.get(k) for k in want}, want)
         self.assertEqual(len(kv["tokenizer.ggml.tokens"]), 151748)
+        # the duplex session's forbidden tokens: <|tts_pad|> and the config's 6,965 bad_token_ids, as ranges
+        spans = [tuple(map(int, r.split("-"))) for r in kv["minicpmo.duplex.forbidden_tokens"].split()]
+        ids = [t for r in spans for t in range(r[0], r[-1] + 1)]
+        bad = json.loads((d / "tokenizer_config.json").read_text(encoding="utf-8"))["bad_token_ids"]
+        self.assertEqual(ids, sorted(set(bad) | {kv["tokenizer.ggml.tokens"].index("<|tts_pad|>")}))
+        self.assertEqual(len(ids), 6966)
         tk = T.Tokenizer.from_metadata(kv)
         for name in ("<|im_end|>", "<|endoftext|>", "<|im_start|>", "<unk>"):     # the engine's token names: one id each
             self.assertEqual(len(tk.encode(name, parse_special=True)), 1, name)

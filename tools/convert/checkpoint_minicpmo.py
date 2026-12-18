@@ -52,6 +52,7 @@ DUPLEX = {"unit_start_token_id": "<unit>", "unit_end_token_id": "</unit>", "list
           "speak_token_id": "<|speak|>", "chunk_eos_token_id": "<|chunk_eos|>", "turn_eos_token_id": "<|turn_eos|>",
           "chunk_tts_eos_token_id": "<|chunk_tts_eos|>", "tts_bos_token_id": "<|tts_bos|>",
           "tts_eos_token_id": "<|tts_eos|>"}
+TTS_PAD = "<|tts_pad|>"
 # gguf_kv key after `minicpmo.vision.` -> the token whose id it is: what stands around a picture's rows in the prompt
 # (processing_minicpmo.py), and the line feed between two rows of slices as the byte alphabet spells it
 VISION = {"image_start_token_id": "<image>", "image_end_token_id": "</image>", "slice_start_token_id": "<slice>",
@@ -246,6 +247,25 @@ def tokenizer_kv(ck) -> dict:
     return C.tokenizer_kv(ck, pre_name="qwen2", split=T.QWEN2_PATTERN)
 
 
+def forbidden_tokens(tcfg: dict, ids: dict) -> str:
+    """The tokens the duplex session never draws, as MiniCPMODuplex gathers them: <|tts_pad|> and the tokenizer
+    config's bad_token_ids. Written as ascending ranges, "first-last" or one id, a space between: the engine's meta
+    reader keeps a string whole and an array's first items only."""
+    if TTS_PAD not in ids:
+        raise S.ConvertError(f"the vocabulary has no {TTS_PAD} ({ARCH}.duplex.forbidden_tokens)")
+    bad = tcfg.get("bad_token_ids") or []
+    if not isinstance(bad, list) or not all(isinstance(t, int) and not isinstance(t, bool) and 0 <= t < len(ids) for t in bad):
+        raise S.ConvertError("tokenizer_config.json: bad_token_ids is not a list of token ids")
+    out, run = [], None
+    for t in sorted({ids[TTS_PAD], *bad}):
+        if run and t == run[1] + 1:
+            run[1] = t
+        else:
+            run = [t, t]
+            out.append(run)
+    return " ".join(str(a) if a == b else f"{a}-{b}" for a, b in out)
+
+
 def model_kv(ck, name: str | None) -> dict:
     """The GGUF metadata the engine reads: the geometry from config.json, the token ids from the tokenizer files."""
     c, d, A = ck.config, ck.dir, ARCH + "."
@@ -296,6 +316,7 @@ def model_kv(ck, name: str | None) -> dict:
         if text not in ids:
             raise S.ConvertError(f"the vocabulary has no {text!r} ({A}vision.{key})")
         kv[A + "vision." + key] = ids[text]
+    kv[A + "duplex.forbidden_tokens"] = forbidden_tokens(tcfg, ids)
     kv.update({"general.file_type": 40, "general.quantization_version": 2})
     kv.update(tok)
     return kv
