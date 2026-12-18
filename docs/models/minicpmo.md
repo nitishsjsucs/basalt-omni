@@ -102,6 +102,25 @@ thinking setting) and ends at `<|tts_eos|>`. Other formats (MP3, Opus) are refus
 The audio modules run on the CPU, in fp32 with the pack's BF16 weights (0.6 GiB in RAM): a second of sound takes a
 fraction of a second on a desktop CPU.
 
+## Duplex session
+
+`GET /v1/duplex` is a WebSocket on which the model runs the checkpoint's full-duplex conversation: every second it reads
+what it heard (and saw), and either stays silent or writes the next piece of its answer. The client sends sound as
+16-bit mono PCM at 16 kHz, and as it likes pictures (`{"type": "frame", "image": BASE64}`) and typed text; the server
+answers one `unit` event a second with `listen`, `text` and `end_of_turn` ([the messages](../../serve/duplex.py)). It
+needs `--vision dynamic`, and a pack converted from this branch (it names the tokens the session never draws).
+
+A unit is `<unit>`, each picture as `<image>` 64 rows `</image>`, the second's 10 audio rows, typed text; then up to 19
+drawn tokens (`<|listen|>` first for silence, else `<|speak|>` and text) and `</unit>`. The draws are the checkpoint's
+own: one from the row's whole distribution that only asks whether the chunk ends, one at temperature 0.7 over the 100
+likeliest tokens and their 0.8 nucleus, with a repetition penalty of 1.05 over the last 512 drawn. The conversation is
+kept under 8,000 positions (or what `--max-context` holds): past that the oldest units leave, down to 6,000, the system
+turn never; the kept cells' keys are turned to their new positions, nothing is read again. The checkpoint ships with
+this window off; here it is on, since a session otherwise ends where the context does.
+
+The session takes the engine's solo session while it is open: a chat request to the same server closes it. Text out
+only for now; pictures go through the CPU encoder (seconds each), so live video waits for the encoder on the card.
+
 ## Not measured
 
 Nothing here has run on a GPU: the kernels have a parity program (`minicpmo_kernels_parity`) and the whole model a

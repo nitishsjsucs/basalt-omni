@@ -148,6 +148,24 @@ The same server; a chat request with an `input_audio` part (`{"data": BASE64, "f
 **[needs the GPU]** for the text model reading the rows; the WAV reader, the encoder and the prompt's ids are
 **[verified]** on a CPU (the table above). The reply is written in the speech span, as the checkpoint answers audio.
 
+## 5d. A duplex session (M4)
+
+On the card alone first, then through the server:
+
+```bat
+build\Release\minicpmo_duplex_session_test.exe
+python port\verify\duplex_run.py models\MiniCPM-o-4.5.basalt speech.wav build\Release\minicpmo_duplex_run.exe
+bin\basalt.exe serve models\MiniCPM-o-4.5.basalt --max-context 16384 --vision dynamic
+python port\verify\duplex_client.py speech.wav
+```
+
+**[needs the GPU]**, all four. The first holds a session on a tiny pack to the same reads by plain decode windows, bit
+for bit. The second plays a 16 kHz WAV file to a session on the real pack, a unit a second, and prints what each unit
+wrote and its time: the model should listen while the file speaks and answer after a question. The last two do the same
+through `GET /v1/duplex` (`--mic` for the microphone, with the `sounddevice` package). **[verified]** on a CPU: the
+unit's rules and sampler and the window against the checkpoint's own code, the audio rows, the WebSocket route against a
+scripted engine. **[compiled]**: everything that touches the card, and the engine's `LIVE` line.
+
 ## 6. Quality against the BF16 model
 
 `basalt-bench --quality` scores a pack against a stored BF16 reference ([quality suite](../docs/precision/quality-suite.md)).
@@ -200,7 +218,7 @@ their error bars; they go into `docs/precision/minicpmo.md`.
 | M1 text | done as far as a machine without a GPU can take it; steps 2 to 6 above are the rest |
 | M2 vision in | the plan, the CPU encoder, the engine's image path and the server's dialect are in and checked on a CPU; pictures work with `--vision dynamic`, slowly. To do: the encoder on the card with a parity program against the CPU one ([design](designs/M2-vision.md)) |
 | M3 audio in | the CPU encoder (clips and live units), the WAV reader, the engine's media hook and the server's audio part are in and checked on a CPU; sound clips work with `--vision dynamic`. Optional: the encoder on the card ([design](designs/M3-audio.md)) |
-| M4 duplex | designed ([design](designs/M4-duplex.md)). In and checked on a CPU: the unit's rules and the two-draw sampler (replayed against the checkpoint over 240 units). In and compiled: the range drop with its key rotation (a parity case on the card), a decode window over embedding rows. To do: the session object that runs a unit, the window policy, the lines on the engine's pipe and the WebSocket route |
+| M4 duplex | built end to end ([design](designs/M4-duplex.md)), text out. Checked on a CPU: the unit's rules and sampler (240 units) and the window (2,040 units) against the checkpoint's own code; the WebSocket route against a scripted engine. Compiled only: the session on the card (`minicpmo_duplex_session`), the range drop's key rotation (a parity case), the engine's `LIVE` line. Step 5d is its first run. Live video needs the vision encoder on the card |
 | M5 speech out, M6 speed | designed ([design](designs/M5-M6.md)); no code |
 
 ## Reproducing the CPU checks
