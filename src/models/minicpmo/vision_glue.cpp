@@ -34,20 +34,29 @@ bool MiniCpmModel::stage_vision(std::string& err) {
     return true;
 }
 
-bool MiniCpmModel::encode_picture(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, std::string& err) const {
+bool MiniCpmModel::encode_pictures(const uint8_t* data, size_t bytes, int max_slices, std::vector<std::vector<float>>& pictures,
+                                   std::string& err, ImagePlan* plan_out) const {
     if (!vision_on_) {
         err = "started without --vision";
         return false;
     }
     vision::Image img;
     ImagePlan plan;
-    if (!vision::decode_image(data, bytes, img, err) || !plan_image(img.w, img.h, kMaxSlices, plan, err)) return false;
-    const int E = pack_.geo.n_embd;
-    std::vector<std::vector<float>> pictures;
+    if (!vision::decode_image(data, bytes, img, err) || !plan_image(img.w, img.h, max_slices, plan, err)) return false;
+    pictures.clear();
     for (const vision::Image& p : plan_pictures(img, plan)) {
         pictures.emplace_back();
         if (!vision_.encode(p, pictures.back(), err)) return false;
     }
+    if (plan_out) *plan_out = plan;
+    return true;
+}
+
+bool MiniCpmModel::encode_picture(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, std::string& err) const {
+    ImagePlan plan;
+    std::vector<std::vector<float>> pictures;
+    if (!encode_pictures(data, bytes, kMaxSlices, pictures, err, &plan)) return false;
+    const int E = pack_.geo.n_embd;
     n_rows = plan.block_rows();
     rows.resize((size_t) n_rows * E);
     float* at = rows.data();

@@ -88,6 +88,10 @@ public:
     /// slices, 64 rows each between their wrapper tokens' own rows). False with `err` without --vision or for a file that is
     /// no picture.
     bool encode_picture(const uint8_t* data, size_t bytes, std::vector<float>& rows, int& n_rows, std::string& err) const;
+    /// [vision] The pictures a file's plan cuts at `max_slices`, the overview first, each [64][n_embd]; `plan` when given
+    /// gets the plan. A duplex unit's frame is read this way, the wrapper tokens its own to write (duplex_session.hpp).
+    bool encode_pictures(const uint8_t* data, size_t bytes, int max_slices, std::vector<std::vector<float>>& pictures, std::string& err,
+                         ImagePlan* plan = nullptr) const;
     /// [vision] With --vision: a WAV file's rows [n_rows][n_embd], 10 a second (audio/reference.hpp). The prompt writes
     /// <|audio_start|> and <|audio_end|> around their placeholders itself. False with `err` without --vision, for a file
     /// that is no WAV, or for a sound whose rows the context could not hold.

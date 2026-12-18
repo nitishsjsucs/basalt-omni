@@ -87,6 +87,9 @@ public:
     }
     /// A unit of `positions` ended. The range to drop now, first and count (count 0: none).
     std::pair<int64_t, int64_t> unit(int64_t positions);
+    /// Before a unit of at most `need` positions is read into a context of `limit`: the range to drop so that it fits
+    /// (count 0: it fits as the session stands, or no unit is left to drop).
+    std::pair<int64_t, int64_t> room(int64_t need, int64_t limit);
     int64_t length() const;
     int64_t prefix() const { return prefix_; }
     size_t units() const { return units_.size(); }

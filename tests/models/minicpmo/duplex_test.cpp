@@ -162,6 +162,17 @@ int main(int argc, char** argv) {
         std::printf("FAIL: %d window cases read (24), %d drops\n", window_cases, drops);
         ++failures;
     }
+    {   // room for a unit before it is read: the oldest units go until it fits, and no further
+        DuplexWindow w(1000, 800);
+        w.open(10);
+        for (const int64_t n : {30, 40, 50}) w.unit(n);                       // 130 positions
+        const std::pair<int64_t, int64_t> fits = w.room(70, 200), tight = w.room(71, 200), none = w.room(500, 200);
+        if (fits != std::pair<int64_t, int64_t>{10, 0} || tight != std::pair<int64_t, int64_t>{10, 30} || w.length() != 10 ||
+            none != std::pair<int64_t, int64_t>{10, 90} || w.units() != 0) {
+            std::printf("FAIL: the room made for a unit\n");
+            ++failures;
+        }
+    }
     {   // the pack's forbidden tokens: ascending ranges
         std::vector<int> got;
         const bool ok = parse_token_ranges("7-8 94-96 200 284", 285, got);

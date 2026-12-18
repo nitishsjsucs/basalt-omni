@@ -264,6 +264,10 @@ inline Pack make_pack(const Geo& g, uint32_t seed = 1, Values* values = nullptr)
             {"minicpmo.duplex.chunk_eos_token_id", "24"}, {"minicpmo.duplex.turn_eos_token_id", "25"},
             {"minicpmo.duplex.chunk_tts_eos_token_id", "26"}, {"minicpmo.duplex.tts_bos_token_id", "27"},
             {"minicpmo.duplex.forbidden_tokens", "\"30-33 40\""},
+            // the tokens around a picture's rows: <image> 10, </image> 11, <slice> 12, </slice> 13, the line feed 14
+            {"minicpmo.vision.image_start_token_id", "10"}, {"minicpmo.vision.image_end_token_id", "11"},
+            {"minicpmo.vision.slice_start_token_id", "12"}, {"minicpmo.vision.slice_end_token_id", "13"},
+            {"minicpmo.vision.newline_token_id", "14"},
             {"tokenizer.ggml.pre", "\"qwen2\""}};
     {
         std::string tokens = "[";

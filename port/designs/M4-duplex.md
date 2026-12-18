@@ -19,7 +19,10 @@ prefix. Then, for each unit:
    plain division over the last 512 sampled tokens, temperature 0.7, top-k 100, top-p 0.8.
 4. **Window.** Past 8,000 tokens, whole units are dropped from the oldest (never the prefix) down to 6,000. The kept
    cells move down, and their keys, which are stored rotated, are turned back by the distance moved. Values are not
-   touched and nothing is recomputed.
+   touched and nothing is recomputed. (The checkpoint ships with this window off and names it "basic"; the port turns it
+   on, since a session otherwise ends at the context's end, and lowers the two limits to what the context holds.)
+5. **Which logits decide.** After the last audio row when the unit holds sound, else after the last picture's closing
+   token, else after the last text token. Text read after sound does not move them: the checkpoint's behaviour, kept.
 
 ## What the engine lacks, and the decision for each
 
@@ -38,6 +41,17 @@ checkpoint's sampler needs the whole row of logits twice a token.
 **Why re-base and not a ring:** the checkpoint keeps positions equal to the index in the cache and re-rotates the keys it
 keeps; a ring keeps positions growing, which the model never saw past its 40,960 trained positions, and cannot keep the
 prefix.
+
+## As built
+
+- `duplex.{hpp,cpp}`: the sampler, the unit's write, the window's book (`DuplexWindow`), the pack's forbidden ids. No card.
+- `duplex_session.{hpp,cpp}`: `DuplexSession` on one `Session`: `open(prefix, seed)`, `unit(media)` (frames and sound
+  through the CPU encoders) and `unit_rows(rows)` (already encoded), the window applied after each unit and room made
+  before one that would not fit. A unit that fails closes the session.
+- `Session::decode_rows` (a decode window over embedding rows) and `Session::drop_positions` with `kv_rebase`.
+- The pack carries `minicpmo.duplex.forbidden_tokens` (the tokenizer config's `bad_token_ids` and `<|tts_pad|>`).
+- On the card (`minicpmo_duplex_session`, compiled only so far): a session against the same reads by plain decode
+  windows with the same drops, the same bits; the rules on what a unit writes; a dropped tail against a shorter read.
 
 ## Checks without a GPU
 

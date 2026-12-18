@@ -181,6 +181,14 @@ std::pair<int64_t, int64_t> DuplexWindow::unit(int64_t positions) {
     return {prefix_, gone};
 }
 
+std::pair<int64_t, int64_t> DuplexWindow::room(int64_t need, int64_t limit) {
+    int64_t now = length(), gone = 0;
+    size_t n = 0;
+    while (now - gone + need > limit && n < units_.size()) gone += units_[n++];
+    units_.erase(units_.begin(), units_.begin() + (ptrdiff_t) n);
+    return {prefix_, gone};
+}
+
 int64_t DuplexWindow::length() const {
     int64_t n = prefix_;
     for (const int64_t u : units_) n += u;

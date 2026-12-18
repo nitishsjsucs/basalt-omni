@@ -306,7 +306,7 @@ add_library(model_minicpmo STATIC src/models/minicpmo/adapter.cpp src/models/min
   src/models/minicpmo/memory_plan.cpp src/models/minicpmo/prompt.cpp src/models/minicpmo/session.cpp
   src/models/minicpmo/session_decode.cpp src/models/minicpmo/session_forward.cpp src/models/minicpmo/session_prompt.cpp
   src/models/minicpmo/session_state.cpp src/models/minicpmo/vision_glue.cpp src/models/minicpmo/audio_glue.cpp
-  src/models/minicpmo/duplex.cpp)
+  src/models/minicpmo/duplex.cpp src/models/minicpmo/duplex_session.cpp)
 target_include_directories(model_minicpmo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src PRIVATE ${_gpu_include_directories})
 target_link_libraries(model_minicpmo PUBLIC model engine_session minicpmo_kernels minicpmo_vision tokenizer session_core kernels
   window_gemm prefill_fp8 prefill_fp4 core ${_gpu_runtime_target})
@@ -364,6 +364,12 @@ if(BUILD_TESTING)
   target_link_libraries(minicpmo_model_ref_test PRIVATE model_minicpmo model_file ${_gpu_runtime_target})
   basalt_gpu_test(NAME minicpmo_model_ref COMMAND minicpmo_model_ref_test)
   set_tests_properties(minicpmo_model_ref PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
+  # a duplex session on a tiny pack: its units against the same tokens and rows read by plain decode windows (GPU)
+  add_executable(minicpmo_duplex_session_test tests/models/minicpmo/duplex_session_test.cpp)
+  target_include_directories(minicpmo_duplex_session_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${_gpu_include_directories})
+  target_link_libraries(minicpmo_duplex_session_test PRIVATE model_minicpmo model_file ${_gpu_runtime_target})
+  basalt_gpu_test(NAME minicpmo_duplex_session COMMAND minicpmo_duplex_session_test)
+  set_tests_properties(minicpmo_duplex_session PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
 endif()
 endif()
 

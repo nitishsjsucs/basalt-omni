@@ -132,6 +132,7 @@ public:
     /// `logits` (host [n_vocab], or null) gets the last row's. The duplex unit's audio rows are read this way: the logits
     /// after the last one are its decision (duplex.hpp).
     model::Result decode_rows(const float* rows, int n, int64_t pos, float* logits);
+    MiniCpmModel& model() { return m_; }
     int64_t length() const { return (int64_t) hist_.size(); }
     void kv_trim(int64_t positions) override;
     std::string kv_pool_line() const override;
