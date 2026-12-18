@@ -15,11 +15,11 @@ No C++/CUDA line of the port has executed on a GPU yet. The first GPU run is ste
 
 | What | Result | Mark |
 | --- | --- | --- |
-| Build, `-DBASALT_MODELS=minicpmo`, `-DWERROR=ON -DBUILD_TESTING=ON` | 709 of 709 steps, no warning | [verified] |
-| Build, `-DBASALT_MODELS="gemma4;minicpmo"`, same flags | 735 of 735 steps; two compiler remarks, both in upstream's `gemma4/kernels/attn_mma.cu` | [verified] |
-| `ctest -L cpu` | 127 of 129, and 128 of 130 with gemma4. The two failures are this machine's: `doctor_missing_model_line_test` (no NVIDIA driver; it also failed on the unmodified upstream baseline) and `platform_memory_test` (its memory-lock limit check, run as root in a container; upstream code the port does not touch) | [verified] |
-| The model's CPU tests: `minicpmo_pack`, `minicpmo_adapter`, `pretok_qwen2_test`, `tokenizer_test`, `model_registry_test`, `adapter_builtin_test`, `vram_reserve_test` | pass | [verified] |
-| Server tests, `python -m pytest serve/tests` | 2,531 passed, 25 skipped, 0 failed | [verified] |
+| Build, `-DBASALT_MODELS=minicpmo`, `-DWERROR=ON -DBUILD_TESTING=ON` | every step, no warning | [verified] |
+| Build, `-DBASALT_MODELS="gemma4;minicpmo"`, same flags | every step, no warning; two compiler remarks, both in upstream's `gemma4/kernels/attn_mma.cu` | [verified] |
+| `ctest -L cpu` | 130 of 132, and 131 of 133 with gemma4. The two failures are this machine's: `doctor_missing_model_line_test` (no NVIDIA driver; it also failed on the unmodified upstream baseline) and `platform_memory_test` (its memory-lock limit check, run as root in a container; upstream code the port does not touch) | [verified] |
+| The model's CPU tests: `minicpmo_pack`, `minicpmo_adapter`, `minicpmo_vision_plan`, `minicpmo_wav`, `minicpmo_duplex`, `pretok_qwen2_test`, `tokenizer_test`, `model_registry_test`, `adapter_builtin_test`, `vram_reserve_test` | pass | [verified] |
+| Server tests, `python -m pytest serve/tests` | 2,555 passed, 23 skipped, 0 failed (one timing test of upstream's failed once in four parallel runs and passes alone) | [verified] |
 | Tools tests (the CI list) | pass (the one failure found, a missing `models.json` entry, is fixed). Once `bin/basalt` is built, 7 launcher tests start it and fail here on the missing NVIDIA driver; they pass or skip otherwise | [verified] |
 | Converter tests, `python -m unittest discover -s tools/convert -p "test_*.py"` | 552 OK | [verified] |
 | `tools/flags/gen.py --check`, `check_file_lines.py`, `check_model_layering.sh`, `check_cu_includes.sh`, `check_stderr_logging.sh`, `check_platform_boundary.sh` | pass | [verified] |
@@ -34,6 +34,10 @@ No C++/CUDA line of the port has executed on a GPU yet. The first GPU run is ste
 | M2, the prompt a picture gets (`port/verify/image_prompt_check.py`) | the checkpoint processor's ids for one to three pictures | [verified] |
 | M3, the audio modules on the CPU (`port/verify/audio_ref_check.py`) | against the checkpoint's own on the real weights: clips within 3e-6 relative; a 41.7 s WAV file (cut every 30 s) within 4e-6; a stream of 36 units within 1.6e-4, past the floor's switch, the buffer's slide and the encoder's reset | [verified] |
 | M3, the WAV reader and resampler (`minicpmo_wav`, a ctest) and the prompt a sound clip gets (`port/verify/audio_prompt_check.py`) | every sample form; a tone kept to 1e-3 from 8 to 96 kHz; the checkpoint's ids for clips of 0.5 to 41.7 s | [verified] |
+| M4, the duplex rules (`minicpmo_duplex`, a ctest) | against the checkpoint's own code: the sampler and a unit's write over 240 units, the window over 2,040 units (856 drops), a unit's feed order and decision point over 23 combinations of pictures, sound and text | [verified] |
+| M4, the key rotation of a dropped range (`port/verify/rebase_check.py`) and the pack's duplex metadata | exact against freshly written keys; the real pack's 6,966 forbidden ids read by the engine's own reader | [verified] |
+| M4, `GET /v1/duplex` (`serve/tests/test_duplex.py`, `port/verify/duplex_client.py`) | the WebSocket framing, the session's messages and a client's run against a scripted engine | [verified] |
+| M4 on the card: the session (`minicpmo_duplex_session`), the runner (`minicpmo_duplex_run`), the engine's `LIVE` line | compile and link | [compiled] |
 | Attention kernels at head width 128 (`minicpmo_kernels_parity`) | compiles and links | [compiled] |
 | The whole model on a tiny pack against the checkpoint's maths (`minicpmo_model_ref`) | compiles and links | [compiled] |
 | A Windows build (MSVC) | not tried: no Windows machine here | [needs the GPU machine] |
@@ -72,13 +76,15 @@ ctest --test-dir build -C Release -L cpu -j 8 --output-on-failure
 ctest --test-dir build -C Release -L gpu -R minicpmo --output-on-failure
 ```
 
-**[needs the GPU]** The last line runs the two programs that decide whether the port is right:
+**[needs the GPU]** The last line runs the three programs that decide whether the port is right:
 
 - `minicpmo_kernels_parity`: the attention kernels against a reference in double (prepared queries, cached keys and values,
   decode attention with short and chunked key runs, a batch of two conversations bitwise equal to each alone, prompt
   attention split anywhere bitwise equal). It ends `all ok` and prints microbench lines; keep those.
 - `minicpmo_model_ref`: the whole model through the adapter on a tiny pack, FP8 and NVFP4, against the checkpoint's maths,
   and far from each mistake that still gives plausible text. It ends `all ok`.
+- `minicpmo_duplex_session`: a duplex session on a tiny pack against the same tokens and rows read by plain decode windows
+  with the same ranges dropped, bit for bit, and each spoken token's kept state against a plain window's. It ends `all ok`.
 
 If one fails, its `FAIL` lines name what: a failure of "the cached values: bitwise the projections' fp16" means values are
 being normed; "not those of 'no attention scale'" or "'the scale twice'" the scale fold; "'adjacent rotary pairs'" or
@@ -139,7 +145,7 @@ the text model reading the rows. Everything before it is **[verified]** on a CPU
 slice plan over 1,076 sizes, the position buckets, the tower and the resampler on the real weights (worst relative error
 1.6e-5; `port/verify/vision_ref_check.py`), and the prompt's layout against the checkpoint's processor and tokenizer
 (`port/verify/image_prompt_check.py`). The pack must be converted from this branch: it names the tokens around a picture's
-rows (`minicpmo.vision.*`). The encoder runs on the CPU for now, seconds a picture or slice (a full-HD screenshot is an
+rows (`minicpmo.vision.*`) and the tokens a duplex session never draws (`minicpmo.duplex.forbidden_tokens`). The encoder runs on the CPU for now, seconds a picture or slice (a full-HD screenshot is an
 overview and eight slices): correct first, the card's encoder next ([design](designs/M2-vision.md)).
 
 ## 5c. A sound clip (M3)
