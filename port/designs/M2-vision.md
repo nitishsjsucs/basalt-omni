@@ -62,6 +62,18 @@ residual stream, fp32 scores and softmax.
 Step 2 is also the reference the GPU parity program compares against, so the card's first run of the encoder is checked
 against arithmetic that was itself checked against the checkpoint.
 
+## What remains: step 3
+
+Steps 1, 2, 4 and 5 are built and checked; pictures work on the CPU reference. The card's encoder is not written. Where
+it starts: the engine already has the device kernels of a tower of this shape (`src/vision/vision_kernels.cuh`: layer
+norm, the q, k, v split for 16 heads of 72 without rotation, full attention, bias and GELU epilogues, and
+`vision::CudaEncoder` around them with weights lent room on the model's card, as `src/models/gemma4/vision_encoder.hpp`
+drives it). What this model adds to them: the position table looked up by bucket (`position_buckets`, not resampled),
+the tanh GELU, reading the weights from `omni/vision` under their checkpoint names, and the resampler (one
+cross-attention of 64 queries over the tower's rows with the 2D sine-cosine positions on the keys, 32 heads of 128). Its
+parity program compares every picture's 64 rows, and the tower's rows through the reference's tap, with
+`VisionReference` on the same picture. It is best written with the card in reach.
+
 ## Not in M2
 
 Cached screen tiles and a faster encoder (M6); video (the checkpoint has no temporal module: frames are pictures);
