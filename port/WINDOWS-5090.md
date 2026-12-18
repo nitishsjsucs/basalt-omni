@@ -20,7 +20,7 @@ No C++/CUDA line of the port has executed on a GPU yet. The first GPU run is ste
 | `ctest -L cpu` | 127 of 129, and 128 of 130 with gemma4. The two failures are this machine's: `doctor_missing_model_line_test` (no NVIDIA driver; it also failed on the unmodified upstream baseline) and `platform_memory_test` (its memory-lock limit check, run as root in a container; upstream code the port does not touch) | [verified] |
 | The model's CPU tests: `minicpmo_pack`, `minicpmo_adapter`, `pretok_qwen2_test`, `tokenizer_test`, `model_registry_test`, `adapter_builtin_test`, `vram_reserve_test` | pass | [verified] |
 | Server tests, `python -m pytest serve/tests` | 2,531 passed, 25 skipped, 0 failed | [verified] |
-| Tools tests (the CI list) | pass (the one failure found, a missing `models.json` entry, is fixed) | [verified] |
+| Tools tests (the CI list) | pass (the one failure found, a missing `models.json` entry, is fixed). Once `bin/basalt` is built, 7 launcher tests start it and fail here on the missing NVIDIA driver; they pass or skip otherwise | [verified] |
 | Converter tests, `python -m unittest discover -s tools/convert -p "test_*.py"` | 552 OK | [verified] |
 | `tools/flags/gen.py --check`, `check_file_lines.py`, `check_model_layering.sh`, `check_cu_includes.sh`, `check_stderr_logging.sh`, `check_platform_boundary.sh` | pass | [verified] |
 | The converter on the real checkpoint (18.7 GB, every shard's SHA-256 checked) | FP8 pack 11,202,978,489 bytes in 68 s; `--mlp-nvfp4 --llm-only` 6,455,026,954 bytes in 351 s (4 cores) | [verified] |
@@ -32,7 +32,8 @@ No C++/CUDA line of the port has executed on a GPU yet. The first GPU run is ste
 | M2, the slice plan and the position buckets (`minicpmo_vision_plan`, a ctest) | the checkpoint's processor over 1,076 sizes; torch's rule for sides of 1 to 128 patches | [verified] |
 | M2, the vision tower and resampler on the CPU (`port/verify/vision_ref_check.py`) | against the checkpoint's own modules on the real weights: worst relative error 1.6e-5, resizes and slices included | [verified] |
 | M2, the prompt a picture gets (`port/verify/image_prompt_check.py`) | the checkpoint processor's ids for one to three pictures | [verified] |
-| M3, the audio modules on the CPU (`port/verify/audio_ref_check.py`) | against the checkpoint's own on the real weights: clips within 3e-6 relative; a stream of 36 units within 1.6e-4, past the floor's switch, the buffer's slide and the encoder's reset | [verified] |
+| M3, the audio modules on the CPU (`port/verify/audio_ref_check.py`) | against the checkpoint's own on the real weights: clips within 3e-6 relative; a 41.7 s WAV file (cut every 30 s) within 4e-6; a stream of 36 units within 1.6e-4, past the floor's switch, the buffer's slide and the encoder's reset | [verified] |
+| M3, the WAV reader and resampler (`minicpmo_wav`, a ctest) and the prompt a sound clip gets (`port/verify/audio_prompt_check.py`) | every sample form; a tone kept to 1e-3 from 8 to 96 kHz; the checkpoint's ids for clips of 0.5 to 41.7 s | [verified] |
 | Attention kernels at head width 128 (`minicpmo_kernels_parity`) | compiles and links | [compiled] |
 | The whole model on a tiny pack against the checkpoint's maths (`minicpmo_model_ref`) | compiles and links | [compiled] |
 | A Windows build (MSVC) | not tried: no Windows machine here | [needs the GPU machine] |
@@ -141,6 +142,12 @@ slice plan over 1,076 sizes, the position buckets, the tower and the resampler o
 rows (`minicpmo.vision.*`). The encoder runs on the CPU for now, seconds a picture or slice (a full-HD screenshot is an
 overview and eight slices): correct first, the card's encoder next ([design](designs/M2-vision.md)).
 
+## 5c. A sound clip (M3)
+
+The same server; a chat request with an `input_audio` part (`{"data": BASE64, "format": "wav"}`) or an `audio_url` part.
+**[needs the GPU]** for the text model reading the rows; the WAV reader, the encoder and the prompt's ids are
+**[verified]** on a CPU (the table above). The reply is written in the speech span, as the checkpoint answers audio.
+
 ## 6. Quality against the BF16 model
 
 `basalt-bench --quality` scores a pack against a stored BF16 reference ([quality suite](../docs/precision/quality-suite.md)).
@@ -184,7 +191,7 @@ their error bars; they go into `docs/precision/minicpmo.md`.
 - **Not measured:** speed, parallel slots (`--max-running`), sleep and wake, the NVFP4 pack's dry run (it asks the card for
   its SM count).
 - **Images** run their encoder on the CPU for now (step 5b); the card's encoder and its parity program are the rest of M2.
-- **Audio.** Nothing in the tree makes audio rows yet: M3.
+- **Audio** clips are WAV only and their encoder runs on the CPU, which is fast enough to stay there (step 5c).
 
 ## Where each milestone stands
 
@@ -192,8 +199,8 @@ their error bars; they go into `docs/precision/minicpmo.md`.
 | --- | --- |
 | M1 text | done as far as a machine without a GPU can take it; steps 2 to 6 above are the rest |
 | M2 vision in | the plan, the CPU encoder, the engine's image path and the server's dialect are in and checked on a CPU; pictures work with `--vision dynamic`, slowly. To do: the encoder on the card with a parity program against the CPU one ([design](designs/M2-vision.md)) |
-| M3 audio in | the CPU encoder is in and checked, clips and live units. To do: the session's hook and block for a clip in a chat request, the server's audio part, the encoder on the card ([design](designs/M3-audio.md)) |
-| M4 duplex | designed ([design](designs/M4-duplex.md)); no code yet. It needs the unit driver, the range drop with its key rotation, three lines on the engine's pipe and a WebSocket route |
+| M3 audio in | the CPU encoder (clips and live units), the WAV reader, the engine's media hook and the server's audio part are in and checked on a CPU; sound clips work with `--vision dynamic`. Optional: the encoder on the card ([design](designs/M3-audio.md)) |
+| M4 duplex | designed ([design](designs/M4-duplex.md)). In and checked on a CPU: the unit's rules and the two-draw sampler (replayed against the checkpoint over 240 units). In and compiled: the range drop with its key rotation (a parity case on the card), a decode window over embedding rows. To do: the session object that runs a unit, the window policy, the lines on the engine's pipe and the WebSocket route |
 | M5 speech out, M6 speed | designed ([design](designs/M5-M6.md)); no code |
 
 ## Reproducing the CPU checks
@@ -204,6 +211,7 @@ python3 port/verify/pack_cpu_ref.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt --
 python3 port/verify/vision_ref_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt build/minicpmo_vision_ref
 python3 port/verify/audio_ref_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt build/minicpmo_audio_ref
 python3 port/verify/image_prompt_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt                # tokenizers
+python3 port/verify/audio_prompt_check.py MiniCPM-o-4_5 models/MiniCPM-o-4.5.basalt                # tokenizers, jinja2
 ```
 
 The two `_ref` tools are built with `-DBUILD_TESTING=ON`; the checks also need Pillow.

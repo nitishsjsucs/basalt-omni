@@ -34,8 +34,10 @@ path while it is the arithmetic the card's encoder is held to. (The vision refer
 at most 1,500 frames), the count of cached frames. Offline encoding is the same code with the whole clip as chunks of one
 second, which is what the checkpoint's mask computes; a test holds the two equal.
 
-**A clip in a chat request is one block of rows, wrappers included**, as a picture is: `E(<|audio_start|>)`, the rows,
-`E(<|audio_end|>)`. The pack names the two ids (`minicpmo.audio.*`), as it names the picture's.
+**A clip in a chat request is its rows alone; the prompt writes the two wrapper tokens.** (Changed while building step 3:
+the first plan put the wrappers' rows in the block, as a picture's are. A picture needs that because only the engine
+knows its layout of slices; a clip's layout is one run of rows, so the dialect writes `<|audio_start|>`, one placeholder
+and `<|audio_end|>`, the server expands the placeholder to the encoder's count, and the pack needs no new keys.)
 
 **The engine takes audio through its media path.** `encode_image` is the session's "file to rows" hook: the bytes of a WAV
 file (RIFF, PCM 16-bit or float, any rate, resampled to 16 kHz) go to the audio encoder, anything else to the vision one.
@@ -52,7 +54,7 @@ against the feature extractor's table), a real FFT of 400 points zero-padded to 
 | --- | --- | --- |
 | 1 | `audio/mel.{hpp,cpp}`: the filter bank, the offline and the streaming mel | against `WhisperFeatureExtractor` and the checkpoint's `StreamingMelProcessorExact` on recorded and synthetic audio |
 | 2 | `audio/reference.{hpp,cpp}`: the encoder with its cache, the projection, the pooling | against the checkpoint's `MiniCPMWhisperEncoder` and projector in PyTorch on the real weights: offline with the chunk mask, and streamed second by second |
-| 3 | the session's hook, the block, the pack's keys, the dialect's audio part | the prompt's layout against the checkpoint's processor; server tests |
+| 3 | the session's hook, the WAV reader and resampler, the dialect's audio part | the WAV path against the checkpoint's modules on a 41.7 s file; the prompt's ids against the checkpoint's placeholder rule and template; server tests |
 | 4 | `audio/encoder.cu`: the encoder on the card | compiles; a parity program against step 2 |
 
 ## Open points

@@ -2,8 +2,9 @@
 
 OpenBMB's MiniCPM-o 4.5 (Apache-2.0), an omni model: a Qwen3 language model of 8 billion parameters with a vision tower, an
 audio encoder and a speech decoder around it. The engine runs the language model and, with `--vision dynamic`, the vision
-modules: text and pictures in, text out, with the same command as any model, `basalt serve PACK`. The pack carries the
-audio and speech modules too; the engine does not read them yet. What it supports next to the others: [models](index.md).
+and audio modules: text, pictures and sound clips in, text out, with the same command as any model, `basalt serve PACK`.
+The pack carries the speech modules too; the engine does not read them yet. What it supports next to the others:
+[models](index.md).
 
 ## Pack
 
@@ -86,6 +87,20 @@ that screen.
 
 The vision modules run on the CPU for now, in fp32 with the pack's BF16 weights (1.0 GiB in RAM, no card memory): the
 arithmetic the card's encoder will be held to. A picture or slice of 1,024 patches takes seconds, not milliseconds.
+
+## Audio
+
+`--vision dynamic` stages the audio modules too. A sound clip is an `input_audio` or `audio_url` part holding a WAV file:
+integer PCM of 8 to 32 bits or float, any channel count (averaged) and any rate (resampled to 16 kHz, band-limited). It
+goes through Whisper's mel front end and the Whisper-medium encoder (24 layers of width 1,024; a frame sees every earlier
+frame and its own second), a projection to the text model's width and a mean over each 5 frames: 10 rows a second, a clip
+longer than 30 s cut every 30 s as the checkpoint's processor cuts it. In the prompt the rows stand between
+`<|audio_start|>` and `<|audio_end|>`, a line of the message. As the checkpoint's `chat()` does for a conversation that
+holds audio, the reply opens in the speech span (`<|tts_bos|>` behind an empty thinking block, whatever the request's
+thinking setting) and ends at `<|tts_eos|>`. Other formats (MP3, Opus) are refused: convert them to WAV first.
+
+The audio modules run on the CPU, in fp32 with the pack's BF16 weights (0.6 GiB in RAM): a second of sound takes a
+fraction of a second on a desktop CPU.
 
 ## Not measured
 
