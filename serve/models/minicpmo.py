@@ -34,6 +34,7 @@ import unicodedata
 
 from serve import frontend
 from serve.frontend import CALL_END, CALL_START as CALL, THINK_END, Event, ToolCall
+from serve.models.minicpmo_duplex import Duplex
 from serve.models.qwen import Qwen, _Renderer as QwenRenderer
 
 THINK = "<think>"
@@ -369,6 +370,7 @@ class MiniCPMo(Qwen):
     in_engine_vision = True             # the engine's encoder cuts the picture as the checkpoint's processor does: no sidecar
     audio_start = AUDIO_START           # a sound's placeholder follows it; the engine's encoder reads the WAV file
     stop_texts = Qwen.stop_texts + (TTS_END,)   # the end of a reply written in the speech span
+    duplex = Duplex()                   # GET /v1/duplex: the model's realtime session (serve/duplex.py)
     video_pad = ""                      # the model has no video pad
     video_marker = ""
     # the pack's template: tools and several calls per turn, a leading system turn, and a thinking switch with no

@@ -35,6 +35,7 @@ class Dialect:
     video_max_tokens = 0                    # one video's merged tokens when --video-max-tokens is not given (0: the server's)
     in_engine_vision = False                # the image encoder always lives in the engine (only --vision dynamic)
     audio_start = ""                        # the token a sound's placeholder follows ("": the model reads no audio)
+    duplex = None                           # the model's realtime session over the engine's LIVE line (serve/duplex.py)
     effort_turn = ""                        # a trailing turn that states the reasoning effort ("{}" for its text)
     marked_controls: tuple[str, ...] = ()   # control tokens the reply parser reads by id, as the Detokenizer's marks
     thinks_in_blocks = False                # its thinking is a block of its reply: the grammar is told when it is off

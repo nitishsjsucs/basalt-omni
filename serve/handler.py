@@ -20,6 +20,7 @@ from serve.engine.errors import (ClientGone, EngineDied, EngineError, EngineStar
                                  ModelUnavailable, QueueFull, QueueTimeout, ServerStarting)
 from serve.security import (frame_ancestors, host_allowed, host_names_for, key_matches, origin_allowed, page_origin,
                             peer_of, remote_reason, url_host)
+from serve.duplex import serve_duplex
 from serve.live import AnswerNowRefused
 from serve.monitor import clear as clear_monitor, gather
 from serve.router import POOL_PREFIX_CHARS, Router
@@ -229,6 +230,20 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
                 self._json(415, {"error": {"message": "send application/json"}})
                 return True
             return False
+
+        def _foreign_socket(self) -> bool:
+            """Without an API key, refuse a WebSocket opened by another site's page (a browser sends its Origin)."""
+            origin = self.headers.get("Origin")
+            if shared.api_key or not origin:
+                return False
+            if origin_allowed(origin, self.headers.get("Host"), shared.host_names,
+                              [*shared.trusted_origins, *shared.cors_origins]) or self._split_page(origin):
+                return False
+            print(f"[server] error: refused a socket from web page {origin!r} (--api-key KEY, --allowed-host, --cors-origin)",
+                  flush=True)
+            self._json(403, {"error": {"type": "forbidden", "message":
+                             f"web pages of {origin} may not use this server without an API key"}})
+            return True
 
         def _image_access(self):
             """What this request may name as an image, from its own connection."""
@@ -483,6 +498,9 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
             elif path in ("/api/docs/search", "/api/docs/read", "/api/salty/config"):
                 if self._authorized():
                     self._salty(path)
+            elif path == "/v1/duplex":                      # a WebSocket: the model's realtime session
+                if self._authorized() and not self._foreign_socket():
+                    serve_duplex(self, router.shown())
             elif path == "/api/logs":
                 if self._authorized():
                     self._logs()

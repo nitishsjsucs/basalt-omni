@@ -432,6 +432,14 @@ class EngineControl:
         `OK <groups> <nx> <ny> <ms> <time,...>` line. As encode_images otherwise."""
         return self._encode(f"ENCV {video} {out} {words}".rstrip(), 1, "video", timeout)[0]
 
+    LIVE_TIMEOUT_S = 120.0
+
+    def live(self, words: str, timeout: float | None = None) -> str:
+        """LIVE: the model's own realtime session in the engine, by the model's words (docs/architecture/serving.md);
+        the text of its `LIVE OK` line. Caller holds the service FIFO, as for an encode. ValueError carries the
+        engine's refusal."""
+        return self._encode("LIVE " + words, 1, "live session", self.LIVE_TIMEOUT_S if timeout is None else timeout, tag="LIVE")[0][3:]
+
     def _retire(self, why: str) -> None:
         """End the engine after an encode timeout: a late reply leaves the command stream unsafe to
         reuse, so the next request restarts a fresh one; the child is stopped now, not left holding
@@ -446,7 +454,7 @@ class EngineControl:
             except (OSError, subprocess.TimeoutExpired):
                 pass
 
-    def _encode(self, command: str, replies: int, what: str, timeout: float | None) -> list[str]:
+    def _encode(self, command: str, replies: int, what: str, timeout: float | None, tag: str = "ENC") -> list[str]:
         if not self.alive():
             raise EngineDied("the engine is not running")
         timeout = self.ENC_TIMEOUT_S if timeout is None else timeout
@@ -473,10 +481,11 @@ class EngineControl:
                 if line is None:
                     raise EngineDied("the engine ended")
                 line = line.strip()
-                if line.startswith("ENC ERR"):
-                    raise ValueError(f"the {what} could not be read: " + (line[8:].strip() or "the engine refused it"))
-                if line.startswith("ENC OK "):
-                    got.append(line[4:])
+                if line.startswith(tag + " ERR"):
+                    why = line[len(tag) + 5:].strip() or "the engine refused it"
+                    raise ValueError(f"the {what} could not be read: {why}" if tag == "ENC" else why)
+                if line.startswith(tag + " OK ") or line == tag + " OK":
+                    got.append(line[len(tag) + 1:])
                 elif time.monotonic() > deadline:
                     self._retire(f"the {what} command timed out")
                     raise EngineDied(f"the engine did not answer the {what} command")
