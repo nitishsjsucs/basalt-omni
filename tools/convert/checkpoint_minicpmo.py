@@ -52,6 +52,10 @@ DUPLEX = {"unit_start_token_id": "<unit>", "unit_end_token_id": "</unit>", "list
           "speak_token_id": "<|speak|>", "chunk_eos_token_id": "<|chunk_eos|>", "turn_eos_token_id": "<|turn_eos|>",
           "chunk_tts_eos_token_id": "<|chunk_tts_eos|>", "tts_bos_token_id": "<|tts_bos|>",
           "tts_eos_token_id": "<|tts_eos|>"}
+# gguf_kv key after `minicpmo.vision.` -> the token whose id it is: what stands around a picture's rows in the prompt
+# (processing_minicpmo.py), and the line feed between two rows of slices as the byte alphabet spells it
+VISION = {"image_start_token_id": "<image>", "image_end_token_id": "</image>", "slice_start_token_id": "<slice>",
+          "slice_end_token_id": "</slice>", "newline_token_id": "\u010a"}
 DTYPE_BYTES = {"BOOL": 1, "U8": 1, "I8": 1, "I16": 2, "U16": 2, "F16": 2, "BF16": 2, "I32": 4, "U32": 4, "F32": 4,
                "I64": 8, "U64": 8, "F64": 8}
 STORED_CHUNK = 64 << 20       # bytes of a tensor copied as stored at once
@@ -288,6 +292,10 @@ def model_kv(ck, name: str | None) -> dict:
         if text not in ids:
             raise S.ConvertError(f"the vocabulary has no {text} ({A}duplex.{key})")
         kv[A + "duplex." + key] = ids[text]
+    for key, text in VISION.items():
+        if text not in ids:
+            raise S.ConvertError(f"the vocabulary has no {text!r} ({A}vision.{key})")
+        kv[A + "vision." + key] = ids[text]
     kv.update({"general.file_type": 40, "general.quantization_version": 2})
     kv.update(tok)
     return kv

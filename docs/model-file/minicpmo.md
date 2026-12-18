@@ -61,6 +61,7 @@ What the pack holds:
   checkpoint's ids and text with decomposed characters gets others.
 - `meta`: `arch` `minicpmo`, the geometry (`minicpmo.*`: layers, widths, head counts and width, the norm epsilon, the rotary
   base, the context length), `minicpmo.image_token_id` (`<unk>`, the placeholder each image or audio row replaces),
-  `minicpmo.duplex.*` (the ids of `<unit>`, `</unit>`, `<|listen|>`, `<|speak|>`, `<|chunk_eos|>`, `<|turn_eos|>`,
+  `minicpmo.vision.*` (the ids of `<image>`, `</image>`, `<slice>`, `</slice>` and the line feed: what stands around a
+  picture's rows in the prompt), `minicpmo.duplex.*` (the ids of `<unit>`, `</unit>`, `<|listen|>`, `<|speak|>`, `<|chunk_eos|>`, `<|turn_eos|>`,
   `<|chunk_tts_eos|>`, `<|tts_bos|>`, `<|tts_eos|>`), the sampling defaults of `generation_config.json`, `omni`, the
   checkpoint's config (`hf_config`) and license.

@@ -34,35 +34,33 @@ void add_bias(float* y, const float* b, int n, int cols) {
 
 float gelu_tanh(float x) { return 0.5f * x * (1.0f + std::tanh(0.7978845608028654f * (x + 0.044715f * x * x * x))); }
 
-// out[q][h * hd ..] = softmax_k(Q[q][h] . K[k][h] * scale) V[k][h]: nq queries over nk keys, `heads` heads of `hd`
+// out[q][h * hd ..] = softmax_k(Q[q][h] . K[k][h] * scale) V[k][h]: nq queries over nk keys, `heads` heads of `hd`. A head
+// is two products around a row softmax: the scores Q_h K_h^T, then the probabilities times V_h.
 void attention(const float* Q, const float* K, const float* V, float* out, int nq, int nk, int heads, int hd, int threads) {
     const float scale = 1.0f / std::sqrt((float) hd);
     const int width = heads * hd;
-    vision::vision_parallel_for(nq * heads, threads, [&](int lo, int hi) {
-        std::vector<float> p((size_t) nk);
-        for (int u = lo; u < hi; ++u) {
-            const int q = u / heads, h = u % heads;
-            const float* qr = Q + (size_t) q * width + (size_t) h * hd;
-            float mx = -INFINITY;
-            for (int k = 0; k < nk; ++k) {
-                const float* kr = K + (size_t) k * width + (size_t) h * hd;
-                float s = 0;
-                for (int i = 0; i < hd; ++i) s += qr[i] * kr[i];
-                p[(size_t) k] = s * scale;
-                mx = std::max(mx, p[(size_t) k]);
-            }
-            double sum = 0;
-            for (int k = 0; k < nk; ++k) sum += (p[(size_t) k] = std::exp(p[(size_t) k] - mx));
-            float* o = out + (size_t) q * width + (size_t) h * hd;
-            std::fill(o, o + hd, 0.f);
-            const float inv = (float) (1.0 / sum);
-            for (int k = 0; k < nk; ++k) {
-                const float* vr = V + (size_t) k * width + (size_t) h * hd;
-                const float w = p[(size_t) k] * inv;
-                for (int i = 0; i < hd; ++i) o[i] += w * vr[i];
-            }
+    std::vector<float> qh((size_t) nq * hd), kh((size_t) nk * hd), vt((size_t) hd * nk), p((size_t) nq * nk), oh((size_t) nq * hd);
+    for (int h = 0; h < heads; ++h) {
+        for (int q = 0; q < nq; ++q) std::copy_n(Q + (size_t) q * width + (size_t) h * hd, hd, qh.data() + (size_t) q * hd);
+        for (int k = 0; k < nk; ++k) {
+            std::copy_n(K + (size_t) k * width + (size_t) h * hd, hd, kh.data() + (size_t) k * hd);
+            for (int i = 0; i < hd; ++i) vt[(size_t) i * nk + k] = V[(size_t) k * width + (size_t) h * hd + i];
         }
-    });
+        vision::gemm_f32w(qh.data(), kh.data(), p.data(), nq, nk, hd, threads);
+        vision::vision_parallel_for(nq, threads, [&](int lo, int hi) {
+            for (int q = lo; q < hi; ++q) {
+                float* r = p.data() + (size_t) q * nk;
+                float mx = -INFINITY;
+                for (int k = 0; k < nk; ++k) mx = std::max(mx, r[k] *= scale);
+                double sum = 0;
+                for (int k = 0; k < nk; ++k) sum += (r[k] = std::exp(r[k] - mx));
+                const float inv = (float) (1.0 / sum);
+                for (int k = 0; k < nk; ++k) r[k] *= inv;
+            }
+        });
+        vision::gemm_f32w(p.data(), vt.data(), oh.data(), nq, hd, nk, threads);
+        for (int q = 0; q < nq; ++q) std::copy_n(oh.data() + (size_t) q * hd, hd, out + (size_t) q * width + (size_t) h * hd);
+    }
 }
 
 }  // namespace

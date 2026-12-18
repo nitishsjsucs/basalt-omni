@@ -55,9 +55,9 @@ BASE = [SPELL[b] for b in range(256)] + [a + b for a, b in MERGES] + ["<unk>"]
 ADDED = [("<unk>", True), ("<|endoftext|>", True), ("<|im_start|>", True), ("<|im_end|>", True), ("<think>", False),
          ("</think>", False), ("<image>", True), ("</image>", True), ("<unit>", True), ("</unit>", True),
          ("<|listen|>", True), ("<|speak|>", True), ("<|chunk_eos|>", True), ("<|turn_eos|>", True),
-         ("<|chunk_tts_eos|>", True), ("<|tts_bos|>", True), ("<|tts_eos|>", True)]
+         ("<|chunk_tts_eos|>", True), ("<|tts_bos|>", True), ("<|tts_eos|>", True), ("<slice>", True), ("</slice>", True)]
 TOKENS = BASE + [t for t, _ in ADDED[1:]]
-VOCAB = len(TOKENS)                    # 283: like the real 151748, not a multiple of 128
+VOCAB = len(TOKENS)                    # 285: like the real 151748, not a multiple of 128
 ID = {t: i for i, t in enumerate(TOKENS)}
 
 CONFIG = {
@@ -285,6 +285,9 @@ class MiniCpmoTest(unittest.TestCase):
             "minicpmo.duplex.turn_eos_token_id": ID["<|turn_eos|>"],
             "minicpmo.duplex.chunk_tts_eos_token_id": ID["<|chunk_tts_eos|>"],
             "minicpmo.duplex.tts_bos_token_id": ID["<|tts_bos|>"], "minicpmo.duplex.tts_eos_token_id": ID["<|tts_eos|>"],
+            "minicpmo.vision.image_start_token_id": ID["<image>"], "minicpmo.vision.image_end_token_id": ID["</image>"],
+            "minicpmo.vision.slice_start_token_id": ID["<slice>"], "minicpmo.vision.slice_end_token_id": ID["</slice>"],
+            "minicpmo.vision.newline_token_id": 10,       # the line feed's byte token
             "general.name": "MiniCPM-o-4.5", "general.license": "apache-2.0", "general.sampling.top_k": 20,
             "tokenizer.ggml.model": "gpt2", "tokenizer.ggml.pre": "qwen2", "tokenizer.ggml.tokens": TOKENS,
             "tokenizer.ggml.merges": [f"{a} {b}" for a, b in MERGES], "tokenizer.ggml.eos_token_id": ID["<|im_end|>"],
@@ -496,7 +499,7 @@ class Refusals(unittest.TestCase):
     def test_shape_not_the_configs(self):
         self.refused(r"llm\.model\.layers\.1\.self_attn\.k_proj\.weight is BF16 \[64, 256\].*config\.json gives BF16 \[128, 256\]",
                      shapes={"llm.model.layers.1.self_attn.k_proj.weight": (64, H)})
-        self.refused(r"llm\.model\.embed_tokens\.weight is BF16 \[283, 256\].*gives BF16 \[284, 256\]",
+        self.refused(r"llm\.model\.embed_tokens\.weight is BF16 \[285, 256\].*gives BF16 \[286, 256\]",
                      config={"vocab_size": VOCAB + 1})
 
     def test_dtype_not_bf16(self):
@@ -650,6 +653,9 @@ class RealCheckpointFiles(unittest.TestCase):
                 "minicpmo.duplex.speak_token_id": 151706, "minicpmo.duplex.chunk_eos_token_id": 151718,
                 "minicpmo.duplex.turn_eos_token_id": 151717, "minicpmo.duplex.chunk_tts_eos_token_id": 151721,
                 "minicpmo.duplex.tts_bos_token_id": 151703, "minicpmo.duplex.tts_eos_token_id": 151704,
+                "minicpmo.vision.image_start_token_id": 151669, "minicpmo.vision.image_end_token_id": 151670,
+                "minicpmo.vision.slice_start_token_id": 151679, "minicpmo.vision.slice_end_token_id": 151680,
+                "minicpmo.vision.newline_token_id": 198,
                 "tokenizer.ggml.pre": "qwen2", "tokenizer.ggml.eos_token_id": 151645, "general.license": "apache-2.0"}
         self.assertEqual({k: kv.get(k) for k in want}, want)
         self.assertEqual(len(kv["tokenizer.ggml.tokens"]), 151748)
