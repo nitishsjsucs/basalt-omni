@@ -1,0 +1,44 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.4.3
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+122/124 Test #143: park_prompt_drain_order_test .........   Passed    0.00 sec
+123/124 Test #165: exl3_cpu_parity ......................   Passed   18.50 sec
+124/124 Test #166: stq_pair1_parity .....................   Passed   19.11 sec
+
+98% tests passed, 2 tests failed out of 119
+
+Label Time Summary:
+avx2      =   0.00 sec*proc (3 tests)
+avx512    =   0.00 sec*proc (1 test)
+cpu       = 121.04 sec*proc (124 tests)
+neon      =   2.87 sec*proc (2 tests)
+
+Total Test time (real) =  20.41 sec
+
+The following tests did not run:
+	193 - nvfp4_cpu_rows_test (Disabled)
+	196 - kq_cpu_rows_test (Disabled)
+	201 - iq_avx2_test (Disabled)
+	202 - iq1_avx2_test (Disabled)
+	203 - iq_avx512_test (Disabled)
+
+The following tests FAILED:
+	 28 - doctor_missing_model_line_test (Failed)
+	 88 - platform_system_test (Failed)
+Errors while running CTest

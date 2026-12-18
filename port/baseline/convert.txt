@@ -1,0 +1,2609 @@
+..................../Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/tools/convert/checkpoint_tensors.py:640: RuntimeWarning: overflow encountered in exp2
+  return E4M3[codes] * np.repeat(np.exp2(scales.astype(np.float32) - np.float32(127.0)), 32, axis=1)
+......................writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         4 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  layer 0 experts written
+  layer 1 experts written
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  layer 1 Engram table written (36 rows)
+  engram                                           0.000 GiB         2 MB/s
+  gguf                                             0.000 GiB       411 MB/s
+  dspark/gguf                                      0.000 GiB       317 MB/s
+  vision/mmproj                                    0.000 GiB       404 MB/s
+  meta                                             0.000 GiB        62 MB/s
+.done: 12 sections, 0.023 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpu1r3i27x/ds.basalt
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         3 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  layer 0 experts written
+  layer 1 experts written
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  layer 1 Engram table written (36 rows)
+  engram                                           0.000 GiB         2 MB/s
+  gguf                                             0.000 GiB       416 MB/s
+  dspark/gguf                                      0.000 GiB       321 MB/s
+  vision/mmproj                                    0.000 GiB       424 MB/s
+  meta                                             0.000 GiB        63 MB/s
+done: 12 sections, 0.023 GiB, 0.4 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpuvsqaup5/full.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         4 MB/s
+  tokenizer/vocab.json                             0.000 GiB         1 MB/s
+  dspark/gguf                                      0.000 GiB       181 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        10 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        25 MB/s
+.done: 11 sections, 0.021 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpuvsqaup5/draft.basalt
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         3 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  layer 0 experts written
+  layer 1 experts written
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  layer 1 Engram table written (36 rows)
+  engram                                           0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       395 MB/s
+  dspark/gguf                                      0.000 GiB       295 MB/s
+  vision/mmproj                                    0.000 GiB       453 MB/s
+  meta                                             0.000 GiB        19 MB/s
+.done: 12 sections, 0.023 GiB, 0.4 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpw8a7yfg8/ds.basalt
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         3 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  layer 0 experts written
+  layer 1 experts written
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  layer 1 Engram table written (36 rows)
+  engram                                           0.000 GiB         2 MB/s
+  gguf                                             0.000 GiB       409 MB/s
+  dspark/gguf                                      0.000 GiB       334 MB/s
+  vision/mmproj                                    0.000 GiB       444 MB/s
+  meta                                             0.000 GiB        65 MB/s
+.done: 12 sections, 0.023 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpqk_o8hxt/ds.basalt
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         3 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  layer 0 experts written
+  layer 1 experts written
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  layer 1 Engram table written (36 rows)
+  engram                                           0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       298 MB/s
+  dspark/gguf                                      0.000 GiB       254 MB/s
+  vision/mmproj                                    0.000 GiB       397 MB/s
+  meta                                             0.000 GiB        57 MB/s
+done: 12 sections, 0.023 GiB, 0.4 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpbqccss7_/ref.basalt
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         3 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  layer 0 experts written
+  layer 1 experts written
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  layer 1 Engram table written (36 rows)
+  engram                                           0.000 GiB         2 MB/s
+  gguf                                             0.000 GiB       406 MB/s
+  dspark/gguf                                      0.000 GiB       335 MB/s
+  vision/mmproj                                    0.000 GiB       467 MB/s
+  meta                                             0.000 GiB        67 MB/s
+.done: 12 sections, 0.023 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpbqccss7_/stream.basalt
+....................reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.003 GiB       541 MB/s
+  dense.index                                      0.000 GiB        30 MB/s
+  experts                                          0.004 GiB      1915 MB/s
+  experts.layout                                   0.000 GiB         3 MB/s
+  gguf                                             0.003 GiB      1174 MB/s
+  mtp/dense                                        0.002 GiB      1895 MB/s
+  mtp/dense.index                                  0.000 GiB       137 MB/s
+  mtp/experts                                      0.002 GiB      1682 MB/s
+  mtp/experts.layout                               0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        77 MB/s
+...................................................done: 11 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/basalt-glm5next-nvfp4-uholuqt0/base.basalt
+.......ss..................................reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       112 MB/s
+  hc8                                              0.000 GiB        12 MB/s
+  vision/mmproj                                    0.000 GiB        14 MB/s
+  meta                                             0.000 GiB        42 MB/s
+..done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp4ezuy4mp/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         4 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       109 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        39 MB/s
+...done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpc27m6z_6/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       121 MB/s
+  hc8                                              0.000 GiB        14 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        40 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp39z7r69j/out.basalt
+reading the source GGUFs ...
+.reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         5 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        54 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  vision/mmproj                                    0.000 GiB        15 MB/s
+  meta                                             0.000 GiB        32 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpo9s2x2pv/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       111 MB/s
+  hc8                                              0.000 GiB        14 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        43 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp7u52q2_2/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       118 MB/s
+  hc8                                              0.000 GiB        16 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        42 MB/s
+..done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpdhk7xs91/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB         9 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        63 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        31 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpqw5se8if/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       114 MB/s
+  hc8                                              0.000 GiB        12 MB/s
+  meta                                             0.000 GiB        24 MB/s
+done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpm3vc9c6l/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         4 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       122 MB/s
+  hc8                                              0.000 GiB        16 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        40 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpm3vc9c6l/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+.reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        96 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        14 MB/s
+  meta                                             0.000 GiB        40 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3lnyd_68/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       113 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        15 MB/s
+  vision/text_vocab                                0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        31 MB/s
+.done: 14 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpr4mgp62r/base.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        80 MB/s
+  hc8                                              0.000 GiB         5 MB/s
+  vision/mmproj                                    0.000 GiB         4 MB/s
+  vision/text_vocab                                0.000 GiB         1 MB/s
+  meta                                             0.000 GiB         8 MB/s
+done: 14 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp9qgk3tlo/base.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        21 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        44 MB/s
+  vision/mmproj                                    0.000 GiB        24 MB/s
+  vision/text_vocab                                0.000 GiB         2 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        24 MB/s
+.done: 14 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp9qgk3tlo/new.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       112 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        15 MB/s
+  vision/text_vocab                                0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        39 MB/s
+done: 14 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp05bx0775/base.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        19 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        49 MB/s
+  vision/mmproj                                    0.000 GiB        22 MB/s
+  vision/text_vocab                                0.000 GiB         2 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        27 MB/s
+..done: 14 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp05bx0775/new.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        93 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        14 MB/s
+  meta                                             0.000 GiB        40 MB/s
+done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn2smxsnd/base.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       117 MB/s
+  hc8                                              0.000 GiB        15 MB/s
+  vision/mmproj                                    0.000 GiB        15 MB/s
+  meta                                             0.000 GiB        40 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn2smxsnd/wisp.basalt
+reading the source GGUFs ...
+.reading the source GGUFs ...
+.reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       119 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        43 MB/s
+.done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpf0l296td/merged.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpf0l296td/merged.basalt: 13 sections in 1 file(s), 27270210 bytes; source 1 GGUFs, 18 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152                7  sha256 ok
+  tokenizer/merges.txt              4194304                4  sha256 ok
+  tokenizer/token_type.json          6291456                3  sha256 ok
+  tokenizer/tokenizer.json          8388608                2  sha256 ok
+  tokenizer/vocab.json             10485760               48  sha256 ok
+  dense                            12582912             5120  sha256 ok
+  dense.index                      14680064              769  sha256 ok
+  experts                          16777216              576  sha256 ok
+  experts.layout                   18874368              101  sha256 ok
+  gguf                             20971520            49216  sha256 ok
+  hc8                              23068672             3840  sha256 ok
+  vision/mmproj                    25165824             4321  sha256 ok
+  meta                             27262976             7234  sha256 ok
+tensors: 18 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)           10 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                      11 tensors      0.000 GiB
+  gguf (Q2_0)                      1 tensors      0.000 GiB
+  source: 18 tensors, 0.000 GiB; located 18 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       115 MB/s
+  hc8                                              0.000 GiB        14 MB/s
+  vision/mmproj                                    0.000 GiB        16 MB/s
+  meta                                             0.000 GiB        38 MB/s
+done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy175dosf/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        85 MB/s
+  hc8                                              0.000 GiB        13 MB/s
+  vision/mmproj                                    0.000 GiB        14 MB/s
+  meta                                             0.000 GiB        36 MB/s
+done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy175dosf/with-tpl.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy175dosf/with-tpl.basalt: 13 sections in 1 file(s), 27269472 bytes; source 1 GGUFs, 16 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152                7  sha256 ok
+  tokenizer/merges.txt              4194304                4  sha256 ok
+  tokenizer/token_type.json          6291456                3  sha256 ok
+  tokenizer/tokenizer.json          8388608                2  sha256 ok
+  tokenizer/vocab.json             10485760               48  sha256 ok
+  dense                            12582912             4992  sha256 ok
+  dense.index                      14680064              635  sha256 ok
+  experts                          16777216              576  sha256 ok
+  experts.layout                   18874368              101  sha256 ok
+  gguf                             20971520            40996  sha256 ok
+  hc8                              23068672             3840  sha256 ok
+  vision/mmproj                    25165824             4321  sha256 ok
+  meta                             27262976             6496  sha256 ok
+tensors: 16 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            8 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       9 tensors      0.000 GiB
+  gguf (Q2_0)                      1 tensors      0.000 GiB
+  source: 16 tensors, 0.000 GiB; located 16 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        15 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        37 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  vision/mmproj                                    0.000 GiB        12 MB/s
+  meta                                             0.000 GiB        31 MB/s
+done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy175dosf/v7.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy175dosf/v7.basalt: 13 sections in 1 file(s), 27268171 bytes; source 2 GGUFs, 10 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152                7  sha256 ok
+  tokenizer/merges.txt              4194304                4  sha256 ok
+  tokenizer/token_type.json          6291456                3  sha256 ok
+  tokenizer/tokenizer.json          8388608                2  sha256 ok
+  tokenizer/vocab.json             10485760               48  sha256 ok
+  dense                            12582912              320  sha256 ok
+  dense.index                      14680064              241  sha256 ok
+  experts                          16777216             6448  sha256 ok
+  experts.layout                   18874368              121  sha256 ok
+  gguf                             20971520            12416  sha256 ok
+  hc8                              23068672               16  sha256 ok
+  vision/mmproj                    25165824             4321  sha256 ok
+  meta                             27262976             5195  sha256 ok
+tensors: 10 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            3 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  source: 10 tensors, 0.000 GiB; located 10 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy175dosf/bad_v7.basalt: 13 sections in 1 file(s), 27268171 bytes; source 2 GGUFs, 10 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152                7  sha256 ok
+  tokenizer/merges.txt              4194304                4  sha256 ok
+  tokenizer/token_type.json          6291456                3  sha256 ok
+  tokenizer/tokenizer.json          8388608                2  sha256 ok
+  tokenizer/vocab.json             10485760               48  sha256 ok
+  dense                            12582912              320  sha256 ok
+  dense.index                      14680064              241  sha256 ok
+  experts                          16777216             6448  sha256 ok
+  experts.layout                   18874368              121  sha256 ok
+  gguf                             20971520            12416  sha256 ok
+  hc8                              23068672               16  sha256 ok
+  vision/mmproj                    25165824             4321  sha256 ok
+  meta                             27262976             5195  sha256 ok
+  FAIL experts layer 1: layout 13/13/8/840 does not match the source tensors
+.tensors: 10 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            3 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  source: 10 tensors, 0.000 GiB; located 10 (float tensors are in the dense pool and in gguf)
+verify: 1 problems in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       105 MB/s
+  hc8                                              0.000 GiB        12 MB/s
+  vision/mmproj                                    0.000 GiB        15 MB/s
+  vision/a                                         0.000 GiB         0 MB/s
+  vision/b                                         0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        43 MB/s
+.done: 15 sections, 0.029 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpolradygr/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        39 MB/s
+  hc8                                              0.000 GiB         7 MB/s
+  vision/mmproj                                    0.000 GiB         9 MB/s
+  meta                                             0.000 GiB        20 MB/s
+....done: 13 sections, 0.025 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpkhn8693v/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        30 MB/s
+  mtp/dense                                        0.000 GiB         1 MB/s
+  mtp/dense.index                                  0.000 GiB         0 MB/s
+  mtp/experts                                      0.000 GiB         0 MB/s
+  mtp/draft_vocab                                  0.000 GiB         0 MB/s
+  hc8                                              0.000 GiB         1 MB/s
+  vision/mmproj                                    0.000 GiB         3 MB/s
+  meta                                             0.000 GiB         1 MB/s
+done: 17 sections, 0.033 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpzudaort4/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        94 MB/s
+  mtp/dense                                        0.000 GiB         3 MB/s
+  mtp/dense.index                                  0.000 GiB         1 MB/s
+  mtp/experts                                      0.000 GiB         0 MB/s
+  mtp/draft_vocab                                  0.000 GiB         0 MB/s
+  hc8                                              0.000 GiB         6 MB/s
+  vision/mmproj                                    0.000 GiB        12 MB/s
+  meta                                             0.000 GiB        36 MB/s
+done: 17 sections, 0.033 GiB, 0.2 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpzudaort4/mtp-verify.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpzudaort4/mtp-verify.basalt: 17 sections in 1 file(s), 35658220 bytes; source 1 GGUFs, 16 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152                7  sha256 ok
+  tokenizer/merges.txt              4194304                4  sha256 ok
+  tokenizer/token_type.json          6291456                3  sha256 ok
+  tokenizer/tokenizer.json          8388608                2  sha256 ok
+  tokenizer/vocab.json             10485760               48  sha256 ok
+  dense                            12582912             4992  sha256 ok
+  dense.index                      14680064              635  sha256 ok
+  experts                          16777216              576  sha256 ok
+  experts.layout                   18874368              101  sha256 ok
+  gguf                             20971520            40996  sha256 ok
+  mtp/dense                        23068672             1280  sha256 ok
+  mtp/dense.index                  25165824              123  sha256 ok
+  mtp/experts                      27262976             6912  sha256 ok
+  mtp/draft_vocab                  29360128               12  sha256 ok
+  hc8                              31457280             3840  sha256 ok
+  vision/mmproj                    33554432             4321  sha256 ok
+  meta                             35651584             6636  sha256 ok
+tensors: 16 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            8 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       9 tensors      0.000 GiB
+  gguf (Q2_0)                      1 tensors      0.000 GiB
+  source: 16 tensors, 0.000 GiB; located 16 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+..reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       102 MB/s
+  mtp/dense                                        0.000 GiB         4 MB/s
+  mtp/dense.index                                  0.000 GiB         1 MB/s
+  mtp/experts                                      0.000 GiB         0 MB/s
+  hc8                                              0.000 GiB         8 MB/s
+  vision/mmproj                                    0.000 GiB        23 MB/s
+  meta                                             0.000 GiB        24 MB/s
+done: 16 sections, 0.031 GiB, 0.2 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpmv9_akyy/out.basalt
+reading the source GGUFs ...
+note: pack_vision.py (vision_sections) not found; only vision/mmproj is written
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       102 MB/s
+....WARNING: packs converted yourself are significantly slower than the official .basalt files. Download them from https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
+.............reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         5 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        61 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  dspark/gguf                                      0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        13 MB/s
+.done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpfm_xtusr/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         8 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        77 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  dspark/gguf                                      0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        12 MB/s
+done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpz8xn5hlb/whole.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        16 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        81 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  meta                                             0.000 GiB        25 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpz8xn5hlb/out.basalt
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpz8xn5hlb/out.basalt is 20975133 bytes, 9 sections
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpz8xn5hlb/out.basalt is back to 16780610 bytes
+reading the source GGUFs ...
+.reading the source GGUFs ...
+reading the source GGUFs ...
+reading the source GGUFs ...
+reading the source GGUFs ...
+.reading the source GGUFs ...
+planning sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB       661 MB/s
+  experts                                          0.000 GiB      2784 MB/s
+  experts.layout                                   0.000 GiB        87 MB/s
+  gguf                                             0.000 GiB      8332 MB/s
+  engram                                           0.000 GiB       720 MB/s
+  meta                                             0.000 GiB      3394 MB/s
+.dry run: section                                offset            bytes
+         tokenizer/tokenizer.json              2097152                2
+         dense                                 4194304              384
+         dense.index                           6291456              496
+         experts                               8388608             2784
+         experts.layout                       10485760              109
+         gguf                                 12582912            24996
+         engram                               14680064              720
+         meta                                 16777216             3394
+dry run: 8 sections, 16780610 bytes (0.016 GiB) -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpbcbfb8b9/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         2 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        76 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  dspark/gguf                                      0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        13 MB/s
+.done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpz5rk3iz_/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        17 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        79 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        27 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpb9b0ty75/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        82 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        27 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpr_flmj5n/out-IQ4_NL.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         6 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        83 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  meta                                             0.000 GiB        25 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpr_flmj5n/out-Q5_K.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        11 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        71 MB/s
+  engram                                           0.000 GiB         6 MB/s
+  meta                                             0.000 GiB        22 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpr_flmj5n/out-Q6_K.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         9 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        78 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        23 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpr_flmj5n/out-MXFP4.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        11 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        84 MB/s
+  engram                                           0.000 GiB         8 MB/s
+  meta                                             0.000 GiB        27 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpr_flmj5n/out-F8_E4M3_RAW.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         8 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        80 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  meta                                             0.000 GiB        23 MB/s
+...done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpzdqzpbp3/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        17 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        75 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        22 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpcnnacb8x/out.basalt
+reading the source GGUFs ...
+.reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         6 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        79 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  vision/mmproj                                    0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        13 MB/s
+.done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp7em4nykx/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        16 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        77 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        25 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3wmn1zmj/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        79 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  meta                                             0.000 GiB        25 MB/s
+..done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpctbcqe59/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        56 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  meta                                             0.000 GiB        23 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-IQ4_NL.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-IQ4_NL.basalt: 12 sections in 1 file(s), 23072072 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520              720  sha256 ok
+  meta                             23068672             3400  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        15 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        38 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  meta                                             0.000 GiB        22 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-Q5_K.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-Q5_K.basalt: 12 sections in 1 file(s), 23072066 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520              880  sha256 ok
+  meta                             23068672             3394  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         1 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB         2 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB         9 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-Q6_K.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-Q6_K.basalt: 12 sections in 1 file(s), 23072068 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520             1050  sha256 ok
+  meta                             23068672             3396  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         0 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        21 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        21 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-MXFP4.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-MXFP4.basalt: 12 sections in 1 file(s), 23072069 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520              680  sha256 ok
+  meta                             23068672             3397  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        32 MB/s
+  engram                                           0.000 GiB         6 MB/s
+  meta                                             0.000 GiB        19 MB/s
+.........done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-F8_E4M3_RAW.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpos2nxn8r/v-F8_E4M3_RAW.basalt: 12 sections in 1 file(s), 23072089 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520             1320  sha256 ok
+  meta                             23068672             3417  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        47 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  dspark/gguf                                      0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        12 MB/s
+.done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpc073tzzy/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        13 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        30 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  dspark/gguf                                      0.000 GiB         3 MB/s
+  meta                                             0.000 GiB         6 MB/s
+done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpkrqcgiv0/whole.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        43 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        21 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpkrqcgiv0/out.basalt
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpkrqcgiv0/out.basalt is 20975133 bytes, 9 sections
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpkrqcgiv0/out.basalt is back to 16780610 bytes
+reading the source GGUFs ...
+.reading the source GGUFs ...
+reading the source GGUFs ...
+reading the source GGUFs ...
+reading the source GGUFs ...
+.reading the source GGUFs ...
+planning sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB        79 MB/s
+  experts                                          0.000 GiB        57 MB/s
+  experts.layout                                   0.000 GiB        34 MB/s
+  gguf                                             0.000 GiB      2702 MB/s
+  engram                                           0.000 GiB       222 MB/s
+  meta                                             0.000 GiB       543 MB/s
+.dry run: section                                offset            bytes
+         tokenizer/tokenizer.json              2097152                2
+         dense                                 4194304              384
+         dense.index                           6291456              496
+         experts                               8388608             2784
+         experts.layout                       10485760              109
+         gguf                                 12582912            24996
+         engram                               14680064              720
+         meta                                 16777216             3394
+dry run: 8 sections, 16780610 bytes (0.016 GiB) -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpkxiuy8br/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         0 MB/s
+  experts                                          0.000 GiB         8 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB         2 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  dspark/gguf                                      0.000 GiB         0 MB/s
+  meta                                             0.000 GiB         1 MB/s
+.done: 9 sections, 0.018 GiB, 0.1 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpb_4iuzfz/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        18 MB/s
+  engram                                           0.000 GiB         1 MB/s
+  meta                                             0.000 GiB         3 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptavets5z/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         0 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        31 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        10 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpegjn13km/out-IQ4_NL.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        12 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        18 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpegjn13km/out-Q5_K.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         0 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        11 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        24 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpegjn13km/out-Q6_K.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB         6 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB         6 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        12 MB/s
+done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpegjn13km/out-MXFP4.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         0 MB/s
+  experts                                          0.000 GiB         4 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        37 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        19 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpegjn13km/out-F8_E4M3_RAW.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        29 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        11 MB/s
+...done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpw_vuge_l/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        55 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        12 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpuh3zkhw7/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB         9 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        36 MB/s
+  engram                                           0.000 GiB         2 MB/s
+  dspark/gguf                                      0.000 GiB         2 MB/s
+  meta                                             0.000 GiB         5 MB/s
+done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp1oav673w/base.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        63 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  dspark/gguf                                      0.000 GiB         3 MB/s
+  meta                                             0.000 GiB         8 MB/s
+.done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp1oav673w/new.basalt
+reading the source GGUFs ...
+.reading the source GGUFs ...
+.reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        14 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        77 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  vision/mmproj                                    0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        12 MB/s
+.done: 9 sections, 0.018 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpc1r45vaw/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        15 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        56 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  meta                                             0.000 GiB        12 MB/s
+.done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp8f4ougv9/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB        15 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        79 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        26 MB/s
+..done: 8 sections, 0.016 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwxwu1mfh/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         3 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        59 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        23 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-IQ4_NL.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-IQ4_NL.basalt: 12 sections in 1 file(s), 23072072 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520              720  sha256 ok
+  meta                             23068672             3400  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         8 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        25 MB/s
+  engram                                           0.000 GiB         1 MB/s
+  meta                                             0.000 GiB         2 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-Q5_K.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-Q5_K.basalt: 12 sections in 1 file(s), 23072066 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520              880  sha256 ok
+  meta                             23068672             3394  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        41 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        18 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-Q6_K.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-Q6_K.basalt: 12 sections in 1 file(s), 23072068 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520             1050  sha256 ok
+  meta                             23068672             3396  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        14 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        36 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        24 MB/s
+done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-MXFP4.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-MXFP4.basalt: 12 sections in 1 file(s), 23072069 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520              680  sha256 ok
+  meta                             23068672             3397  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         3 MB/s
+  experts                                          0.000 GiB         8 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        46 MB/s
+  engram                                           0.000 GiB         8 MB/s
+  meta                                             0.000 GiB        20 MB/s
+.done: 12 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-F8_E4M3_RAW.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgsu738gt/v-F8_E4M3_RAW.basalt: 12 sections in 1 file(s), 23072089 bytes; source 1 GGUFs, 14 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                2  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              384  sha256 ok
+  dense.index                      12582912              496  sha256 ok
+  experts                          14680064             2784  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            24996  sha256 ok
+  engram                           20971520             1320  sha256 ok
+  meta                             23068672             3417  sha256 ok
+tensors: 14 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            4 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (F32)                       4 tensors      0.000 GiB
+  gguf (Q6_K)                      3 tensors      0.000 GiB
+  source: 14 tensors, 0.000 GiB; located 14 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         2 MB/s
+  dense.index                                      0.000 GiB        14 MB/s
+  experts                                          0.000 GiB        75 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       215 MB/s
+  mtp/dense                                        0.000 GiB        12 MB/s
+  mtp/dense.index                                  0.000 GiB        14 MB/s
+  mtp/experts                                      0.000 GiB        42 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+.reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         2 MB/s
+  dense.index                                      0.000 GiB        20 MB/s
+  experts                                          0.000 GiB        77 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       230 MB/s
+  mtp/dense                                        0.000 GiB        11 MB/s
+  mtp/dense.index                                  0.000 GiB        11 MB/s
+  mtp/experts                                      0.000 GiB        46 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+...reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB        31 MB/s
+  experts                                          0.000 GiB        73 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       206 MB/s
+  mtp/dense                                        0.000 GiB        11 MB/s
+  mtp/dense.index                                  0.000 GiB        12 MB/s
+  mtp/experts                                      0.000 GiB        40 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        84 MB/s
+.done: 11 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpbozxpgb0/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         9 MB/s
+  experts                                          0.000 GiB        67 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       209 MB/s
+  mtp/dense                                        0.000 GiB        11 MB/s
+  mtp/dense.index                                  0.000 GiB        12 MB/s
+  mtp/experts                                      0.000 GiB        39 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB       104 MB/s
+.done: 11 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpjg2g5f3_/out.basalt
+reading the source GGUFs ...
+.reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB        27 MB/s
+  experts                                          0.000 GiB        68 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB       202 MB/s
+  mtp/dense                                        0.000 GiB         8 MB/s
+  mtp/dense.index                                  0.000 GiB        14 MB/s
+  mtp/experts                                      0.000 GiB        37 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  vision/mmproj                                    0.000 GiB         2 MB/s
+  meta                                             0.000 GiB        63 MB/s
+.done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpprf6lfvg/out.basalt
+reading the source GGUFs ...
+...reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         8 MB/s
+  experts                                          0.000 GiB        64 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB       223 MB/s
+  mtp/dense                                        0.000 GiB        13 MB/s
+  mtp/dense.index                                  0.000 GiB        14 MB/s
+  mtp/experts                                      0.000 GiB        43 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        96 MB/s
+..done: 11 sections, 0.021 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpa7bzdah4/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  dense                                            0.003 GiB       320 MB/s
+  dense.index                                      0.000 GiB        34 MB/s
+  experts                                          0.004 GiB      1825 MB/s
+  experts.layout                                   0.000 GiB         3 MB/s
+  gguf                                             0.003 GiB      1142 MB/s
+  mtp/dense                                        0.002 GiB      1766 MB/s
+  mtp/dense.index                                  0.000 GiB       125 MB/s
+  mtp/experts                                      0.002 GiB      1525 MB/s
+  mtp/experts.layout                               0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        75 MB/s
+.done: 11 sections, 0.027 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp_poahaj_/out.basalt
+reading the source GGUFs ...
+planning sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         3 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         3 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         1 MB/s
+  tokenizer/vocab.json                             0.000 GiB        14 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB       356 MB/s
+  experts                                          0.000 GiB      5952 MB/s
+  experts.layout                                   0.000 GiB       109 MB/s
+  gguf                                             0.000 GiB      8241 MB/s
+  engram                                           0.000 GiB       614 MB/s
+  mtp/dense                                        0.000 GiB        56 MB/s
+  mtp/dense.index                                  0.000 GiB       420 MB/s
+  mtp/experts                                      0.000 GiB     12288 MB/s
+  mtp/experts.layout                               0.000 GiB       125 MB/s
+  meta                                             0.000 GiB      3958 MB/s
+.dry run: section                                offset            bytes
+         tokenizer/chat_template.jinja          2097152               14
+         tokenizer/merges.txt                  4194304                0
+         tokenizer/token_type.json             4194304                9
+         tokenizer/tokenizer.json              6291456                2
+         tokenizer/vocab.json                  8388608               32
+         dense                                10485760              576
+         dense.index                          12582912              801
+         experts                              14680064             7440
+         experts.layout                       16777216              109
+         gguf                                 18874368            45328
+         engram                               20971520              768
+         mtp/dense                            23068672              832
+         mtp/dense.index                      25165824              315
+         mtp/experts                          27262976            12288
+         mtp/experts.layout                   29360128               94
+         meta                                 31457280             3958
+dry run: 16 sections, 31461238 bytes (0.029 GiB) -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpsv0zowen/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         1 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB         7 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        80 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  mtp/dense                                        0.000 GiB         5 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        36 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        26 MB/s
+..done: 16 sections, 0.029 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp57dpuqeh/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         1 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB         5 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        94 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  mtp/dense                                        0.000 GiB         5 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        44 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        16 MB/s
+.done: 17 sections, 0.031 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpzzrdphdl/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         1 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB        25 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        85 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  mtp/dense                                        0.000 GiB         6 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        43 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        29 MB/s
+.done: 16 sections, 0.029 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpo5desblp/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         1 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB        42 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        90 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  mtp/dense                                        0.000 GiB         5 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        44 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        27 MB/s
+.done: 16 sections, 0.029 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3e_na_a_/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         4 MB/s
+  experts                                          0.000 GiB        17 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        90 MB/s
+  engram                                           0.000 GiB         5 MB/s
+  mtp/dense                                        0.000 GiB         5 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        41 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        17 MB/s
+done: 17 sections, 0.031 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp23aq7vz/base.basalt
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp23aq7vz/base.basalt is 37756728 bytes, 18 sections
+reading the source GGUFs ...
+planning sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         3 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         4 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         1 MB/s
+  tokenizer/vocab.json                             0.000 GiB        16 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB       801 MB/s
+  experts                                          0.000 GiB      7440 MB/s
+  experts.layout                                   0.000 GiB       109 MB/s
+  gguf                                             0.000 GiB     11332 MB/s
+  engram                                           0.000 GiB       768 MB/s
+  vision/mmproj                                    0.000 GiB       105 MB/s
+  dfly                                             0.000 GiB      4784 MB/s
+  mtp/dense                                        0.000 GiB        65 MB/s
+  mtp/dense.index                                  0.000 GiB       315 MB/s
+  mtp/experts                                      0.000 GiB      9830 MB/s
+  mtp/experts.layout                               0.000 GiB       inf MB/s
+  meta                                             0.000 GiB      1244 MB/s
+dry run: section                                offset            bytes
+         tokenizer/chat_template.jinja          2097152               14
+         tokenizer/merges.txt                  4194304                0
+         tokenizer/token_type.json             4194304                9
+         tokenizer/tokenizer.json              6291456                2
+         tokenizer/vocab.json                  8388608               32
+         dense                                10485760              576
+         dense.index                          12582912              801
+         experts                              14680064             7440
+         experts.layout                       16777216              109
+         gguf                                 18874368            45328
+         engram                               20971520              768
+         vision/mmproj                        23068672              131
+         dfly                                 25165824             4784
+         mtp/dense                            27262976              832
+         mtp/dense.index                      29360128              315
+         mtp/experts                          31457280            12288
+         mtp/experts.layout                   33554432               94
+         meta                                 35651584             8083
+dry run: 18 sections, 35659667 bytes (0.033 GiB) -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp23aq7vz/new.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         1 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB         8 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        39 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  vision/mmproj                                    0.000 GiB         0 MB/s
+  dfly                                             0.000 GiB        12 MB/s
+  mtp/dense                                        0.000 GiB         4 MB/s
+  mtp/dense.index                                  0.000 GiB         1 MB/s
+  mtp/experts                                      0.000 GiB        54 MB/s
+  mtp/experts.layout                               0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        18 MB/s
+.done: 18 sections, 0.033 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp23aq7vz/new.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB        19 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        82 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  mtp/dense                                        0.000 GiB         5 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        43 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        28 MB/s
+.done: 16 sections, 0.029 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpsszk80eo/out.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         1 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  experts                                          0.000 GiB        30 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        88 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  mtp/dense                                        0.000 GiB         5 MB/s
+  mtp/dense.index                                  0.000 GiB         2 MB/s
+  mtp/experts                                      0.000 GiB        35 MB/s
+  mtp/experts.layout                               0.000 GiB         1 MB/s
+  meta                                             0.000 GiB        29 MB/s
+done: 16 sections, 0.029 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp8q4w_oi8/out.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp8q4w_oi8/out.basalt: 16 sections in 1 file(s), 31461238 bytes; source 1 GGUFs, 26 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              576  sha256 ok
+  dense.index                      12582912              801  sha256 ok
+  experts                          14680064             7440  sha256 ok
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            45328  sha256 ok
+  engram                           20971520              768  sha256 ok
+  mtp/dense                        23068672              832  sha256 ok
+  mtp/dense.index                  25165824              315  sha256 ok
+  mtp/experts                      27262976            12288  sha256 ok
+  mtp/experts.layout               29360128               94  sha256 ok
+  meta                             31457280             3958  sha256 ok
+tensors: 26 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            7 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (BF16)                      1 tensors      0.000 GiB
+  gguf (F32)                       6 tensors      0.000 GiB
+  gguf (Q8_0)                      5 tensors      0.000 GiB
+  mtp/dense (bf16/f32 pool)        4 tensors      0.000 GiB
+  mtp/experts                      3 tensors      0.000 GiB
+  source: 26 tensors, 0.000 GiB; located 26 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp8q4w_oi8/out.basalt: 16 sections in 1 file(s), 31461238 bytes; source 1 GGUFs, 26 tensors
+sections:
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760              576  sha256 ok
+  dense.index                      12582912              801  sha256 ok
+  experts                          14680064             7440  sha256 MISMATCH
+  FAIL section experts: checksum differs
+  experts.layout                   16777216              109  sha256 ok
+  gguf                             18874368            45328  sha256 ok
+  engram                           20971520              768  sha256 ok
+  mtp/dense                        23068672              832  sha256 ok
+  mtp/dense.index                  25165824              315  sha256 ok
+  mtp/experts                      27262976            12288  sha256 ok
+  mtp/experts.layout               29360128               94  sha256 ok
+  meta                             31457280             3958  sha256 ok
+  FAIL blk.1.ffn_gate_exps.weight: bytes differ from the source
+..tensors: 26 checked, 1 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            7 tensors      0.000 GiB
+  engram                           1 tensors      0.000 GiB
+  experts                          6 tensors      0.000 GiB
+  gguf (BF16)                      1 tensors      0.000 GiB
+  gguf (F32)                       6 tensors      0.000 GiB
+  gguf (Q8_0)                      5 tensors      0.000 GiB
+  mtp/dense (bf16/f32 pool)        4 tensors      0.000 GiB
+  mtp/experts                      3 tensors      0.000 GiB
+  source: 26 tensors, 0.000 GiB; located 26 (float tensors are in the dense pool and in gguf)
+verify: 2 problems in 0 s
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         6 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        26 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         0 MB/s
+  dfly                                             0.000 GiB         4 MB/s
+  meta                                             0.000 GiB        38 MB/s
+.done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp1n3oe1ui/out.basalt
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         6 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        23 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        15 MB/s
+  meta                                             0.000 GiB        62 MB/s
+done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgvzc4525/sharded.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpgvzc4525/sharded.basalt: 14 sections, 27272825 bytes; source 2 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9849  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  gguf compared
+  engram compared
+verify: OK in 0 s
+reading the source GGUF ...
+.reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        21 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        14 MB/s
+  meta                                             0.000 GiB        56 MB/s
+done: 14 sections, 0.025 GiB, 0.4 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptbtn4nyo/out.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptbtn4nyo/out.basalt: 14 sections, 27272703 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9727  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  gguf compared
+  engram compared
+.verify: OK in 0 s
+reading the source GGUF ...
+planning sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         1 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         2 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         1 MB/s
+  tokenizer/vocab.json                             0.000 GiB         8 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB      1225 MB/s
+  experts                                          0.000 GiB     13952 MB/s
+  experts.layout                                   0.000 GiB       133 MB/s
+  gguf                                             0.000 GiB      1024 MB/s
+  engram                                           0.000 GiB      3840 MB/s
+  vision/mmproj                                    0.000 GiB        22 MB/s
+  dfly                                             0.000 GiB      1472 MB/s
+  meta                                             0.000 GiB      9417 MB/s
+dry run: section                                offset            bytes
+         tokenizer/chat_template.jinja          2097152               14
+         tokenizer/merges.txt                  4194304                0
+         tokenizer/token_type.json             4194304                9
+         tokenizer/tokenizer.json              6291456                2
+         tokenizer/vocab.json                  8388608               32
+         dense                                10485760             3584
+         dense.index                          12582912             1225
+         experts                              14680064            13952
+         experts.layout                       16777216              166
+         gguf                                 18874368            70656
+         engram                               20971520             3840
+         vision/mmproj                        23068672              135
+         dfly                                 25165824             4784
+         meta                                 27262976             9417
+dry run: 14 sections, 27272393 bytes (0.025 GiB) -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpl7g4cjnj/out.basalt
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        24 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        13 MB/s
+  meta                                             0.000 GiB        57 MB/s
+.done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpl7g4cjnj/out.basalt
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         6 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        24 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         0 MB/s
+  dfly                                             0.000 GiB         9 MB/s
+  meta                                             0.000 GiB        25 MB/s
+.done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpb9e75hu1/out.basalt
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         6 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        22 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        12 MB/s
+  meta                                             0.000 GiB        60 MB/s
+.done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmprqygvc45/out.basalt
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         7 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        25 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        14 MB/s
+  meta                                             0.000 GiB        60 MB/s
+.done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwl43xmyc/out.basalt
+reading the source GGUF ...
+reading the source GGUF ...
+reading the source GGUF ...
+.reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         1 MB/s
+  dense.index                                      0.000 GiB         5 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        22 MB/s
+  engram                                           0.000 GiB         3 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        10 MB/s
+  meta                                             0.000 GiB        26 MB/s
+.done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpst02u3_p/out.basalt
+reading the source GGUF ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         6 MB/s
+  layer 1 experts
+  layer 2 experts
+  experts                                          0.000 GiB         0 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        21 MB/s
+  engram                                           0.000 GiB         4 MB/s
+  engram table to E4M3: 6.28 % of the values exact, relative RMS error 0.443 %, max |value| 448.000, 1 non-zero values to zero
+  vision/mmproj                                    0.000 GiB         1 MB/s
+  dfly                                             0.000 GiB        12 MB/s
+  meta                                             0.000 GiB        49 MB/s
+done: 14 sections, 0.025 GiB, 0.3 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  gguf compared
+  engram compared
+verify: OK in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 MISMATCH
+  FAIL section experts: checksum differs
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  dense compared
+  FAIL experts: the bytes at 0 differ from the rounding of the source
+  experts compared
+  gguf compared
+  engram compared
+verify: 2 problems in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 MISMATCH
+  FAIL section engram: checksum differs
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  gguf compared
+  FAIL engram: the bytes at 0 differ from the rounding of the source
+  engram compared
+verify: 2 problems in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 MISMATCH
+  FAIL section dense: checksum differs
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  FAIL dense: the bytes at 0 differ from the rounding of the source
+  FAIL the dense section has the wrong size
+  FAIL dense.index differs from the source's tensors
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  gguf compared
+  engram compared
+verify: 4 problems in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 MISMATCH
+  FAIL section gguf: checksum differs
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  FAIL blk.1.attn_q_a.weight: the bytes at 36864 differ from the rounding of the source
+  FAIL blk.1.attn_q_a.weight: wrong length
+  gguf compared
+  engram compared
+verify: 3 problems in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 MISMATCH
+  FAIL section gguf: checksum differs
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  FAIL blk.1.attn_norm.weight: the bytes at 32768 differ from the rounding of the source
+  FAIL blk.1.attn_norm.weight: wrong length
+  gguf compared
+  engram compared
+verify: 3 problems in 0 s
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptvjr_3a6/out.basalt: 14 sections, 27272575 bytes; source 1 GGUFs, 25 tensors
+  tokenizer/chat_template.jinja          2097152               14  sha256 ok
+  tokenizer/merges.txt              4194304                0  sha256 ok
+  tokenizer/token_type.json          4194304                9  sha256 ok
+  tokenizer/tokenizer.json          6291456                2  sha256 ok
+  tokenizer/vocab.json              8388608               32  sha256 ok
+  dense                            10485760             3584  sha256 ok
+  dense.index                      12582912             1225  sha256 ok
+  experts                          14680064            13952  sha256 ok
+  experts.layout                   16777216              166  sha256 ok
+  gguf                             18874368            70656  sha256 ok
+  engram                           20971520             3840  sha256 ok
+  vision/mmproj                    23068672              135  sha256 ok
+  dfly                             25165824             4784  sha256 ok
+  meta                             27262976             9599  sha256 ok
+  dense compared
+  layer 1 experts
+  layer 2 experts
+  experts compared
+  gguf compared
+  engram compared
+.....verify: OK in 0 s
+note: blocks blk.2 are the GGUF's next-n draft layer (3 tensors): left out; the pack has 2 layers and takes its drafter from --sections-from, if given
+.note: blocks blk.2 are the GGUF's next-n draft layer (3 tensors): left out; the pack has 2 layers and takes its drafter from --sections-from, if given
+.....sss..........  dense                                            0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB         0 MB/s
+  experts                                          0.000 GiB         1 MB/s
+  meta                                             0.000 GiB         3 MB/s
+.done: 4 sections, 1 tensors to Q6_K, 0.008 GiB, max BF16-to-Q8_0 distance 0.000 steps -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpjqs44_v5/out.basalt
+  dense                                            0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB         0 MB/s
+  engram                                           0.000 GiB         1 MB/s
+  meta                                             0.000 GiB         3 MB/s
+........./Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/tempfile.py:942: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp2wscx78i'>
+  _warnings.warn(warn_message, ResourceWarning)
+./Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/tempfile.py:942: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp148htios'>
+  _warnings.warn(warn_message, ResourceWarning)
+./Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/tempfile.py:942: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp0yjf2hhi'>
+  _warnings.warn(warn_message, ResourceWarning)
+./Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/tempfile.py:942: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp_pafdgjm'>
+  _warnings.warn(warn_message, ResourceWarning)
+..........done: 4 sections, 1 tensors to Q6_K, 0.008 GiB, max BF16-to-Q8_0 distance 0.000 steps -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpq4nndh1d/out.basalt
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmppa0qvlwu/pack.basalt: 8 sections in 1 file(s), 14680190 bytes; source 1 GGUFs, 2 tensors
+sections:
+  dense                             2097152             4096  sha256 ok
+  dense.index                       4194304              177  sha256 ok
+  tokenizer/vocab.json              6291456                2  sha256 ok
+  tokenizer/merges.txt              8388608                0  sha256 ok
+  tokenizer/token_type.json          8388608                2  sha256 ok
+  tokenizer/tokenizer.json         10485760                2  sha256 ok
+  tokenizer/chat_template.jinja         12582912                3  sha256 ok
+  meta                             14680064              126  sha256 ok
+tensors: 2 checked, 0 differ, 0 copied from --sections-from
+by section:
+  dense (bf16/f32 pool)            2 tensors      0.000 GiB
+  source: 2 tensors, 0.000 GiB; located 2 (float tensors are in the dense pool and in gguf)
+verify: OK in 0 s
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp2wscx78i/p.basalt is 8392769 bytes, 3 sections
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp148htios/p.basalt is 8392922 bytes, 3 sections
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp148htios/p.basalt is back to 4194627 bytes
+dspark blob written: 0.00 GiB (dense 0.2 MiB, experts 0.00 GiB) in 0.4s
+done: /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpb9o7fj7m/mini.basalt is 0.010 GiB, sections=['gguf', 'experts', 'experts.layout', 'dspark', 'meta']
+...................................................................................s..................................................................................../var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpv0pcunhn/cli/T.basalt  23068760 bytes
+every section matches its hash
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpv0pcunhn/cli2/T-01.basalt  10485773 bytes
+/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpv0pcunhn/cli2/T-02.basalt  12583000 bytes
+every section matches its hash
+part /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmphq3edbpz/conv/T-01.basalt  10485773 bytes
+part /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmphq3edbpz/conv/T-02.basalt  12583000 bytes
+Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Copying section 'engram' (0.00 GiB) from /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpbmy5bn63/engram_src.basalt...
+Streaming section 'experts' (0.00 GiB)...
+  packed experts L01/01 (0.0s/layer, elapsed 0s)
+Wrote /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpbmy5bn63/out.basalt (0.01 GiB) in 0.0s
+Verifying SHA-256 checksums of all sections...
+  verify tokenizer/vocab.json: ok
+  verify gguf: ok
+  verify engram: ok
+  verify experts.layout: ok
+  verify experts: ok
+  verify meta: ok
+..Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Copying section 'engram' (0.00 GiB) from /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpu2y7_ene/engram_src.basalt...
+Streaming section 'experts' (0.00 GiB)...
+  packed experts L01/01 (0.0s/layer, elapsed 0s)
+Wrote /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpu2y7_ene/out.basalt (0.01 GiB) in 0.0s
+Verifying SHA-256 checksums of all sections...
+  verify tokenizer/vocab.json: ok
+  verify engram: ok
+  verify gguf: ok
+  verify experts.layout: ok
+  verify experts: ok
+  verify meta: ok
+.Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Streaming section 'experts' (0.00 GiB)...
+  packed experts L01/01 (0.0s/layer, elapsed 0s)
+Wrote /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp1bt3l0o/out.basalt (0.01 GiB) in 0.0s
+Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Streaming section 'experts' (0.00 GiB)...
+Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Streaming section 'experts' (0.00 GiB)...
+  packed experts L01/01 (0.0s/layer, elapsed 0s)
+Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Streaming section 'experts' (0.00 GiB)...
+  packed experts L01/01 (0.0s/layer, elapsed 0s)
+Wrote /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp1bt3l0o/out.basalt (0.01 GiB) in 0.0s
+Verifying SHA-256 checksums of all sections...
+  verify tokenizer/vocab.json: ok
+  verify engram: ok
+  verify gguf: ok
+  verify experts.layout: ok
+  verify experts: ok
+  verify meta: ok
+..Plan verified in 0.0s: 2x4 experts, 0.00 GiB (377,856 B), avg 1.797 bpw, hi=0 lo=8, router min_cos=1.000000, max_bias=0.00e+00
+Rate distribution: {'n24_d24': 5, 'n32_d26': 1, 'n40_d40': 2}
+Streaming section 'experts' (0.00 GiB)...
+  packed experts L01/01 (0.0s/layer, elapsed 0s)
+Wrote /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp7wplk4vs/out.basalt (0.01 GiB) in 0.0s
+Verifying SHA-256 checksums of all sections...
+  verify tokenizer/vocab.json: ok
+  verify engram: ok
+  verify gguf: ok
+  verify experts.layout: ok
+  verify experts: ok
+  verify meta: ok
+..s.......reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        16 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        60 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        19 MB/s
+done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpedq3l6jk/chunks-False.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        19 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        13 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB         2 MB/s
+.done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpedq3l6jk/chunks-True.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        16 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        63 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        19 MB/s
+.done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmprc15rr7w/quantized-dispatch.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        16 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        63 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        19 MB/s
+done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp08joh9k3/bexp.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        11 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.009 GiB      1586 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB         5 MB/s
+..done: 12 sections, 0.031 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp08joh9k3/bbig.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        16 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        43 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        12 MB/s
+...done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpnb0keqjx/bw.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        13 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.009 GiB      2045 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        12 MB/s
+.done: 12 sections, 0.031 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwez3uyor/big.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        13 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        62 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        17 MB/s
+.done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpcxmxrfzm/conv.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         2 MB/s
+  experts                                          0.000 GiB        10 MB/s
+  experts.layout                                   0.000 GiB         0 MB/s
+  gguf                                             0.000 GiB        59 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        16 MB/s
+.done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmptc3heajf/exp.basalt
+reading the source GGUFs ...
+writing sections:
+  tokenizer/chat_template.jinja                    0.000 GiB         0 MB/s
+  tokenizer/merges.txt                             0.000 GiB         0 MB/s
+  tokenizer/token_type.json                        0.000 GiB         0 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB         0 MB/s
+  tokenizer/vocab.json                             0.000 GiB         0 MB/s
+  dense                                            0.000 GiB         0 MB/s
+  dense.index                                      0.000 GiB         1 MB/s
+  experts                                          0.000 GiB        19 MB/s
+  experts.layout                                   0.000 GiB         1 MB/s
+  gguf                                             0.000 GiB        67 MB/s
+  hc8                                              0.000 GiB         0 MB/s
+  meta                                             0.000 GiB        19 MB/s
+.
+----------------------------------------------------------------------
+Ran 529 tests in 55.170s
+
+OK (skipped=7)
+done: 12 sections, 0.023 GiB, 0.0 s -> /var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpuiloc313/multi.basalt

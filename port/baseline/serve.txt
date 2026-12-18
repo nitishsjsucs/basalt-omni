@@ -1,0 +1,2517 @@
+bringing up nodes...
+bringing up nodes...
+
+u.u...........s...u...uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..uu...u.u..u....... [  1%]
+.u.uuuuuuuuuuuu.uuuuuuuuuuuuuuu.uuuuuuuuuu.u..u...u...uu.u...uuuuuuuuuuu [  2%]
+uuuuuuuuuuuuuuuuu.uuuu.u.u...u.uu............u.uuuuuuuuuuuuuuuuu.uu.uu.u [  3%]
+u...u...uu.........uu.u.....uu.uu.uuuu.u...u.uu.uuuuuuuuu..uu.uuuuuuuuuu [  4%]
+uuuuuuuu..........uuuuuuu.......u.u.uuu.u......uuuuuuuuuuuuuuuuuu....... [  5%]
+.....uu....uuu....u.uu...uuuuuuuuuuuuuuuuu...uuuuu.......s.uu..uuuu.u..u [  6%]
+..........u..................u.......uu.u.u..........uuuu..u....u...u... [  9%]
+..........uu..uu.........uuuuuuuuuuu....uu..uuuuuuuuuuuuuuu.uu.uuuuuu... [ 10%]
+uuuuuuuuuuuuu..uuuuuuuuuuuu......s...................................... [ 12%]
+uuuu..uuuuuu.uuuuuu..uuuuuuuuuuuu.uuuuuu.uuuuuuuuuuuu.uuuuuu.uuuuuuuuuuu [ 12%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 12%]
+uuuuuuuuuuuu.uu.uuuuuu.uuuuuu.uuuuuuuuuuuu......u.u...u...uuuuu.u.u.uuuu [ 13%]
+uuuuuu.uuuuuuuuuuuuuuuuuuuuu.....s......uuuuu.uuuuuuuuuuuu..s........... [ 14%]
+..............................................uu.uu..uuuu..u.u...u...... [ 17%]
+u..u..........................uuuuuuuu.....uu.u.u.u.u................... [ 19%]
+........................uuuuuuu......................................... [ 22%]
+.........................u.u........uu.u....u..u.uuuu.......u......u.uu. [ 24%]
+...u.u.....u..u...........uuu.....uuuuuu.uuuuuuuuuuuuuuuuuuuu....uuuuuuu [ 25%]
+uuu....uuuuuu..uuuuuuuuuuu.uuu....u.uuuu.uuuu.uuuuuuuuuu.u.uuuuuuuu.uuuu [ 26%]
+.uuuu.uu.uuu.uu.u.uu...u.uuuu.uuuuuu....uuuu....u...............u..s.... [ 28%]
+......uuuuuuu.uuuuuu.uuuuuuu.uuuu.uuu.uuuu.uuuuu....u.u.u.u.uuuu.uuuuuu. [ 29%]
+.uu..uu.uuuuu...uuuuuuuuuuuu..u.u....uu...u..u...u.u.u.u.uu.ssu.uuuu...F [ 30%]
+..u..uuuuuuuu.uuuuuuuuu.uuu.uuuuu.uuuu.uuuuu.uuuu.......uu..uuuuuuuuuu.. [ 31%]
+u.u.uuuu.uuuu.uuuu..uuuu.uuuu.uuuuuuu.uu.uuuuuuuuu..uuuu...uu.uuuu.u.u.u [ 31%]
+uuuu.uuuuuuuuuuuuu...uuuuuu.uuuuuuuu.uu............u.u.u..u.u.u.u..u.u.u [ 33%]
+.u.u.uuu.uuuuuuuuu............uuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 33%]
+uuuuuuu.uuuuuuuuuuuuuu.uuuuuuuu.uu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uu.u [ 34%]
+uuu.......................uuuuu......................................... [ 36%]
+............uuuu...uuuu......uuu..uuuuuuuuuuuuuuuuuuuuuuuu.......uuuuu.. [ 37%]
+..........u..u.u......u..u..u.u.............u.....uuuu.u...........u.... [ 40%]
+..........uu.uu..uu.........uuu.......uuuu.............uuu.F..........s. [ 42%]
+....uuuu....uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 42%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuu...s.uuuuu.........uuuuu.......uuuuuuuuu.u.. [ 43%]
+................uu.uu.u.u..........................u.uu.usu.uuuuuuuuuuuu [ 45%]
+uuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu.uuuuuuu....uuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuu [ 46%]
+uuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.u.u.uuuuuu..uuuuuuuuuuuuuuuuuu [ 46%]
+u.uuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuu.uuuuuuuuuuuu....uuuuuu...uuu...uu.u.u [ 46%]
+.uuuu..u..u.uu.uu.uu...u.uuuuuu..uu...uu.u.u.uu..uu.uu..u..........u.... [ 48%]
+...u..........u.uuu..uu.sssssssss....u.uu..u..uuuuuuuuuuu..uu.........u. [ 50%]
+uuuuuu.u...uu.....u.u.uuu...u..uuuuu.u.......u...u...u..uuuuuuu.uu.uu.uu [ 51%]
+uu.uuuuuuuuuuuuu..................................u.u.......uuuu..uuu... [ 53%]
+uu..u............................uu..................................... [ 56%]
+...uuuuuuuuuuuu......................u.uuu..uu..........u...u........... [ 58%]
+........................................uuu.....u......u......u.....u.u. [ 61%]
+......uu...u..uu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 61%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uu...uuuuuu..u [ 61%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 61%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 61%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 61%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuu [ 61%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.u.uuuuuuuuuuuuuu [ 61%]
+uuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuu [ 61%]
+.uuuuuuuuuuuuuuu...uuuuuuuuuuuuuuu.uuuuu.uuuuu.uuuuu.uuuuu.uuuuu.uuuuu.u [ 62%]
+uuuu.uuuuu.uuuuuuuuuuuuuuu.uuuuu.uuuuu.uuuuu.uuuuuuuuuuuuuuuuuu.uuuuu.uu [ 62%]
+uuu.uuuu..uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..uuuuuuuuuuuu..uuuu...... [ 63%]
+....................ssss.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu...u [ 64%]
+u..uu.uu.uu.uuuuu.....uu.......uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 65%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..uuuuuuuuuuuuuuuuuu...uu.uu...uuu..uuuuu [ 65%]
+uuuuu.uuuu.uu.uuuu.uuu...uu..........uuu.....uuuu.uuu.uuuu.uuu.......... [ 66%]
+uuuuu.uuuuu..uuuuuuuuu.u.............uuuuuuuuuu...uuuuu...uuuu..uuuuuuuu [ 67%]
+uuuu...uu.uuuu.........................uuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuu [ 69%]
+u.uuuuuuuuu.......................................................uuuuuu [ 71%]
+uuuuuuuuuuuu.....uuuuuuuu..uu.uuu.............................u.......uu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuu...uuuu.uu......uu.........uuuu..uuu.............. [ 74%]
+..........uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 74%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 74%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 74%]
+uuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu. [ 75%]
+..uuuuuuuu.......uuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 75%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu...uuuu.............ss... [ 76%]
+.................uuu...................uuuu............................. [ 78%]
+.........uuuuu.......uuuuuuuuuuuu.uuuuuuuuu...uuu..uuuuuuuuuuuuuuuuuuuuu [ 79%]
+uuuu.uuuuuuuuuuuuuuuuuu.......uuuuuuuuuu..uu..................uuuuu....u [ 81%]
+u.uuuuuuuuuuuu......uu..........F........uuuuuuu.uuFuuuuuuu.....F....... [ 82%]
+.FF..FF.s...F.........uuuuuuuu.uuuuuu.uuuuu.uuuuuuuuuu.................. [ 84%]
+................................uuu................uuuuu.uuuuu.uuuuu.uuu [ 86%]
+uu.uuuuu.uuuuu..uuuuuuuuuu.uuuuuuuuuuuuuuu.uuuuuuuuuu.uuuuu....uuuuuuuuu [ 87%]
+u........uu.F.................................uuuuuuuu.uu.uuuuuuuuuuuuuu [ 88%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu....u [ 89%]
+u.uuuuuuuu.............................................................u [ 91%]
+uuuuuuuuuuuuuuuuuuuuuuuuu.......uuuuuuuuu..........u....u.u.u.uu.u..u... [ 92%]
+.u....u....uuuu......u.....................u............u..uuuuuu..uuu.. [ 94%]
+..................................uuu................................... [ 97%]
+..............................................uu.............            [100%]
+=================================== FAILURES ===================================
+___ EngineStderr.test_without_a_log_file_the_engine_stderr_reaches_the_sink ____
+[gw6] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10913dbe0>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy793g_oc/engine'
+args = [], cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy793g_oc/engine', '--serve']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy793g_oc/engine'
+preexec_fn = <function _child_setup.<locals>.run at 0x1092565c0>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = 18, errwrite = 19, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy793g_oc/engine'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_metrics.EngineStderr testMethod=test_without_a_log_file_the_engine_stderr_reaches_the_sink>
+
+    def test_without_a_log_file_the_engine_stderr_reaches_the_sink(self):
+        with tempfile.TemporaryDirectory() as d:
+            script = ("import sys\nprint('engine: hello', file=sys.stderr, flush=True)\n"
+                      "print('READY 4096 stop', flush=True)\nsys.stdin.readline()\n")
+            if os.name == "nt":                               # no shebangs on Windows: a .cmd runs the same script
+                py = os.path.join(d, "engine.py")
+                with open(py, "w") as f:
+                    f.write(script)
+                engine_bin = os.path.join(d, "engine.cmd")
+                with open(engine_bin, "w") as f:
+                    f.write(f'@"{sys.executable}" "{py}" %*\r\n')
+            else:
+                engine_bin = os.path.join(d, "engine")
+                with open(engine_bin, "w") as f:
+                    f.write(f"#!{sys.executable}\n{script}")
+                os.chmod(engine_bin, os.stat(engine_bin).st_mode | stat.S_IXUSR)
+            logs = LogBuffer()
+            ProcessEngine.stderr_sink = lambda line: logs.add("eng", line)
+            try:
+>               engine = ProcessEngine(engine_bin, [])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+serve/tests/test_metrics.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10913dbe0>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy793g_oc/engine'
+args = [], cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpy793g_oc/engine'
+
+serve/engine/process.py:370: EngineStartError
+___________________________ Options.test_config_keys ___________________________
+[gw3] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.tests.test_image_leaks.Options testMethod=test_config_keys>
+
+    @posix_only
+    def test_config_keys(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = Path(d, "c.json")
+            cfg.write_text(json.dumps({"models": [{"model": "m"}], "server": {"image-url-host": ["a.example", "b.example:81"], "image_dir": ["pics", "/abs"]}}))
+            a = self.parse("--config", str(cfg))
+            self.assertEqual(a.image_url_host, ["a.example", "b.example:81"])
+>           self.assertEqual(a.image_dir, [str(Path(d).resolve() / "pics"), "/abs"])
+E           AssertionError: Lists differ: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr00[28 chars]abs'] != ['/private/var/folders/3q/bvdd4xys1jxgvjntd0[36 chars]abs']
+E           
+E           First differing element 0:
+E           '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpe6suy59i/pics'
+E           '/private/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpe6suy59i/pics'
+E           
+E           - ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpe6suy59i/pics', '/abs']
+E           ?                                                                      --------
+E           
+E           + ['/private/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpe6suy59i/pics',
+E           ?   ++++++++
+E           
+E           +  '/abs']
+
+serve/tests/test_image_leaks.py:424: AssertionError
+_________ FatalRecovery.test_an_earlier_window_never_finished_is_fatal _________
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d596520>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/state', '--mode', 'fatal']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d2158a0>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_an_earlier_window_never_finished_is_fatal>
+
+    def test_an_earlier_window_never_finished_is_fatal(self):
+>       e=self.engine('fatal')
+          ^^^^^^^^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d596520>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpluzx1h1z/native.py'
+
+serve/engine/process.py:370: EngineStartError
+______ FatalRecovery.test_batch_timeout_signature_also_invalidates_engine ______
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26c770>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/state', '--mode', 'batch']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/state', '--mode', 'batch']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d214900>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_batch_timeout_signature_also_invalidates_engine>
+
+    def test_batch_timeout_signature_also_invalidates_engine(self):
+>       e=self.engine('batch')
+          ^^^^^^^^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26c770>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/state', '--mode', 'batch']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpiceod1rn/native.py'
+
+serve/engine/process.py:370: EngineStartError
+_ FatalRecovery.test_closed_serial_engine_rejects_without_accessing_closed_pipe _
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26cd60>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/state', '--mode', 'fatal']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d2bd760>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_closed_serial_engine_rejects_without_accessing_closed_pipe>
+
+    def test_closed_serial_engine_rejects_without_accessing_closed_pipe(self):
+>       e=self.engine();e.close()
+          ^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26cd60>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpwzkfswnm/native.py'
+
+serve/engine/process.py:370: EngineStartError
+___ FatalRecovery.test_fatal_error_is_not_a_success_and_next_request_reloads ___
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26d220>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/state', '--mode', 'fatal']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d2bd8a0>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_fatal_error_is_not_a_success_and_next_request_reloads>
+
+    def test_fatal_error_is_not_a_success_and_next_request_reloads(self):
+>       e=self.engine();svc=self.service(e)
+          ^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26d220>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp3gff7cgl/native.py'
+
+serve/engine/process.py:370: EngineStartError
+_______ FatalRecovery.test_fatal_lines_are_checked_before_batch_routing ________
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26d480>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/state', '--mode', 'fatal']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d237b00>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_fatal_lines_are_checked_before_batch_routing>
+
+    def test_fatal_lines_are_checked_before_batch_routing(self):
+>       e=self.engine('fatal')
+          ^^^^^^^^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26d480>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpp8sfrk1i/native.py'
+
+serve/engine/process.py:370: EngineStartError
+__________ FatalRecovery.test_generate_batched_refuses_a_dead_engine ___________
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26cd60>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/state', '--mode', 'fatal']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d2bd9e0>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_generate_batched_refuses_a_dead_engine>
+
+    def test_generate_batched_refuses_a_dead_engine(self):
+>       e=self.engine('fatal');e.close()
+          ^^^^^^^^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26cd60>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpvz9c3v78/native.py'
+
+serve/engine/process.py:370: EngineStartError
+___________ FatalRecovery.test_http_health_and_next_request_recovery ___________
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26d5b0>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/state', '--mode', 'fatal']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d2be980>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_http_health_and_next_request_recovery>
+
+    def test_http_health_and_next_request_recovery(self):
+>       old=self.engine();svc=self.service(old);http=serve(svc,port=0)
+            ^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26d5b0>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/state', '--mode', 'fatal']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpn40fwn08/native.py'
+
+serve/engine/process.py:370: EngineStartError
+___________ FatalRecovery.test_validation_error_does_not_kill_engine ___________
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26c9d0>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/state', '--mode', 'invalid']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+>           proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+
+serve/engine/process.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/engine/lifeline.py:145: in popen
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/lifeline.py:56: in call
+    return future.result()
+           ^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+serve/engine/lifeline.py:49: in _run
+    future.set_result(fn())
+                      ^^^^
+serve/engine/lifeline.py:145: in <lambda>
+    return _remember(_the_anchor().call(lambda: subprocess.Popen(args, **kw)))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000...>
+args = ['/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/native.py', '--serve', '--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/state', '--mode', 'invalid']
+executable = b'/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/native.py'
+preexec_fn = <function _child_setup.<locals>.run at 0x10d2bee80>
+close_fds = True, pass_fds = (), cwd = None, env = None, startupinfo = None
+creationflags = 0, shell = False, p2cread = 13, p2cwrite = 14, c2pread = 16
+c2pwrite = 17, errread = -1, errwrite = 18, restore_signals = True, gid = None
+gids = None, uid = None, umask = -1, start_new_session = False
+process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/native.py'
+
+/Users/nitishcs/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/subprocess.py:1991: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = <serve.tests.test_fatal_recovery.FatalRecovery testMethod=test_validation_error_does_not_kill_engine>
+
+    def test_validation_error_does_not_kill_engine(self):
+>       e=self.engine('invalid')
+          ^^^^^^^^^^^^^^^^^^^^^^
+
+serve/tests/test_fatal_recovery.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+serve/tests/test_fatal_recovery.py:48: in engine
+    e=ProcessEngine(str(self.script),['--state',str(self.root/'state'),'--mode',mode])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+serve/engine/process.py:288: in __init__
+    self._start(lazy=lazy)
+serve/engine/process.py:332: in _start
+    ready_q = self._launch(engine_bin, args, cwd, log, env)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <serve.engine.process.ProcessEngine object at 0x10d26c9d0>
+engine_bin = '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/native.py'
+args = ['--state', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/state', '--mode', 'invalid']
+cwd = None, log = None, env = None
+
+    def _launch(self, engine_bin, args, cwd, log, env):
+        sink = None if log else ProcessEngine.stderr_sink
+        stamped = log and self.log
+        try:
+            proc = lifeline.popen([engine_bin, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE if sink or stamped else self.log,
+                                  text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
+            with self.slot_cv:
+                self.proc = proc
+        except OSError as e:                            # missing or not executable: nothing started, so this is a start error
+>           raise EngineStartError(f"the engine could not be started: {e}", log) from e
+E           serve.engine.errors.EngineStartError: the engine could not be started: [Errno 13] Permission denied: '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmpew_5livh/native.py'
+
+serve/engine/process.py:370: EngineStartError
+___________________________ ConfigFile.test_version ____________________________
+[gw2] darwin -- Python 3.13.15 /Users/nitishcs/Library/Application Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/.venv/bin/python
+
+self = <serve.tests.test_config.ConfigFile testMethod=test_version>
+
+    def test_version(self):
+        ap = build_parser()
+        entry = [{"model": "m.basalt"}]
+        load_config_file(conf({"models": entry}), ap)                   # no key: this format
+        load_config_file(conf({"version": 2, "models": entry}), ap)
+        for old in ({"server": {"model": "m.basalt"}, "engine": {"kv": "int8"}}, {"v": 1, "models": entry},
+                    {"version": 1, "models": entry}, {}):
+            with self.assertRaisesRegex(ValueError, "Basalt requires v2 config, please upgrade", msg=str(old)):
+                load_config_file(conf(old), ap)
+        p = conf({"server": {"model": "m.basalt"}})
+        with self.assertRaises(ValueError) as cm:
+            load_config_file(p, ap)
+        words = str(cm.exception).split("upgrade: ", 1)[1].split()       # a command that runs as printed
+>       self.assertEqual((words[0], words[2], words[3]), ("python3", str(Path(os.path.abspath(p))), "-o"))
+E       AssertionError: Tuples differ: ('python3', 'Support/Claude/scratch-workspaces/42253e6[218 chars]son') != ('python3', '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0[39 chars]'-o')
+E       
+E       First differing element 1:
+E       'Support/Claude/scratch-workspaces/42253e6[136 chars]2.py'
+E       '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0[32 chars]json'
+E       
+E         ('python3',
+E       -  'Support/Claude/scratch-workspaces/42253e62-42d4-481f-8333-fad97bc8ad89/18d5ab42-6a29-43f3-9245-891b61bf9ac9/scratch-2026-12-17-0b7142/basalt-omni/tools/migrations/config_v1_to_v2.py',
+E       -  '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp6ok28ihe/tmpz8vxxj5_.json')
+E       ?                                                                                 ^
+E       
+E       +  '/var/folders/3q/bvdd4xys1jxgvjntd0nlwpyr0000gn/T/tmp6ok28ihe/tmpz8vxxj5_.json',
+E       ?                                                                                 ^
+E       
+E       +  '-o')
+
+serve/tests/test_config.py:311: AssertionError
+=========================== short test summary info ============================
+FAILED serve/tests/test_metrics.py::EngineStderr::test_without_a_log_file_the_engine_stderr_reaches_the_sink
+FAILED serve/tests/test_image_leaks.py::Options::test_config_keys - Assertion...
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_an_earlier_window_never_finished_is_fatal
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_batch_timeout_signature_also_invalidates_engine
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_closed_serial_engine_rejects_without_accessing_closed_pipe
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_fatal_error_is_not_a_success_and_next_request_reloads
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_fatal_lines_are_checked_before_batch_routing
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_generate_batched_refuses_a_dead_engine
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_http_health_and_next_request_recovery
+FAILED serve/tests/test_fatal_recovery.py::FatalRecovery::test_validation_error_does_not_kill_engine
+FAILED serve/tests/test_config.py::ConfigFile::test_version - AssertionError:...
+11 failed, 2451 passed, 27 skipped, 5420 subtests passed in 57.03s
