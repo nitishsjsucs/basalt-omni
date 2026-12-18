@@ -124,6 +124,7 @@ The server's own API reference is at `/openapi.json`, rendered as Swagger UI at 
 | [ERNIE-5.5-Flash](docs/models/ernie55.md) | 1M | DSpark | no | [Hugging Face](https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-Basalt) | [precision](docs/precision/ernie55.md) |
 | [Gemma 4](docs/models/gemma4.md) | 262K | assistant drafter | 26B A4B and 31B | [Hugging Face](https://huggingface.co/jesdga/Gemma-4-Basalt) | [precision](docs/precision/gemma4.md) |
 | [GLM-5.3-Flash](docs/models/glm-5-3-flash.md) | the pack's own | next-n, off by default | no | [convert from Unsloth's GGUFs](docs/models/glm-5-3-flash.md#pack) | [precision](docs/models/glm-5-3-flash.md#against-the-bf16-reference) |
+| [MiniCPM-o 4.5](docs/models/minicpmo.md) | 40K | none | no (its language model, text only) | [convert from OpenBMB's checkpoint](docs/model-file/minicpmo.md) | [precision](docs/precision/minicpmo.md) |
 
 Every model reads documents (PDF, text), and its drafter is on by default unless the table says otherwise.
 

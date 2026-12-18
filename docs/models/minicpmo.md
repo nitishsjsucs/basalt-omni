@@ -1,0 +1,80 @@
+# MiniCPM-o 4.5
+
+OpenBMB's MiniCPM-o 4.5 (Apache-2.0), an omni model: a Qwen3 language model of 8 billion parameters with a vision tower, an
+audio encoder and a speech decoder around it. The engine runs the language model: text in, text out, with the same command
+as any model, `basalt serve PACK`. The pack carries the other modules; the engine does not read them yet. What it supports
+next to the others: [models](index.md).
+
+## Pack
+
+Built from OpenBMB's BF16 checkpoint by `tools/convert/convert.py --checkpoint DIR [--mlp-nvfp4] [--llm-only]`
+([model file](../model-file/minicpmo.md)). No pack is published.
+
+| Pack | Size | Language model on the card |
+| --- | --- | --- |
+| FP8 | 11.2 GB (8.8 without the other modules) | 7.6 GB |
+| `--mlp-nvfp4` | 8.8 GB (6.5 without) | 5.2 GB |
+
+- Attention projections: FP8 E4M3 with one FP32 scale per matrix. MLP projections: the same, or NVFP4 planes with
+  `--mlp-nvfp4`. Nothing is padded: the widths are multiples of 256.
+- Output head: the checkpoint's own rows (it is not tied to the embedding), FP8 E4M3 with an FP32 scale per row.
+- Token embedding BF16, kept in RAM (1.2 GB); norms F32.
+- Vision tower and resampler, audio encoder and projection, speech decoder: as stored in the checkpoint, one safetensors
+  image each in the `omni/vision`, `omni/audio` and `omni/tts` sections.
+
+## Architecture
+
+The `minicpmo` architecture (code in `src/models/minicpmo`): 36 layers of width 4,096, 32 query heads over 8 key heads of
+128 values, an MLP of 12,288, a vocabulary of 151,748.
+
+- **Layers:** pre-norm. The attention reads the RMS norm of the rows and adds its output to them; the MLP reads the RMS
+  norm of the sum and adds its own.
+- **Attention:** queries and keys are RMS-normed per head with the layer's weights and rotated at the row's position, every
+  pair (dims i and i + 64, base 1,000,000). Values are the projection as it is, not normed. Scores are scaled by
+  1 / sqrt(128): the loader folds that scale into its copy of the query norm's weights, so it is applied once and the
+  kernels take none.
+- **Feed-forward:** SwiGLU, `down(silu(gate(n)) * up(n))`.
+- **Head:** the final norm, then the head's own rows. No logit cap.
+- **Caches:** one cell per position and layer, the keys normed and rotated, the values as projected, fp16. The model takes
+  no `--kv`: an unnormed value has no fixed range for a unit-scale FP8 cell.
+- **Drafting:** none. Every token is one decode window.
+
+## Prompt and decode
+
+- **Prompt:** a read longer than a decode window runs in chunks of up to 2,048 rows: the projections W8A8 on the FP8
+  tensor cores (activations rounded per row), an NVFP4 MLP W4A4 on the FP4 tensor cores, the attention flash style on the
+  fp16 tensor cores; the two residual products add straight into the rows.
+- **Decode:** the projections and the head read their weights once per window of up to 16 rows with bf16 activations; the
+  attention splits each row's keys in chunks by its own position, each chunk on the fp16 tensor cores (the query as two
+  fp16 terms), then merges them, so a row's result does not depend on the rows beside it. Precision:
+  [MiniCPM-o 4.5](../precision/minicpmo.md).
+- **Embedding rows:** a run of `<unk>` tokens (the checkpoint's placeholder for every image and audio row) takes its rows
+  from the request's embeddings file ([serving](../architecture/serving.md)): rows an encoder outside the engine made,
+  4,096 wide, read as a prompt chunk and causal like any other row.
+
+## Memory
+
+Every weight sits on one card; the embedding stays in RAM. The caches take 144 KiB a position (36 layers, keys and values
+of 8 heads of 128 fp16 values): 1.1 GiB at the default context of 8,192, 5.6 GiB at the model's 40,960. Served on one
+card, the slots back their caches from the KV pool ([continuous batching](../architecture/continuous.md)) and their batch
+windows hold 16 rows a slot up to 64.
+
+## Chat
+
+The dialect (`serve/models/minicpmo.py`) renders the checkpoint's template: ChatML turns, no system turn unless the request
+has one.
+
+- **Thinking:** a `<think>` block the model opens itself. A request that names no effort renders the template's default,
+  thinking on; reasoning effort `none` (or the server's `--reasoning-effort none`) ends the prompt with the empty block the
+  checkpoint's own `chat()` uses by default.
+- **Tools:** the Qwen3 form, `<tool_call>` around one JSON object, `{"name": NAME, "arguments": {...}}`; a result comes
+  back as a user turn of `<tool_response>` blocks.
+- **Text:** the checkpoint's tokenizer composes text (Unicode NFC) before it splits it. The server composes a rendered chat
+  prompt; the engine's tokenizer and the raw completion and tokenize routes split text as it arrives, so decomposed
+  characters there get other ids than the checkpoint's.
+
+## Not measured
+
+Nothing here has run on a GPU: the kernels have a parity program (`minicpmo_kernels_parity`) and the whole model a
+reference test on a tiny pack (`minicpmo_model_ref`), both compiled and waiting for a card. Speed, the contexts that fit a
+card, parallel slots, sleep and wake, and the quality suite against the BF16 model are not measured.
