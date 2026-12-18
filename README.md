@@ -1,5 +1,23 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/basalt-lockup-dark.png"><img src="assets/basalt-lockup-light.png" alt="Basalt" width="480"></picture></p>
 
+> **This is `basalt-omni`, a fork of [basalt](https://github.com/jesdga95/basalt)** (at `fbc1b097`, v0.8.0) that adds
+> OpenBMB's **MiniCPM-o 4.5**: text, pictures and sound in, text out, and the model's full-duplex live session
+> (`GET /v1/duplex`). It is the engine of an open-source take on OpenAI's Skydive, for one RTX 5090.
+>
+> **Status, 2026-12-18:** built and checked on machines without a GPU. **Nothing in the port has run on a GPU or been
+> compiled on Windows yet.** Speech out and the vision encoder on the card are not written.
+>
+> | Start here | |
+> | --- | --- |
+> | [HANDOFF.md](HANDOFF.md) | what is done, what to run on the card, what is left to build, in order, with pass conditions |
+> | [port/VERIFIED.md](port/VERIFIED.md) | the ledger: every claim, its evidence, how to run it again |
+> | [port/README.md](port/README.md) | the port's working papers, and where its code lives in the tree |
+> | [port/RESOURCES.md](port/RESOURCES.md) | every source: models, code, papers, datasets, tools, with links and licences |
+> | [port/open-skydive-plan.md](port/open-skydive-plan.md) | the project plan: why this model, why this engine, the target architecture |
+> | [docs/models/minicpmo.md](docs/models/minicpmo.md) | the model as a user sees it |
+>
+> Everything below this box is upstream's README, with MiniCPM-o added to its tables.
+
 Basalt is a local inference engine for large language models: **Qwen3.8-Flash-Next**, **DeepSeek-V4.1-Flash**, **Qwen3.8-27B**, **Qwen4-35B-A3B**, **Qwen3.6-35B-A3B**, **Hy4-flash**, **Inkling 2 Mini**, **ERNIE-5.5-Flash**, **Gemma 4** and **GLM-5.3-Flash**. It runs
 on an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64, and on the integrated Blackwell of the DGX Spark and the RTX Spark
 (Arm64, sm_121), with what does not fit in VRAM
